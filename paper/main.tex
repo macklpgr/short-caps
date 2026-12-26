@@ -49,10 +49,11 @@ with no $n$ points in convex position, no cap with $a$ points and no cup with
 $u$ points. Erd\H{o}s, Tuza and Valtr conjectured in 1996 that
 $N(n,a,u)=\sum_{i=n-u}^{a-2}\binom{n-2}{i}$. We prove that for every
 $\eps>0$ this is true up to a factor $n^{O_\eps(1)}$ if $a,u\ge\eps n$.
-The main step is the following bound. If a finite set $P$ of points in general
-position has at most $h$ points in convex position and at most $ph$ edges in a
-cap, where $\eps\le p\le1/2$, then $\log_2|P|\le H(p)h+O_\eps(\log(h+2))$,
-where $H$ is the binary entropy function. For $p=1/2$ the condition on the
+The main step is the following bound. Let $P$ be a nonempty finite set of points in
+general position with distinct $x$-coordinates that has at most $h\ge1$ points in
+convex position and at most $ph$ edges in a cap, where $\eps\le p\le1/2$. Then
+$\log_2|P|\le H(p)h+O_\eps(\log(h+2))$, where $H$ is the binary entropy function.
+For $p=1/2$ the condition on the
 caps can be dropped. The bound is then the recent theorem of Hu, Shao and Shen
 that $\mathrm{ES}(n)\le2^{n+O(\log n)}$, and our proof is a weighted version of
 theirs. It works for generalized configurations. So the bound
@@ -162,7 +163,7 @@ in the convex hull of the union of the others, and in general position if
 every three bodies are in convex position. Two bodies $A$ and $B$ are
 non-crossing if $A\setminus B$ and $B\setminus A$ are simply connected. In
 particular, disjoint bodies are non-crossing. The equality $b(n)=g(n)$ is a
-theorem of Dobbins, Holmsen and Hubard \cite{DHH}. The best bound known
+theorem of Dobbins, Holmsen and Hubard \cite{DHH}. As far as we know, the best bound
 before was $2^{n+O(\sqrt{n\log n})}$, by Holmsen, Mojarrad, Pach and Tardos
 \cite{HMPT}.
 
@@ -178,8 +179,8 @@ average. They can be replaced by arguments about the order.
 This gives the result for generalized configurations.
 
 Second, we count with weights. In \cite{HSS} each point of $P$ is encoded by a
-word in two letters, one for caps and one for cups, and words are counted
-uniformly. This gives $2^h$. We give the two letters the probabilities $p$
+word in two letters, one for caps and one for cups. Words are counted
+uniformly, and the proof shows that words of length close to $h$ are enough. We give the two letters the probabilities $p$
 and $1-p$, so that a word with $ph$ cap letters among $h$ letters has
 probability $2^{-H(p)h}$. When a cap with $i$ edges and a cup with $j$ edges
 are joined to a convex polygon, we use the weight $(1-p)i+pj$ in place of
@@ -618,15 +619,18 @@ We count sets in balls of radius $D_1$ and bounds in balls of radius $D_2$,
 for the distance between heights of selected words.
 
 A \emph{mark} on a set of points is a vertex that the path of each of these points attains at
-a swap of this point with another point of $X$. A \emph{bound} consists of a mark and limits for the lengths of
-caps and cups that end there (left bound) or start there (right bound). It
-is tight at a selection that almost uses up the limits. Two tight bounds of
-opposite sides, common to the points of a set, control its maximum cap or its
-maximum cup, according to their order. Three alternating ones do both and make
-its excess small (Lemma \ref{lem:tight}). The problem is to use few different
+a swap of this point with another point of $X$. A \emph{bound} consists of a mark on a set of points, its carrier, two limits and a
+budget. A left bound limits the caps before the mark and the cups after it that end
+at a point of the carrier. A right bound limits the caps after the mark and the cups
+before it that start there. A bound is tight at a selection that has been compared
+with it and almost uses up the limits. If at each point of a set one selection makes
+the same two opposite bounds tight, these control the maximum cap or the
+maximum cup of the set, according to their order. Three alternating bounds that are
+tight at one selection per point do both and make the excess of the set small (Lemma
+\ref{lem:tight}). The problem is to use few different
 bounds locally. A \emph{test} is an inequality for the height of the
-selected word at one time. If it is close to equality at a copy that has been compared with the bound, the
-bound is tight there.
+selected word at one time. If it is close to equality at a copy of the receiving
+list, which has been compared with the bound, the bound is tight there.
 
 In Section \ref{sec:selection} we choose the selections. For each admissible
 system of comparisons that is needed later, only few copies fail. Sections
@@ -636,11 +640,11 @@ copies that exchange in a sweep of $X$. Each direction in which such an exchange
 succeeds gives two complementary bounds, one at each copy, and a test for the
 receiving copy. But we need alternating tight bounds at a
 \emph{single} selection. In Section \ref{sec:perturb} we perturb auxiliary words
-near the selected ones and show that for most copies only few groups of times
-contain a test close to equality. In
-Section \ref{sec:cuts} we take a family of pairs of a copy and a tight bound,
-maximal subject to a small local count, and deduce that at many copies no cut
-separates left from right marks. So there are three alternating bounds.
+near the selected ones. This enlarges the list, and for most members of the enlarged
+list only few groups of times contain a listed test that is very close to equality. In
+Section \ref{sec:cuts} we take a family of pairs of a member and the index of a test,
+maximal subject to a condition on the number of bounds that occur locally, and deduce
+that at many members no cut separates the left from the right marks of these bounds. So there are three alternating bounds.
 This proves Proposition \ref{prop:reduction}, which we iterate in Section
 \ref{sec:iteration}. The table lists frequent notation.
 \begin{center}\small
@@ -2773,8 +2777,8 @@ interchanged assertion.
 
 \begin{proof}[Proof of Corollary \ref{cor:general}]
 Let $P$ be a nonempty generalized configuration without $n$ convexly independent
-points. By Lemma \ref{lem:order} it is given by a simple allowable
-half-period. Theorem \ref{th:main} with $h=n-1$ and $p=1/2$, without a
+points. It is given by a simple allowable half-period. For at least three points this
+is Lemma \ref{lem:order}, and for one or two points it is clear. Theorem \ref{th:main} with $h=n-1$ and $p=1/2$, without a
 condition on caps, gives $|P|\le2^{n-1}(n+1)^{C}$. So
 $g(n)\le2^{n+O(\log n)}$. The equality $b(n)=g(n)$ is
 \cite[Theorem 1.1]{DHH}. It is an equality of numbers. We make no statement
@@ -2905,14 +2909,15 @@ agents did the rest. GPT-6.3 Astra found the extension to generalized
 configurations and the weighted argument and wrote the proof. Claude Opus
 5.6 directed this work and edited the paper.
 
-Further runs of GPT-6.3 Astra, which were asked to refute the results, derived
-all steps of the proof again and found no gap. A run of Claude Opus 5.6 checked
+Further runs of GPT-6.3 Astra were asked to refute the results. They derived the
+steps of the proof again and found missing conditions and unclear or wrong sentences
+in earlier versions of the text, which we corrected, but no gap in the argument. A run of Claude Opus 5.6 checked
 the references and the definitions. Two programs, written independently of each
 other, test finite statements in Sections \ref{sec:geometry} to
 \ref{sec:exchange}, Lemma \ref{lem:margin}, Lemma \ref{lem:construction} and
 the last step of the proof of Theorem \ref{th:etv} on small configurations, among
-them one with nine points that cannot be realized by points in the plane. They do
-not test the estimates. The programs are at
+them one with nine points that cannot be realized by points in the plane. They check
+finite instances and say nothing about the uniform estimates. The programs are at
 \url{https://github.com/macklpgr/short-caps}.
 
 No person has checked the proof, no part of it has been formalized, and the
