@@ -75,7 +75,7 @@ position. Erd\H{o}s and Szekeres \cite{ES35,ES60} conjectured that
 $\mathrm{ES}(n)=2^{n-2}+1$ and proved
 $2^{n-2}+1\le\mathrm{ES}(n)\le\binom{2n-4}{n-2}+1$. Suk \cite{Suk} proved
 $\mathrm{ES}(n)\le2^{n+o(n)}$. After improvements of the error term in
-\cite{HMPT,HSS1}, Hu, Shao and Shen \cite{HSS} proved in December 2026 that
+\cite{HMPT,HSS1}, Hu, Shao and Shen \cite{HSS} proved in a preprint of December 2026 that
 \begin{equation}\label{eq:hss}
  \mathrm{ES}(n)\le2^{n+O(\log n)} .
 \end{equation}
@@ -145,9 +145,9 @@ be exchanged.
 
 The theorem is sharp up to the term $O_\eps(\log h)$ (Corollary
 \ref{cor:sharp}). We do not know whether $C_\eps$ can be chosen
-independently of $\eps$. We did not compute $C_\eps$. The parameters in the proof make it
-extremely large, so the theorem is an asymptotic statement and gives no useful
-bound for small $h$. For $p=1/2$ and points in the plane, Theorem
+independently of $\eps$. We did not try to make $C_\eps$ small. With the
+parameters as chosen in the proof it is larger than $2^{10^{97}}$ for every $\eps$, so the theorem is
+an asymptotic statement and says nothing about sets of any practical size. For $p=1/2$ and points in the plane, Theorem
 \ref{th:main} is the main theorem of \cite{HSS}.
 
 \begin{corollary}\label{cor:general}
@@ -170,8 +170,9 @@ before was $2^{n+O(\sqrt{n\log n})}$, by Holmsen, Mojarrad, Pach and Tardos
 \subsection*{The method, and what is new}
 The method is that of Hu, Shao and Shen \cite{HSS}. The two sweeps, the
 selection of steps by a parity argument, the grouping of copies, the walks on
-matched lists, the complementary bounds, the perturbation of words, the cuts
-and the iteration are all theirs. Where a lemma corresponds to a part of \cite{HSS}, we name that part. Two things are new.
+matched lists, the complementary bounds, the alternating marks, the perturbation of words, the cuts
+and the iteration are all theirs. Where a lemma corresponds to a part of \cite{HSS}, we name that part, and
+many of these proofs keep the structure of the proof there. Two things are new.
 
 First, we use only the order of the slopes, not their values. A few steps in
 \cite{HSS} use coordinates, for example that the slope of a chord is a weighted
@@ -864,9 +865,9 @@ gap the label of this selection with the fixed positions included.
 Moving the start across $i\ne0$ puts $i$ in and takes its free successor
 out if there is one. Among the free prefix counts only that through $i$
 changes, increasing by one. Of the two arcs between two gaps take the
-one without $0$ and move the start along it. Each prefix count then increases
-by zero or one. Subtraction gives discrepancy at most one on every
-interval of the sorted order, proving both estimates for any two gaps.
+one without $0$ and move the start along it. The count on each prefix of the sorted order
+then grows by zero or one. An interval is the difference of two prefixes, so the
+numbers of positions that the two selections have in it differ by at most one. This proves both estimates for any two gaps.
 
 We count over all fixed sets and all circles together. A circle has $r+1$
 gaps and so $r+1$ labels. Let $a_0$ count circles displaying
@@ -881,8 +882,9 @@ separating gap erased. No remaining reading changes the order of any
 predecessor pair. This is a fixed-point-free involution.
 
 Otherwise the neighbors are a predecessor $j$ and its successor $i$.
-The surviving readings all see them in the same order, which must be
-$j,i$ since some surviving label is $i$. Delete $i$ from the circle,
+Every surviving reading starts at another gap, so all of these readings meet the two in
+one and the same order. One surviving gap has the label $i$. Its selection contains $i$, so
+$j$ comes first. Delete $i$ from the circle,
 adding it to the fixed set. The remaining gaps correspond to the old
 surviving gaps. Their selections agree since $j$ now takes the place
 of $i$ as predecessor of the next free position if one exists. This
@@ -1063,8 +1065,8 @@ gives the bound $\exp(lz^2/2)$ at $z>0$ for the sum. By Markov's
 inequality the probability of a sum at least $8\sqrt{sl}$ is at most
 $\exp(lz^2/2-8z\sqrt{sl})=e^{-32s}$ at $z=8\sqrt{s/l}$.
 
-There are at most $2^r(2h+1)^{2r}\le2^{4s}$ choices of intervals and signs
-for each $r$ for large $h$, and we add the probabilities over all of them.
+For each $r$ and large $h$, the intervals and signs can be chosen in at most
+$2^r(2h+1)^{2r}\le2^{4s}$ ways. We add the probabilities over all of them.
 Every assigned word used here has mass at least
 $2^{-B-\mu s-15R_0t}$, by the upper bound on the selected east count
 when $R_0>0$. This bounds the number of bad words, and each
@@ -1091,9 +1093,8 @@ two such intervals the count is $O((v+1)^2)$.
 \end{lemma}
 \begin{proof}
 Take the two prefixes whose difference gives each interval and arrange
-the $2v$ prefixes in sweep order. Two points cannot give $101$ and
-$010$ on the same three positions, as their relative order would
-change twice. Before adding bit $j$, the patterns admitting both
+the $2v$ prefixes in sweep order. If two points had the patterns $101$ and
+$010$ on three positions, they would exchange their order twice, which is impossible. Before adding bit $j$, the patterns admitting both
 extensions have nested sets of ones. Indeed incomparable sets give
 $10$ and $01$ on earlier bits and could be extended to the forbidden
 pair. A chain of subsets of $j-1$ positions has at most $j$ members.
@@ -1121,11 +1122,9 @@ levels at each row and
 The indices counted here need not belong to $E(x)$. The original partition into parts $c$ has constant reference on each
 part. We use two sets of hypotheses.
 \begin{enumerate}
-\item[(I)] The parts are singletons, $b_*=1$, all $N_e$ are empty,
-and there are no rare sets.
-\item[(II)] The integer $b_*$ dominates every fixed power of $m$.
-A family of sublists called rare sets includes all point fibers, that is,
-the sets of all copies of one point, and all $N_e$. For every $x$ and every original part $c$, at most
+\item[(I)] Here $b_*=1$, every part has one member, every $N_e$ is empty, and no sublist is called rare.
+\item[(II)] The integer $b_*$ grows faster than every fixed power of $m$. Some sublists are
+called rare, among them all $N_e$ and all point fibers. The point fiber of a point is the set of all its copies. For every $x$ and every original part $c$, at most
 $|c|/b_*^2$ members of $c$ belong together with $x$ to some rare
 set, counting the union over such sets.
 \end{enumerate}
@@ -1167,9 +1166,9 @@ and a choice is used at most once, but a copy may be in many groups with
 different choices. The sum of group sizes is at most
 $m^8|Y|$.
 
-In any $R$-ball take a maximal collection of unused choices at distinct
-copies sharing no rare set pairwise, using each index at most $b_*$
-times. It has size less than $2Kb_*$. Otherwise take that many and
+Consider an $R$-ball and the unused choices at its copies. Take a
+maximal collection of these choices such that their copies are distinct, no two of these copies lie in a common
+rare set, and each index occurs in at most $b_*$ of the choices. The collection has fewer than $2Kb_*$ members. Otherwise take that many and
 write $B'$ for their copies, $E_{B'}=\bigcup_{x\in B'}E(x)$. By
 \eqref{eq:inc} and the diameter bound,
 \begin{equation}\label{eq:groupcount}
@@ -1186,9 +1185,9 @@ In (I) list all indices in $E(x)$ for the copies $x$ in the maximal
 collection, not only those in their choices.
 In (II) list the indices used $b_*$ times. The lists have length at
 most $b'=2Km$ for large $m$, since in (II) the bound is $16K$.
-Maximality makes each unused choice in the ball meet its list,
-except possibly in (II) at copies sharing a rare set with a chosen
-copy. The exception costs at most $2K|c|/b_*$ in each original part.
+By maximality every unused choice in the ball contains an index from the list of the
+ball. In (II) there can be exceptions, namely at copies that lie together with a chosen
+copy in some rare set. They cost at most $2K|c|/b_*$ in each original part.
 
 \smallskip\noindent\emph{Making the exceptions uniform.}
 For a family of lists of length at most $b'$ use a tree rooted at
@@ -1237,12 +1236,11 @@ right, using the initial order twice with a single level. Witnesses
 may differ from row to row.
 
 At any such row partition the group by level and heavy membership
-pattern. In a class the two orders agree. More than $8\nu |B'|$
-members strictly to the right suffice for a witness, since the sets
-from $T$ exclude at most this many. All copies tied with $x$ belong
-to any one set from $T$ and so number at most $\nu|B'|$. Apply both bounds to
-the leftmost failing member of a class. It follows that at most
-$9\nu |B'|$ members of the class can fail. There are $O(md')$ rows, at most $m$ levels and
+pattern. On a class the two orders coincide. The sets from $T$ contain at most $8\nu|B'|$
+members in total, so $x$ has a witness if more than $8\nu|B'|$ members of its class lie strictly to its right.
+The copies tied with $x$ lie in every set from $T$, so there are at most $\nu|B'|$ of them, including $x$. Now
+let $x$ be leftmost among those members of a class that have no witness. All other such members are tied with $x$ or
+lie to its right, so there are at most $9\nu|B'|$ of them in the class, including $x$. There are $O(md')$ rows, at most $m$ levels and
 $O((md')^2)$ patterns by Lemma \ref{lem:patterns}. Over all groups
 the proportion of copies lacking any required witness is therefore
 \[
@@ -1251,9 +1249,9 @@ the proportion of copies lacking any required witness is therefore
 Exempt these copies as centers only, keeping the groups intact.
 
 \smallskip\noindent\emph{Why three intervals suffice.}
-Fix a remaining $x$ with an accepted incidence. Call an interval good
-if in some group using a choice at $x$ no accepted index at $x$ in
-that interval is heavy. At a row with accepted incidences reserve
+Fix a remaining $x$ with an accepted incidence. We say that an interval of rows is good
+if there is a group that uses a choice at $x$ and in which no accepted index of $x$ with a row in
+the interval is heavy. At a row with accepted incidences reserve
 one whose trace goes farthest right on the level of $x$. Such traces
 are intervals containing $x$ because the two orders agree there.
 In any group choosing the reservation at $x$, a heavy accepted set
@@ -1261,16 +1259,15 @@ at that row would contain the right witness there and force it into
 the reserved trace, a contradiction. Hence single rows are good,
 also when no reservation is needed.
 
-Take successively the longest good initial interval of the remaining
-rows. If a fourth interval is needed, extend each of the first three
+We cut the rows greedily. The next interval is always the longest good one that begins with the first
+remaining row. Suppose that this needs a fourth interval. Extend each of the first three
 by the next row. The resulting bad intervals $I_1,I_2,I_3$ overlap
 at one row for each neighboring pair. Reserve indices as above on
 the two shared rows when possible. Consider the groups whose choice
 at $x$ contains all reservations. We can include any six additional
 accepted indices in such a choice by the first part of the proof.
-If there are no reservations, use any groups at $x$. In each of the
-groups considered, each $I_j$ has a heavy accepted index away from
-the shared rows.
+If there are no reservations, use any groups at $x$. In each of the groups considered
+and for every $j$, there is a heavy accepted index whose row lies in $I_j$ and is not shared.
 
 First fix in each of these groups one witness that is initially to the right
 of $x$. The first and second boundary orders are the orders immediately before
@@ -1285,16 +1282,15 @@ of each take one heavy accepted index in each interval indicated.
 \end{array}
 \]
 Choose a group including the six resulting indices and the reservations
-at $x$. Its fixed witness $v$ misses all six sets. Each set contains
-$x$ and the witness $w$ that supplied it. If $v$ lies to the right
-of $x$ in both orders of the relevant row, then $w<v$ in at least
-one of them, since otherwise $v$ would be in both defining intervals.
-If $v$ is to the left in both, then $v<w$ in at least one.
+at $x$. Let $v$ be the fixed witness of this group. It lies in none of the six sets.
+Each of them contains $x$ and the witness $w$ from whose group it was taken. Suppose that $v$ comes
+after $x$ in both orders of the row of such a set. If $v$ did not come after $w$ in either of them,
+$v$ would belong to both intervals that define the set. So $w<v$ in at least one order.
+In the same way, if $v$ comes before $x$ in both orders, then $v<w$ in at least one.
 The points at $v,w$ are different and cannot be tied because their
 memberships differ.
 
-The point $v$ starts to the right of $x$ and changes sides at most
-once. If it is right throughout $I_2$, the first witness has $w<v$
+Initially $v$ is to the right of $x$, and the two exchange at most once. If $v$ is on the right throughout $I_2$, the first witness has $w<v$
 on both sides of the first boundary, where $v<w$. If it is left
 throughout $I_2$, the second witness has $v<w$ on both sides of the
 second boundary, where $w<v$. In every other case, also if $v$ changes sides at a shared row, the selected
@@ -1348,9 +1344,8 @@ There exists a list $\Om_0$ from Lemma \ref{lem:variation} with
 $M_s/|\Om_0|\le H^{O(1)}$ and the following properties.
 \begin{enumerate}
 \item The primary columns split into at most three common consecutive
-pieces. At the two ends of the clock and immediately after the primary
-steps entering new pieces the selected vertices are common to the
-list. In particular the endpoint $(a,c)$ is common and satisfies
+pieces. All copies of the list have the same selected vertex at the start and at the end of the
+clock and right after each primary step that enters a new piece. In particular the endpoint $(a,c)$ is common and satisfies
 $qa+pc\ge C_0+\gamma s$.
 \item At each copy certain ordinary indices are excluded. All others,
 including depth zero and the special index, are available. Each piece
@@ -1447,10 +1442,10 @@ the different rows of a sweep.
 Two nonempty lists are matched bijectively. Identify each with the
 same set $Y$ of matches, so that a match has one point on each list. A bounded number of partitions from the two
 lists are given on $Y$. A move replaces a match by any member of its
-part in one of these partitions. Sweep the underlying points from
-initial to reverse order. Split the rows into a bounded number of
-consecutive ranges. A case specifies a range of exchange and which
-list supplies the initially earlier point.
+part in one of these partitions. The underlying points are swept from the initial order to its reverse, and the rows are
+divided into boundedly many ranges of consecutive rows. A case concerns the exchange of a point of one list with
+a point of the other. It consists of the range in which they exchange and of the list whose point comes first in
+the initial order.
 
 In each case designate a receiving list and a sending list. Use one
 listed partition $G$ on the sending side. At each receiver divide the
@@ -1491,8 +1486,7 @@ Order the possible ends in any fixed way. Write $P_y$ for the successive
 cumulative probabilities of $L_y$, starting at zero. Such a sequence $P$ has one step per end, from the value $u$
 before this end to the value $v$ after it. As a function of the end write
 $[P]=u^2+uv+v^2$. For
-$P=P_y,Q=P_z$, the total variation of $(P-Q)^3$ is at least twice
-its largest absolute value since it starts and ends at zero. Thus
+$P=P_y,Q=P_z$, the sequence $(P-Q)^3$ is zero at both ends, so its total variation is at least twice its maximum absolute value. Thus
 \begin{equation}\label{eq:cubic}
  2\norm{P-Q}^3\le\sum [P-Q](\Delta P+\Delta Q)
  =2L_z([P])+2L_y([Q])-4 .
@@ -1520,8 +1514,7 @@ We prove
  \quad\text{for every listed }F'.
 \end{equation}
 If necessary reverse each order, keeping the rows in their sequence, so that
-the start precedes the end initially in the case. Order the end labels just before the range,
-breaking ties consistently. The end set $E_y$ is the suffix strictly
+the start precedes the end initially in the case. We read the end labels in the order that holds just before the range, with a fixed rule for ties. The end set $E_y$ is the suffix strictly
 after the starting point in this order intersected with the prefix
 strictly before it at the cutoff. Indeed this is exactly the change
 in that direction within the prescribed rows, since each distinct
@@ -1529,11 +1522,9 @@ pair exchanges once.
 
 Read $E_y\triangle E_z$ in the label order. There are at most two changes
 between its two sides $E_y\setminus E_z$ and $E_z\setminus E_y$. Before the suffixes overlap only one side can occur.
-Inside their overlap suppose the cutoff for $y$ comes first. An
-element of $E_y\setminus E_z$ precedes each element of
-$E_z\setminus E_y$ there at the first cutoff, and follows it at the
-other. Thus their pre-range order is the former one by single
-exchange. Ties cannot meet both sides. This gives at most one further
+Inside their overlap suppose the cutoff for $y$ comes first. There, at the first cutoff,
+the elements of $E_y\setminus E_z$ all come before those of $E_z\setminus E_y$. At the other cutoff they
+come after them. A pair exchanges only once, so before the range the order was the one at the first cutoff. Ties cannot meet both sides. This gives at most one further
 change inside the overlap, also with $y,z$ interchanged.
 
 Put $\zeta=\EE_y L_y(E_y)$ for uniform $y$. For a uniform $y$ followed
@@ -1727,8 +1718,8 @@ $\theta_{x_1y}<\theta_{xy}<\theta_{x_2y}$,
 forcing $y$ to attain $N'$ there. This is a contradiction. Copies
 of identical points have identical colors against any opposite entry.
 
-Divide each axis into $8c_*$ consecutive blocks of sizes differing
-by at most one, possibly empty. Retain red entries for which the
+Cut the rows into $8c_*$ blocks of consecutive rows that are as equal in size as possible, and
+do the same with the columns. Blocks may be empty. Retain red entries for which the
 whole column block lies in the row span and the whole row block lies
 in the column span. In a row of length $m'$ at most two partially
 covered blocks cost entries, each at most
@@ -1832,17 +1823,17 @@ the traces of the sets $Y_G$ with $T_G=T$ on level $j$ are intervals
 in its common order, since \eqref{eq:sweep} prevents equal-level
 exchanges. Starting at the first uncovered point of their union,
 choose a containing interval extending farthest right and save its
-uncovered suffix $I'$. Repeat. Each original interval meets at most
-two saved suffixes. If it meets a second it contains the first point
-of that suffix, so the greedy choice covers it to its own end.
+uncovered suffix $I'$. Repeat. An original interval meets at most
+two of these suffixes. For if it meets a second one, it contains the point where this suffix starts, and the interval
+chosen there reaches at least as far.
 For each suffix define
 \begin{equation}\label{eq:index}
  e=(\mathcal J,\sigma,r,k,j,T,I'),\qquad
  P_e=\operatorname{span}_{<_1} I'\ \cap\ \operatorname{span}_{<_2} I',
 \end{equation}
-taking closed spans in all of $X'$. These sets may extend beyond
-level $j$, but for fixed other data are disjoint since the suffixes
-are separated in both orders. If $G_e$ furnished the suffix, every
+taking closed spans in all of $X'$. They can contain points
+outside level $j$. For two suffixes with the same other data they are disjoint, because one of the suffixes lies entirely before the
+other in both orders. If $G_e$ furnished the suffix, every
 point of $P_e$ is after $G_e$ in $<_1$ and before it in $<_2$, so
 \begin{equation}\label{eq:Pe}
  \alpha(k-k_r(z))>0\quad(z\in P_e),\qquad P_e\cap B_k\subseteq Y_{G_e}.
@@ -1901,23 +1892,20 @@ succeeds in both directions, possibly with different indices and different
 realizations.
 
 \begin{lemma}[\HSSauthors, common vertex observation and Lemma 7.2, adapted]\label{lem:success}
-If both actual paths in a success visit $M_*=(x_*,y_*)$, the receiving
-mark is strictly before $M_*$ for $r\le y_*$ and strictly after it
-otherwise. If all paths in $X'$ visit $M_*$ the same holds for the
+If both actual paths in a success visit $M_*=(x_*,y_*)$, then the receiving mark comes strictly before $M_*$ if $r\le y_*$, and strictly after $M_*$ if $r>y_*$. If all paths in $X'$ visit $M_*$ the same holds for the
 sending mark.
 
 Take two nonempty lists of survivors of one group and fix which supplies
 the initially earlier point. If the rare sets of a piece and all $N_e$
-of that piece have density at most $\xi$ in each list, the fraction
-of the whole product exchanging in that orientation and piece in
-band but failing in at least one direction is at most $24H^4\xi$.
+of that piece have density at most $\xi$ in each list, then the following holds. Consider the pairs of the product that
+exchange in this orientation, in this piece and in band. Those among them for which at least one direction does not
+succeed make up a fraction of at most $24H^4\xi$ of the whole product.
 \end{lemma}
 \begin{proof}
 The sender level $k$ is at most $x_*$ if $r\le y_*$ and at least
 $x_*$ otherwise. A realizing edge of the receiver may use a different
-sender but it has the same level $k$. By \eqref{eq:sweep} a left
-receiving mark has column $<k$ and row $\ge r$, a right one column
-$>k$ and row $<r$. When $r\le y_*$ this forces a strict inequality
+sender but it has the same level $k$. By \eqref{eq:sweep} the receiving
+mark has column $<k$ and row $\ge r$ if it is a left mark, and column $>k$ and row $<r$ if it is a right mark. When $r\le y_*$ this forces a strict inequality
 below $x_*$ or $y_*$, respectively. When $r>y_*$ it forces one above
 $y_*$ or $x_*$. The path visits both vertices, proving the order.
 For the sending mark take its own realizing edge. When all paths visit $M_*$, its ends do, so their event vertices lie on the same strict side
@@ -1927,17 +1915,16 @@ $\ge r$, which determines the side.
 For the fraction bound fix a row in the piece. Let $I'$ be any
 intersection of one interval in each row order on $X'$. We first
 cover all copies $z$ in $I'$ with $C_r(z)\not\subseteq I'$ by at
-most $4H^2$ rare sets. Fix the paused primary column $\iota_r=i$. On the points of $X'$ with this
-column the trace of $I'$ is an interval in the restricted primary order by
-\eqref{eq:iota}. Take its span in the whole order $\sigma_i^P$, which contains no
+most $4H^2$ rare sets. Fix the paused primary column $\iota_r=i$. Consider the points of $X'$ with this
+column. By \eqref{eq:iota} those of them that lie in $I'$ form an interval of the primary order on these points.
+Take the span of this interval in the whole order $\sigma_i^P$. It contains no
 other points of $X'$ with this column. At each such $z$ the shallowest cell
 contained in the span exists by singleton depth. Its index must be
 excluded. Otherwise the deepest available cell at $z$ is inside
 the span, which gives $C_r(z)\subseteq I'$ by restriction to $X'$
-and $\iota_r=i$. At a given depth there are at most two such shallowest
-cells, since at positive depth their parents cross an endpoint of
-the span and each has at most one child inside. At depth zero there
-is at most one. The count follows from at most $H$ primary columns
+and $\iota_r=i$. At depth zero there is at most one such cell. At positive depth the parent of such a
+cell is not contained in the span, so it crosses an endpoint of the span, and only one of its children can lie
+inside. So there are at most two at each depth. The count follows from at most $H$ primary columns
 and $h_0+1\le2H$ depths, all these columns belonging to the piece.
 
 For fixed receiver $z$ apply the cover on the sender list to
@@ -1951,9 +1938,7 @@ The bound is $2H(4H^2+2H(4H^2+1))\xi\le24H^4\xi$.
 \end{proof}
 
 We record the precise use of Lemma \ref{lem:walk}, following \HSSauthors{}
-(7.6)--(7.7). Within a group take two matched lists. In each piece
-$i$ give each list an original partition with reference $Z_i$ constant
-on its parts. Let $Z_z^\circ$ be a member reference independent of
+(7.6)--(7.7). Within a group take two matched lists. For each piece $i$ both lists have an original partition, and the reference $Z_i$ is constant on every part. Let $Z_z^\circ$ be a member reference independent of
 piece. Require, for each member and each matched pair $z,y$,
 \begin{equation}\label{eq:reference}
 \begin{aligned}
@@ -1975,16 +1960,14 @@ satisfies
 Consequently selected heights are within $3D$, so all exchanges there
 are in band by Lemma \ref{lem:band}.
 
-Include the $N_e$ among the rare sets of their piece and call an
-original part good if every such rare density, including the earlier
-ones, is at most $\xi_0=\HH^{-1}$. Suppose for each piece only an
+We also count the sets $N_e$ of a piece among its rare sets. An original part is
+good if each rare set of its piece, including the earlier ones, has density at most $\xi_0=\HH^{-1}$ in it. Suppose for each piece only an
 $o(1)$ fraction are in bad parts. Thus any first-list original
 partition can be $F_*$ by point rarity. Use original sending partitions.
 Suppose that for each case nonexceptional senders are in good parts
 and at nonexceptional receivers each rare density in the relevant
-receiving part is at most $\xi_0^{1/4}$. The product supplied by
-Lemma \ref{lem:walk} contains a nonexceptional pair in the specified
-interval. This one pair shows that both entire parts meet these density
+receiving part is at most $\xi_0^{1/4}$. The product from Lemma \ref{lem:walk} contains a nonexceptional pair that exchanges in the interval given by
+that lemma. This one pair shows that both entire parts meet these density
 bounds. Lemma \ref{lem:success}, applied to the whole product, removes at most
 $24H^4\xi_0^{1/4}=o(1)$ of it. We obtain a positive fraction bounded away from zero
 of nonexceptional double successes in that case and interval satisfying
@@ -2053,7 +2036,7 @@ This second measure makes neighboring block counts comparable even
 when the east proportion is far from $1/2$.
 
 \subsection*{Knots and records}
-Let $A_0$ be the largest power of two at most $\eps D_1/100$, and put
+We write $A_0$ for the largest power of two with $A_0\le\eps D_1/100$, and we set
 \begin{equation}\label{eq:grid}
  g=\lfloor\sqrt W\rfloor,\qquad B_0=2^g,\qquad Q=A_0^7,\qquad
  \G=\{l/B_0:l\in\mathbb Z,\ |l|\le B_0\}.
@@ -2227,8 +2210,8 @@ $2^{O_\eps(s)}$ by \eqref{eq:asym}.
 \end{proof}
 
 Call the members with any listed containment failure exceptional.
-At other members take all pieces together. A time group is occupied at a member if it contains the time $u_e$ of a test
-that the member lists. Its charge is $g$ if some listed test of the group has
+At all other members we treat the pieces together. We call a time group occupied at a member if the member lists a test whose time
+$u_e$ lies in the group. Its charge is $g$ if some listed test of the group has
 slack $\tau_e-\alpha J_V(u_e)\le A_0/B_0$ at this member, and one otherwise. An unoccupied
 group has charge zero.
 
@@ -2263,8 +2246,7 @@ Thus the chosen test remains a candidate, with the same thick refinement, even
 if the image lies in $N_e$. In the reflected corner
 $\alpha\Psi$ lies in $[-A_0,-A_0/2]$. By \eqref{eq:pert} the slack
 against the new $Z_i$ is between $-A_0-D_2$ and $A_0/5+2D_2$, hence
-in $[-6A_0/5,A_0/4]$. It still matches and is listed. The reflected
-group contributes to $f$ unless the image is exceptional. Keeping
+in $[-6A_0/5,A_0/4]$. It still matches and is listed. So the reflected group is counted in $f$, except when the image is exceptional. Keeping
 the group number makes \eqref{eq:reflection} injective on these
 member-group pairs. Each exceptional image accounts for at most $n$
 groups. Thus, summing over nonexceptional actual members,
@@ -2383,9 +2365,8 @@ Every member outside $N_e$ that is eligible for $e$ and has $Z_i$ within $4R$
 of $Z_i(z)$ also lists $e$.
 
 At a member $z$ under consideration let $\cR(z)$ be the set of listed
-rows. For each occupied time group $j$ extend the integer interval
-from its smallest to its largest listed row by $h_b=\lceil b_3D\rceil$
-rows at both ends, calling the result $S_j(z)$. It contains fewer
+rows. Let $j$ be an occupied time group. The integers from its smallest to its largest listed row, together with
+the next $h_b=\lceil b_3D\rceil$ integers on either side, form an interval that we call $S_j(z)$. It contains fewer
 than $2Q$ integers. The number of indices that $z$ lists, together with the indices to which $z$
 itself sends on rows in $\cR(z)$, is at most
 \begin{equation}\label{eq:local}
@@ -2453,8 +2434,7 @@ number between $0$ and $2^L-1$ meeting $S_j(z)$ other than the
 cut block. Give the group's charge to the first bit at which this
 block differs from the cut block, once for each such block.
 Lemma \ref{lem:local} allows at most two blocks per group. Thus total
-bit charge is at most $2Cs$. Keep the bits of the cut block number
-at charge at least $g$ and replace the others by blanks. The resulting
+bit charge is at most $2Cs$. In the number of the cut block we keep only the bits whose total charge is at least $g$. All other bits become blanks. The resulting
 pattern specifies at most $2Cs/g$ bits.
 
 Allow a pair of members with identical patterns and different cut
@@ -2513,9 +2493,8 @@ the ball, were free at the earlier first difference and eligible for pairing by
 maximality.
 Likewise the unmatched members meeting the conditions all have the same
 cut block. There are at most $L$ pair prefixes and at most $2Q$
-rows of cuts of unmatched members. In each such row the cut times differ by
-$O_\eps(D)$ by \eqref{eq:band} with equal second coordinate, since
-the selected heights differ by at most $2D_2$. Row and time determine
+rows of cuts of unmatched members. Two cut times in the same row differ by $O_\eps(D)$. This follows from \eqref{eq:band} with equal
+second coordinate, since the selected heights differ by at most $2D_2$. Row and time determine
 the vertex. Hence by \eqref{eq:labels}, at fixed $X,x$,
 \begin{equation}\label{eq:labelcount}
  \cN_{D_2}(\mathcal J_1)
@@ -2569,10 +2548,8 @@ $\Psi_{x(z)}(u)=\Psi_{x(y)}(u)$. For the index $e$ at $z$,
 \end{aligned}
 \end{equation}
 by \eqref{eq:near} and \eqref{eq:room}. This contradicts the blank
-bit. So no such $a'$ exists. The designated receiving mark is within
-$b_2D<h_b$ rows of $r$ by the estimate preceding \eqref{eq:marktime}
-applied to its realizing edge. It is therefore strictly below both
-cut rows for $r<r_0$ and strictly above both for $r\ge r_0$.
+bit. So no such $a'$ exists. We apply the estimate before \eqref{eq:marktime} to the realizing edge of the designated receiving mark. It shows that
+the row of this mark differs from $r$ by at most $b_2D<h_b$. So the mark is strictly below both cut rows for $r<r_0$ and strictly above both for $r\ge r_0$.
 This proves the violation in the paired case.
 
 \smallskip\noindent\emph{Original parts for grouping.}
@@ -2639,8 +2616,8 @@ $2A_0+2D_2+2R\le3D$, so by \eqref{eq:band} there are at most
 $\lfloor b_1D\rfloor+1\le m$ levels at any row. Set
 $b_*=\lfloor\HH^{1/3}\rfloor$, which dominates every fixed power
 of $m=\HH^{o(1)}$. A member lies in at most $H^{O_\eps(1)}$ rare
-sets, since there is one point fiber, at most one cell per ordinary
-index and at most one $N_e$ per $\sigma,r,k,j,T$ by disjointness.
+sets, since it lies in one point fiber, in no more than one cell for each ordinary index, and, by disjointness, in no
+more than one $N_e$ for each choice of $\sigma,r,k,j,T$.
 Fix a member, possibly outside a good original part $c$. Each rare set
 containing it has density at most $\xi_0$ in $c$. So the number of members of
 $c$ that share some rare set with it is at most
@@ -2709,10 +2686,8 @@ order fewer than $|\TO|/5$ members under consideration admit a cut
 satisfied by every chosen incidence there. Otherwise prescribe such
 a cut at each of them. Lemma \ref{lem:cut} supplies a nonempty
 qualifying family of violations, disjoint from the chosen family.
-Their union contradicts maximality.
-
-At least $(9/10-2/5)|\TO|=|\TO|/2$ members therefore admit neither
-order. At each, opposite marks at the same time already give an
+The union of the two families would satisfy \eqref{eq:price} as well, which is impossible for a maximal family. So there are at least $(9/10-2/5)|\TO|=|\TO|/2$ members at which
+neither order admits such a cut. At each, opposite marks at the same time already give an
 alternating triple by using one twice. Otherwise list the marks by
 increasing time. If the sides changed at most once, a separating
 cut would exist in one of the orders, including when only one side
@@ -2909,10 +2884,11 @@ agents did the rest. GPT-6.3 Astra found the extension to generalized
 configurations and the weighted argument and wrote the proof. Claude Opus
 5.6 directed this work and edited the paper.
 
-Further runs of GPT-6.3 Astra were asked to refute the results. They derived the
+Further runs of GPT-6.3 Astra, the model that wrote the proof, were asked to refute the results. They derived the
 steps of the proof again and found missing conditions and unclear or wrong sentences
-in earlier versions of the text, which we corrected, but no gap in the argument. A run of Claude Opus 5.6 checked
-the references and the definitions. Two programs, written independently of each
+in earlier versions of the text, which we corrected, but no gap in the argument. These runs are not independent checks. One run of Claude Opus 5.6 checked
+the references and the definitions. Another one, which had not seen the work before, read the whole proof line by line in the
+version before the last changes of wording, with special attention to the accumulated losses, and found no mathematical error. Two programs, written independently of each
 other, test finite statements in Sections \ref{sec:geometry} to
 \ref{sec:exchange}, Lemma \ref{lem:margin}, Lemma \ref{lem:construction} and
 the last step of the proof of Theorem \ref{th:etv} on small configurations, among
@@ -2921,11 +2897,11 @@ finite instances and say nothing about the uniform estimates. The programs are a
 \url{https://github.com/macklpgr/short-caps}.
 
 No person has checked the proof, no part of it has been formalized, and the
-paper has not been peer reviewed. The proof depends on the ideas of
-\cite{HSS}. The authors of \cite{HSS} state that they verified their proof
-themselves, and that their draft came out of extensive interactions with ChatGPT
-6.3 Astra. The same model wrote our proof and derived it again, so these checks
-are not independent of each other. We have not been in contact with them.
+paper has not been peer reviewed. The proof depends on the ideas of Hu, Shao and Shen \cite{HSS}. They state that they had developed the geometric reduction and the adaptive selection of
+paths in \cite{HSS1}, that sweeps, complementary bounds and alternating marks were ideas from discussions among
+the three of them since 2025, which they gave to ChatGPT as hints, that a draft of the proof came out of
+extensive interactions with ChatGPT 6.3 Astra, and that they then verified the proof independently and rewrote the
+draft. We have not been in contact with them.
 
 \begin{thebibliography}{99}
 \bibitem{Baek} J.~Baek, \emph{On the Erd\H{o}s--Tuza--Valtr conjecture}, European J. Combin. \textbf{124} (2025), 104085. \href{https://doi.org/10.1016/j.ejc.2024.104085}{doi:10.1016/j.ejc.2024.104085}, \href{https://arxiv.org/abs/2206.04260}{arXiv:2206.04260}.
