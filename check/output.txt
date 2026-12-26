@@ -1,0 +1,143 @@
+non-Pappus ------------------++-+--+-+++-++++-----+++++++-++-----++++--+-+++++++++-++-----+-+++
+word 01 02 03 23 13 45 46 78 48 68 58 08 05 06 04 07 28 18 25 26 38 47 27 56 16 36 57 17 15 12 14 24 37 35 34 67
+packet control rejected (0, 1, 2)
+arrow control rejected ++++++++++++++++++-- ('late end', 4, 5, 1)
+hole control rejected ('row', 2, 1, 4)
+missing double center rejected ('double', 3, 1, 4)
+6 unique 908 {'pairs': 25890, '3.2': 313811, 'arrays': 35324, 'strict_row': 7924, 'row_nonred': 0, 'words': 1726, 'strict_col': 191, 'col_nonred': 0, 'active_nonred': 545}
+strict double 4 2 6 ((1, 3), (2, 2)) [5, 6, 4] [3, 2, 1]
+7 unique 115 {'pairs': 2688, '3.2': 49248, 'arrays': 3274, 'strict_row': 1758, 'row_nonred': 0, 'words': 128, 'active_nonred': 99, 'strict_col': 11, 'col_nonred': 0, 'double': 1}
+strict double 4 2 5 ((1, 3), (2, 2)) [7, 5, 4] [3, 2, 1]
+8 unique 127 {'pairs': 3584, '3.2': 87755, 'arrays': 4643, 'strict_row': 2909, 'row_nonred': 0, 'words': 128, 'active_nonred': 202, 'strict_col': 63, 'col_nonred': 0, 'double': 13}
+strict double 4 2 6 ((1, 4), (2, 3)) [7, 6, 4] [3, 2, 1]
+9 unique 128 {'pairs': 4608, '3.2': 140697, 'arrays': 6525, 'strict_row': 4331, 'row_nonred': 0, 'words': 128, 'active_nonred': 416, 'strict_col': 41, 'col_nonred': 0, 'double': 5}
+non-Pappus {'pairs': 72, '3.2': 2021, 'arrays': 114, 'strict_row': 58, 'row_nonred': 0, 'active_nonred': 20, 'words': 2}
+
+half-periods by n: {2: 1, 3: 2, 4: 16, 5: 768, 6: 60, 7: 90, 8: 60, 9: 40}   acyclic uniform sign maps by n: {4: 14, 5: 264, 6: 11904}
+
+statement                                                          tests failed
+exposed elements lemma                                             90462      0
+(3.8) log N <= B + mu h                                             5642      0
+(3.8) S(P) <= 2h-2                                                  1960      0
+largest cap+cup polygon = largest independent set                   1755      0
+ranks agree with chains                                             6473      0
+(3.4) A,U <= h-1 and qA+pU <= C0+pE                                26156      0
+paths: unit jumps east on entering, north on leaving               27623      0
+x<=u and v<=y at all thresholds                                    27623      0
+ending paths distinct                                               6506      0
+(3.8) |X| <= binom(S,A)                                             6506      0
+chains are independent                                            166153      0
+join lemma: independent, size i+j                                 140354      0
+(3.4) qi+pj <= 2pqh                                                96070      0
+(3.7) four strict rank inequalities                                51786      0
+negated slopes: ending vertex (z, A-x)                              6452      0
+two sweeps: linear, single exchange, ends                          12904      0
+(3.10) two implications                                           178266      0
+(3.9) y_b < r <= y_a                                               51888      0
+(3.9) k_r(a) <= x_a <= l < x_b <= k_r(b)                           51888      0
+(8.5) component limits at a tie                                    51888      0
+visitors: both event vertices on one side                         193815      0
+(3.11) pi_j = sigma_i on visitors, inverts before-edges           193815      0
+attainment test and order at the threshold                       1679628      0
+marks are interior                                                 40823      0
+split lemma: before/after ranks                                   165593      0
+(3.12) A(Y), U(Y) from the split ranks                            100427      0
+entry in both spans is red                                         22138      0
+bridged caps and cups fit in P                                     22076      0
+receiving mark versus common vertex                               670554      0
+levels have the same order on both sides of a row                  31236      0
+traces are intervals                                               21164      0
+(8.11) levels and P_e in Y_G                                       15975      0
+saved sets P_e are disjoint                                        15975      0
+at most two saved suffixes, covering                               21164      0
+(4.2) table of slacks                                              10698      0
+(4.3) height identity                                              21396      0
+Lemma 11: A(Y) <= a+2d if R<=L                                      6476      0
+Lemma 11: U(Y) <= c+2d if L<=R                                      6432      0
+(3.1) slope order on triples                                       38236      0
+(3.1) above the tie iff sign +                                    114708      0
+(6.3) transfer to the primary orders                               76217      0
+(3.2) both signs occur                                             32656      0
+number of sign systems is 2, 8, 62, 908                                1      0
+   of these, entries strictly inside both spans                      337      0
+non-Pappus half-periods (certificate checked)                         15      0
+order types: closure idempotent and monotone                        1779      0
+order types: maximal closed sets miss one label                     1779      0
+order lemma: linear order, packets (3.3)                            6645      0
+order lemma: constructed half-period has the signs                  6645      0
+(3.5) height distance <= 2d                                         6000      0
+selection lemma, all labellings m<=3                                6964      0
+selection lemma, random labellings m=4..6                           3030      0
+selection lemma: a_0 is odd                                         2350      0
+patterns: no 101 with 010                                           1500      0
+patterns: at most 1+k+binom(k,2) from k prefixes                    1500      0
+end sets alternate at most twice                                    9000      0
+(7.1) telescoping bound                                             1463      0
+(7.2) L_y([P_y]) = 1                                                1463      0
+(7.2) cubic inequality                                              7547      0
+mean cube <= 6/a0                                                    292      0
+(7.5) zeta^2 <= 2c + 2 mean distance                                 740      0
+(7.5) average of c <= zeta + 1/a0                                    292      0
+walk: constant on products, reversible                               292      0
+walk: positive pairs within a0+1 moves                              1463      0
+shortest violating interval                                         2567      0
+minimal transversals occur at depth i                               2391      0
+at most b^i minimal transversals                                    1500      0
+rejected subsets are minimal transversals                          13200      0
+at most two shallowest cells per depth                               713      0
+retained red entries and best block pair                             638      0
+margin: p log(1/p) > q log(1/q), exact                              6320      0
+margin: lower bound positive on the grid                               5      0
+margin: tends to (1-ln 2)/2 at 1/2                                     5      0
+margin lemma (2.4) on the grid                                     61554      0
+construction: size, general position                                  27      0
+construction: caps <= i edges, cups <= j edges                        27      0
+construction: convex subsets <= max(i+j,1)                            27      0
+Theorem 1, case r+s<=h: equality                                    3364      0
+Theorem 1, case r+s>h: C(h,k) <= 2 sum                             32509      0
+(12.1) entropy bounds for binomials                                 3081      0
+lower bound: maximum >= sum, n<=7                                     45      0
+exhaustive maximum = sum, n<=5                                        13      0
+
+damaged statement (must fail)                                   counterexamples
+exposed: "first" only                                                     14224
+(3.8) with binom - 1                                                       3017
+join: size i+j+1                                                         140354
+(3.4) with p, q exchanged                                                  1115
+(3.7) at the cut before the event                                         34170
+(3.9) with k_r(a) < x_a                                                   50420
+(3.9) sweep built with y_c < j                                            51753
+(3.11) with pi_(j-1)                                                      67867
+entry in a red row and a red column is red                                   61
+Lemma 11 with 2d replaced by 2d-1                                           262
+(3.1) with ac extreme                                                     19211
+split lemma, before/after exchanged                                       55945
+(6.3) with sigma_(i-1)                                                    13377
+(3.5) with 2d-1                                                             946
+selection lemma with discrepancy 0                                         5218
+patterns: at most k+binom(k,2)                                               85
+end sets alternate at most once                                               4
+(7.2) with factor 9 on the left                                            3322
+(7.5) without the distance term                                               1
+margin lemma, mu replaced by lambda                                        1041
+construction: convex subsets <= i+j-1                                        18
+Theorem 1: factor 1 for the single term                                   32509
+Theorem 1: k itself always in the range                                    7308
+lower bound sets also avoid n-1 points                                       35
+
+formula N(n,a,u): (n, a, u, sum, exhaustive maximum, search nodes)
+   (3, 3, 3, 2, 2, 2)
+   (4, 3, 3, 2, 2, 2)
+   (4, 3, 4, 3, 3, 3)
+   (4, 4, 3, 3, 3, 3)
+   (4, 4, 4, 4, 4, 5)
+   (5, 3, 4, 3, 3, 3)
+   (5, 3, 5, 4, 4, 4)
+   (5, 4, 3, 3, 3, 3)
+   (5, 4, 4, 6, 6, 24)
+   (5, 4, 5, 7, 7, 673)
+   (5, 5, 3, 4, 4, 4)
+   (5, 5, 4, 7, 7, 673)
+   (5, 5, 5, 8, 8, 12348)
+
+ALL PASSED  (4698640 tests, 24 controls)

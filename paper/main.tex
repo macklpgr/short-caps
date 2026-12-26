@@ -1,0 +1,2923 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Convex polygons, cups and caps up to a polynomial factor},pdfauthor={Mack Grenfell, Wilhelm Klopp, Dave Askey}]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\epsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Om}{\Omega}
+\newcommand{\TO}{\widetilde\Omega}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dn}{\operatorname{dens}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\HSSauthors}{Hu--Shao--Shen}
+\newcommand{\lefts}{\mathsf L}
+\newcommand{\rights}{\mathsf R}
+\title{Convex polygons, cups and caps up to a polynomial factor}
+\author{Mack Grenfell}
+\author{Wilhelm Klopp}
+\author{Dave Askey}
+\date{26 December 2026}
+\subjclass[2020]{52C10, 05D10, 52C40}
+\keywords{Erd\H{o}s--Szekeres conjecture, Erd\H{o}s--Tuza--Valtr conjecture, cups and caps, generalized configurations, convex bodies}
+\begin{document}
+\begin{abstract}
+Let $3\le a,u\le n\le a+u-2$, and let $N(n,a,u)$ be the largest number of
+points in the plane, no three on a line and with distinct $x$-coordinates,
+with no $n$ points in convex position, no cap with $a$ points and no cup with
+$u$ points. Erd\H{o}s, Tuza and Valtr conjectured in 1996 that
+$N(n,a,u)=\sum_{i=n-u}^{a-2}\binom{n-2}{i}$. We prove that for every
+$\eps>0$ this is true up to a factor $n^{O_\eps(1)}$ if $a,u\ge\eps n$.
+The main step is the following bound. If a finite set $P$ of points in general
+position has at most $h$ points in convex position and at most $ph$ edges in a
+cap, where $\eps\le p\le1/2$, then $\log_2|P|\le H(p)h+O_\eps(\log(h+2))$,
+where $H$ is the binary entropy function. For $p=1/2$ the condition on the
+caps can be dropped. The bound is then the recent theorem of Hu, Shao and Shen
+that $\mathrm{ES}(n)\le2^{n+O(\log n)}$, and our proof is a weighted version of
+theirs. It works for generalized configurations. So the bound
+$2^{n+O(\log n)}$ also holds for generalized configurations and, by a theorem
+of Dobbins, Holmsen and Hubard, for families of pairwise non-crossing convex
+bodies in general position. The proof was found and written by AI systems and
+has not been checked by a person.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+All sets of points and all configurations in this paper are finite, and $n\ge3$
+is an integer. A set of points in the plane is in general position if no three of them are
+on a line, and in convex position if every point is a vertex of the convex
+hull. Let $\mathrm{ES}(n)$ be the smallest number such that every set of
+$\mathrm{ES}(n)$ points in general position contains $n$ points in convex
+position. Erd\H{o}s and Szekeres \cite{ES35,ES60} conjectured that
+$\mathrm{ES}(n)=2^{n-2}+1$ and proved
+$2^{n-2}+1\le\mathrm{ES}(n)\le\binom{2n-4}{n-2}+1$. Suk \cite{Suk} proved
+$\mathrm{ES}(n)\le2^{n+o(n)}$. After improvements of the error term in
+\cite{HMPT,HSS1}, Hu, Shao and Shen \cite{HSS} proved in December 2026 that
+\begin{equation}\label{eq:hss}
+ \mathrm{ES}(n)\le2^{n+O(\log n)} .
+\end{equation}
+
+The classical upper bound comes from cups and caps. Choose coordinates in
+which the points have distinct $x$-coordinates. A \emph{cap} is a set of
+points whose consecutive slopes decrease from left to right, a \emph{cup}
+one whose consecutive slopes increase. By \cite{ES35} a set with no cap of
+$a$ points and no cup of $u$ points has at most $\binom{a+u-4}{a-2}$ points,
+and this is sharp. Erd\H{o}s, Tuza and Valtr \cite{ETV} studied all three
+conditions together. Let $N(n,a,u)$ be the largest size of a set of points
+in general position and with distinct $x$-coordinates that contains no $n$
+points in convex position, no cap of $a$ points and no cup of $u$ points.
+They conjectured that
+\begin{equation}\label{eq:etvconj}
+ N(n,a,u)=\sum_{i=n-u}^{a-2}\binom{n-2}{i}\qquad
+ \text{for }a,u\le n\le a+u-2,
+\end{equation}
+proved that the right-hand side is a lower bound, and proved that
+the conjecture for all $a$ and $u$ is equivalent to its case $a=u=n$, which is the
+Erd\H{o}s--Szekeres conjecture. Baek \cite{Baek} proved \eqref{eq:etvconj} for $a=4$ and $u=n$. The other cases with $a=4$ follow from the bound for cups and caps.
+Baek and Balko \cite{BB} proved a version with split polygons.
+
+\begin{theorem}\label{th:etv}
+For every $\eps>0$ there is a constant $C$ such that for all $n\ge3$ and
+all integers $a,u$ with $\eps n\le a,u\le n\le a+u-2$ and $a,u\ge3$,
+\[
+ \sum_{i=n-u}^{a-2}\binom{n-2}{i}\ \le\ N(n,a,u)\ \le\
+ n^{C}\sum_{i=n-u}^{a-2}\binom{n-2}{i}.
+\]
+\end{theorem}
+
+The bound \eqref{eq:hss} alone gives only $N(n,a,u)\le2^{n+O(\log n)}$. If
+$a=pn$ with a fixed $p<1/2$, the sum in Theorem \ref{th:etv} is
+$2^{(H(p)+o(1))n}$, which is exponentially smaller. The equivalence proved
+in \cite{ETV} does not help here either. It adds suitable point sets to a set
+that violates \eqref{eq:etvconj} and obtains a set that violates the
+Erd\H{o}s--Szekeres conjecture. The sizes are added, so a violation by a
+large factor for small $a$ can disappear in the error term of \eqref{eq:hss}.
+
+Theorem \ref{th:etv} follows from a bound for sets with short caps. We state
+it for generalized configurations. These are finite sets of points in which
+the lines through pairs of points are replaced by pseudolines \cite{GP81,GP84}.
+They are described by simple allowable sequences or, for at least three points,
+equivalently by uniform acyclic oriented matroids of rank three. One half-period of
+the sequence is enough. It starts with a linear order of the points and exchanges
+neighbours until every pair has been exchanged once. We call it a simple allowable
+half-period. Section \ref{sec:geometry} contains the definitions that we need. All
+subsets of a configuration with one or two points are convexly independent. Every set of points in general position is a
+generalized configuration. Caps and cups are defined with respect to the initial
+order of the half-period, just as they depend on the choice of the
+$x$-axis for points. One configuration can have several such descriptions, and the
+following theorem holds for each of them.
+
+\begin{theorem}\label{th:main}
+For every $0<\eps\le1/2$ there is a constant $C_\eps$ with the following
+property. Let $\eps\le p\le1/2$ and let $P$ be a nonempty generalized
+configuration, given by a simple allowable half-period, in which every convexly independent subset has at most $h$
+elements and every cap has at most $ph$ edges, where $h\ge1$. Then
+\begin{equation}\label{eq:main}
+ \log_2 |P|\le H(p)\,h+C_\eps\log_2(h+2),
+ \qquad H(p)=-p\log_2p-(1-p)\log_2(1-p) .
+\end{equation}
+For $p=1/2$ the condition on the caps can be omitted. Caps and cups can
+be exchanged.
+\end{theorem}
+
+The theorem is sharp up to the term $O_\eps(\log h)$ (Corollary
+\ref{cor:sharp}). We do not know whether $C_\eps$ can be chosen
+independently of $\eps$. We did not compute $C_\eps$. The parameters in the proof make it
+extremely large, so the theorem is an asymptotic statement and gives no useful
+bound for small $h$. For $p=1/2$ and points in the plane, Theorem
+\ref{th:main} is the main theorem of \cite{HSS}.
+
+\begin{corollary}\label{cor:general}
+Let $g(n)$ be the smallest number such that every generalized configuration
+of $g(n)$ points contains $n$ convexly independent points, and let
+$b(n)$ be the smallest number such that every family of $b(n)$ pairwise
+non-crossing convex bodies in the plane in general position contains $n$
+bodies in convex position. Then $b(n)=g(n)\le2^{n+O(\log n)}$.
+\end{corollary}
+
+Here a convex body is a nonempty compact convex set, as in \cite{DHH}. A family of convex bodies is in convex position if no body is contained
+in the convex hull of the union of the others, and in general position if
+every three bodies are in convex position. Two bodies $A$ and $B$ are
+non-crossing if $A\setminus B$ and $B\setminus A$ are simply connected. In
+particular, disjoint bodies are non-crossing. The equality $b(n)=g(n)$ is a
+theorem of Dobbins, Holmsen and Hubard \cite{DHH}. The best bound known
+before was $2^{n+O(\sqrt{n\log n})}$, by Holmsen, Mojarrad, Pach and Tardos
+\cite{HMPT}.
+
+\subsection*{The method, and what is new}
+The method is that of Hu, Shao and Shen \cite{HSS}. The two sweeps, the
+selection of steps by a parity argument, the grouping of copies, the walks on
+matched lists, the complementary bounds, the perturbation of words, the cuts
+and the iteration are all theirs. Where a lemma corresponds to a part of \cite{HSS}, we name that part. Two things are new.
+
+First, we use only the order of the slopes, not their values. A few steps in
+\cite{HSS} use coordinates, for example that the slope of a chord is a weighted
+average. They can be replaced by arguments about the order.
+This gives the result for generalized configurations.
+
+Second, we count with weights. In \cite{HSS} each point of $P$ is encoded by a
+word in two letters, one for caps and one for cups, and words are counted
+uniformly. This gives $2^h$. We give the two letters the probabilities $p$
+and $1-p$, so that a word with $ph$ cap letters among $h$ letters has
+probability $2^{-H(p)h}$. When a cap with $i$ edges and a cup with $j$ edges
+are joined to a convex polygon, we use the weight $(1-p)i+pj$ in place of
+the number of vertices $i+j$. It turns out that the two choices fit
+together: a word with $h+s$ letters and a probability of at most $2^{-H(p)h}$
+has a weight that exceeds the weight $2p(1-p)h$ of a cap with $ph$ edges and a
+cup with $(1-p)h$ edges by at least a constant times $s$ (Lemma \ref{lem:margin}).
+
+Because the weights enter almost every estimate, we give a complete proof of
+Theorem \ref{th:main} and do not refer to \cite{HSS} for any step. We also
+include a short proof of the lower bound in Theorem \ref{th:etv}, which is due to
+\cite{ETV}. We use \cite{DHH} for the equality in Corollary \ref{cor:general}. The reader who knows \cite{HSS} can
+follow the same order of sections.
+
+\section{Notation and an entropy inequality}\label{sec:margin}
+All logarithms are binary unless written $\ln$. Fix $0<\eps\le p\le 1/2$ and put
+\begin{equation}\label{eq:cost}
+ q=1-p,\quad \lambda=-\log p,\quad \mu=-\log q,\quad
+ R_0=\lambda-\mu,\quad H_2(p)=p\lambda+q\mu .
+\end{equation}
+We count the edges of a chain, even when a threshold is stated in vertices.
+
+In Theorem \ref{th:main} we can replace $h$ by $\max(2,\lceil h\rceil)$, at a
+cost of at most one in the leading term and in the logarithm. So we assume that
+$h\ge2$ is an integer. We write $H_2$ for the entropy function, because $H$ is
+used for $h+2$ below.
+
+From here to the end of Section \ref{sec:iteration} we keep the hypotheses of
+Theorem \ref{th:main}. So $P$ is nonempty and given by a fixed simple allowable
+half-period, its convexly independent subsets have at most $h$ elements,
+and its caps have at most $ph$ edges if $p<1/2$. For $p=1/2$ caps are
+arbitrary.
+
+Here is the reason for two different uses of $p$. In a binary word
+an east step records a cap increment and a north step a cup increment.
+Give east and north probabilities
+$p,q$ independently. For a word $V$ of length $h+s$ with $a$ east steps,
+\begin{equation}\label{eq:prob}
+ \PP(V)=2^{-B-\mu s+R_0(ph-a)},\qquad B=hH_2(p).
+\end{equation}
+For the geometry use the linear form $qi+pj$ on a cap and a cup of
+lengths $i,j$, respectively. Its value at $(ph,qh)$ is $C_0=2pqh$.
+Let $f_1,f_2$ be the numbers of east and north steps among the first $u$
+steps of $V$. The height relevant to this form is
+\begin{equation}\label{eq:J}
+ J_V(u)=2(q f_1-p f_2)=2(f_1-pu).
+\end{equation}
+It has mean zero in the word measure. The following strict gain will
+separate the two sides of a geometric join.
+
+\begin{lemma}\label{lem:margin}
+There are $0<\delta<1/10$ and $\gamma>0$ depending only on $\eps$
+such that for $s>0$ and $a+c=h+s$,
+\begin{equation}\label{eq:margin}
+ R_0(ph-a)\le(\mu+2\delta)s
+ \quad\Longrightarrow\quad qa+pc\ge C_0+\gamma s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $p<1/2$ the excess $qa+pc-C_0$ is $ps-(q-p)(ph-a)$. Its ratio to $s$ is
+at least $p-(q-p)(\mu+2\delta)/R_0$ under the stated condition.
+At $\delta=0$ this lower bound is $(p\lambda-q\mu)/R_0$.
+The numerator vanishes at $0$ by continuity and at $1/2$, and has
+second derivative $(1/q-1/p)/\ln 2<0$ between them.
+Also $(q-p)/R_0\to(\ln 2)/2$ at $1/2$, giving the positive
+limit $(1-\ln 2)/2$ for the lower bound. So $(q-p)/R_0$ and this bound extend
+continuously to $[\eps,1/2]$, and the bound is positive there. By compactness
+we can fix a positive $\delta$ and then $\gamma\le1/2$ for all $p<1/2$. At $p=1/2$ itself the excess is exactly $s/2$.
+\end{proof}
+
+Section \ref{sec:reduction} starts with a guide to the rest of the proof.
+
+\section{Formal slopes and rank paths}\label{sec:geometry}
+A simple allowable half-period starts at a linear order $\prec$ on $P$,
+makes adjacent transpositions, and interchanges each pair once. It ends
+in reverse order. Attach distinct real numbers $\theta_{ab}=\theta_{ba}$,
+called slopes, to the swaps, decreasing in the order in which the swaps
+occur. A swap is also called an event, and at it the two elements
+are tied. Earlier positions in a permutation are called higher. A cut is
+a value of $\theta$ between successive events, or beyond them at either end,
+where nothing is tied. Restrictions keep the same slopes and cuts. For $a\prec b\prec c$ restriction to the triple gives
+exactly the alternatives
+\begin{equation}\label{eq:bet}
+ \theta_{ab}<\theta_{ac}<\theta_{bc}\quad(+),\qquad
+ \theta_{ab}>\theta_{ac}>\theta_{bc}\quad(-).
+\end{equation}
+Write $[a,b,c]$ for this sign and extend by alternation. For $a\prec b$,
+$w$ is above the tie $ab$ exactly when $[a,b,w]=+$. For $w$ to the left,
+between, or to the right the respective tests are $\theta_{wa}<\theta_{ab}$,
+$\theta_{aw}>\theta_{ab}$, or $\theta_{bw}>\theta_{ab}$, by the pair orders.
+
+We use the usual circuit description of convex independence. On four
+distinct labels in any order the signs, up to a common factor, are
+\begin{equation}\label{eq:circuit}
+ ([b,c,d],-[a,c,d],[a,b,d],-[a,b,c]).
+\end{equation}
+Each sign belongs to the label that its bracket omits. A restriction is
+convexly independent when none of its quadruples has a singleton sign, that
+is, one sign different from the other three. For a planar realization these are the signs
+of the coefficients in the affine dependence, by expansion in minors.
+A point in the hull of the others belongs to a triangle of others, since
+a convex combination with minimal support has affinely independent
+support (otherwise vary its coefficients along a dependence until one
+vanishes). General position rules out smaller support. This gives the
+usual definition. With distinct abscissas, order the values
+$\eta-\theta\xi$ at a point $(\xi,\eta)$ from largest to smallest as
+$\theta$ decreases. The swaps occur at the ordinary slopes. Swaps
+at the same slope are disjoint. Put them in any order and give all swaps
+distinct formal slopes in the resulting order. This preserves every triple,
+because its three ordinary slopes are distinct. A generic
+choice of axis gives distinct abscissas. Negating all formal slopes
+preserves the initial order if we reverse the sequence and reverse each
+permutation. It interchanges the two types of chains and preserves
+\eqref{eq:circuit} up to sign.
+
+\begin{lemma}[Exposed elements of a half-period]\label{lem:exposed}
+An element of a restriction is never a singleton sign in a circuit
+of that restriction if and only if it appears first or last at some
+strict cut of its restricted half-period.
+\end{lemma}
+\begin{proof}
+First, both signs occur in \eqref{eq:circuit}. A permutation of the
+four labels merely permutes the corresponding signs up to a common
+factor, so take $a\prec b\prec c\prec d$. Equal circuit signs would
+force $[a,b,c],[a,b,d],[a,c,d]$ to alternate, which is impossible
+by comparing $\theta_{ab},\theta_{ac},\theta_{ad}$ using \eqref{eq:bet}.
+
+Fix the element $e$. Orient the pairs of other points by $i\to j$
+when $[e,i,j]=+$. A directed triangle is equivalent to three equal
+signs at the other points of \eqref{eq:circuit} with $a=e$, hence
+to a singleton at $e$. Order the others by increasing $\theta_{ei}$
+and color them by their side of $e$ in $\prec$. By \eqref{eq:bet}
+arrows run forward within a color and backward between colors.
+Three points in slope order with colors alternating form a directed
+triangle. If there are no such three, the colors form at most two
+blocks, and the arrows are transitive, ordering the blocks in reverse
+sequence and preserving their internal orders. These blocks are
+separated by a slope cut exactly when $e$ can appear first or last.
+Indeed at threshold $\theta$ it is first if the left slopes exceed
+$\theta$ and the right ones are smaller, and last for the reversed
+inequalities. This also covers an empty color class.
+\end{proof}
+
+\begin{lemma}[Order for abstract order types]\label{lem:order}
+The same model is available for any uniform acyclic rank-three
+oriented matroid, preserving its triple signs.
+\end{lemma}
+\begin{proof}
+For clarity we give the argument using the defining sign axioms.
+Circuits have signs \eqref{eq:circuit}, both signs occur by acyclicity,
+and we use circuit elimination and the three-term chirotope sign axiom.
+Let $\operatorname{cl}(S)$ add to $S$ each singleton positive of a
+circuit with all negatives in $S$. The circuit is a witness for this label over $S$. The operation is
+monotone and idempotent. Indeed, let a label $x$ outside
+$\operatorname{cl}(S)$ have a witness over $\operatorname{cl}(S)$. Eliminate
+a negative outside $S$ against its own witness over $S$. Elimination gives
+a circuit whose signs come from the two old ones with the eliminated label
+absent. Only $x$ can be positive there, and it is, since both signs occur.
+Each elimination reduces the number of negatives outside $S$. In the end
+$x$ has a witness over $S$, a contradiction. For closed
+$S$ and distinct $x,y$ outside it, $x\in\operatorname{cl}(S\cup\{y\})$
+and $y\in\operatorname{cl}(S\cup\{x\})$ are incompatible. Eliminating
+$y$ would give a witness for $x$ over $S$. In both applications the
+circuits cannot be opposites since each has three negatives. A maximal
+proper closed set therefore misses a single element $e$. Indeed the
+empty set is closed, and if a maximal proper closed set missed two
+elements, adjoining either and taking closure would give the whole
+ground set, contrary to the incompatibility just proved. In particular
+$e$ is never the singleton in \eqref{eq:circuit}.
+
+Put $e$ first and order the others by $i\prec j$ when $[e,i,j]=+$.
+A directed triangle would make the last three signs in \eqref{eq:circuit}
+with $a=e$ equal, which is impossible. Thus this is a linear order.
+For $a\prec b\prec c\prec d$ the sequence
+\begin{equation}\label{eq:packet}
+ [a,b,c],\ [a,b,d],\ [a,c,d],\ [b,c,d]
+\end{equation}
+changes sign at most once. If $a=e$ this follows at once. Otherwise
+take any three entries. They have a common label $k$, and they belong to
+the pairs $ij,il,jl$ in this order, where $i\prec j\prec l$ are the other
+three labels. With $s_i=[k,e,i]$ and likewise for $j,l$, the sign
+axiom says that
+$s_i[k,j,l],-s_j[k,i,l],s_l[k,i,j]$ are not all equal. Multiply by
+$s_i s_j s_l$. Since $s_i=+$ exactly for $i\prec k$, the sign
+$s_i s_j[k,i,j]$ equals the sign on that triple in increasing order.
+So the products are the entries for $jl,il,ij$ with the middle one
+negated, and the three entries do not alternate.
+
+To realize such a sign system, remove its first element $a$ and use
+induction, starting with at most two labels. Stably sort the remaining
+swaps $bc$, $b\prec c$, putting those with $[a,b,c]=+$ first.
+For $b\prec c\prec d$ the old order is $cd,bd,bc$ when $[b,c,d]=+$
+and $bc,bd,cd$ otherwise. In either order \eqref{eq:packet} puts
+the positive class first, since its first three signs are read backwards in the
+former case and forwards in the latter. Hence this sorting commutes only disjoint
+swaps, which preserves adjacency. At the division between classes
+move $a$ from first to last by adjacent swaps. It encounters $c$ before
+$b$ for a positive pair, after their interchange, and $b$ before $c$
+for a negative pair, before their interchange. This gives exactly
+\eqref{eq:bet} with the prescribed signs.
+\end{proof}
+
+A chain is an increasing list in $\prec$. A cap has strictly decreasing
+successive slopes, a cup strictly increasing ones. Lengths zero and one
+qualify for either. For nonempty $X\subseteq P$ write $A(X),U(X)$ for
+the maximum cap and cup lengths, $S(X)=A(X)+U(X)$ and $E(X)=S(X)-h$.
+
+\begin{lemma}[Formal-slope version of \HSSauthors, \S2]\label{lem:join}
+A chain of either type is convexly independent. For a cap and a cup
+with the same two distinct endpoints and respective lengths $i,j$,
+the union is convexly independent of size $i+j$. Consequently
+\begin{equation}\label{eq:join}
+ A(X),U(X)\le h-1,\quad qi+pj\le C_0,\qquad
+ qA(X)+pU(X)\le C_0+p E(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A chord slope lies between the extreme slopes of its constituent edges,
+by splitting off the final edge and applying \eqref{eq:bet} inductively.
+Thus all triples of a cap in increasing order are negative and all
+triples of a cup positive. Each cap edge has the other cap vertices
+below its tie, and the interior vertices are above the endpoint tie.
+The statements reverse for cups. The interiors are disjoint. At the
+endpoint tie every inner cup point lies below the two endpoints.
+At higher slopes the left endpoint stays above it, and at lower slopes
+the right endpoint does so, since each pair interchanges only once.
+Thus the top two tied at a cap edge support the entire union from above.
+Likewise an inner cap point stays above the right endpoint at higher
+slopes and above the left one at lower slopes, so each cup edge
+supports the union from below.
+
+Each endpoint of a supporting edge is first or last immediately
+on one side of its tie in the restriction.
+Lemma \ref{lem:exposed} proves independence. The size is
+$(i+1)+(j+1)-2=i+j$, also for two single edges.
+For a lone nonsingleton chain use its chord for the other chain.
+A singleton is independent directly. Finally
+$qi+pj=p(i+j)+(q-p)i$, with $i+j\le h$ and $i\le ph$ when $q>p$.
+The same computation with $A+U=h+E$ proves the last inequality.
+\end{proof}
+
+For a word $V$ of east and north steps set $H_V=f_1-f_2$, its raw
+height, so $H_V(u)=J_V(u)+(2p-1)u$ through its length.
+Extend both heights constantly beyond the end. Use integer times and
+supremum distance. In comparing words of unequal lengths we always
+use raw heights. At equal length the two distances coincide.
+If two traversals with pauses on a common clock differ by at most $d$
+in each coordinate, then
+\begin{equation}\label{eq:paths}
+ \norm{H_V-H_{V'}}\le 2d.
+\end{equation}
+Indeed, for any time of the longer word take a clock slot where this word
+has reached it. If the coordinate differences are $i,j$ there, the times
+differ by $|i+j|$ and the heights by $|i-j|$. Raw heights are
+$1$-Lipschitz, also beyond the end, so moving the other word to the same
+time gives at most $|i-j|+|i+j|=2\max(|i|,|j|)$.
+
+For $a\in X$ define four ranks at threshold $\theta$ by maximizing lengths,
+with length zero always admissible. The edge indicated below is incident
+with $a$.
+\begin{equation}\label{eq:ranks}
+\begin{array}{c|cc}
+ &\text{ending at }a&\text{starting at }a\\ \hline
+ \text{cap}&x\quad(\text{last}\ge\theta)&w\quad(\text{first}\le\theta)\\
+ \text{cup}&z\quad(\text{last}\le\theta)&v\quad(\text{first}\ge\theta)
+\end{array}
+\end{equation}
+The inequalities refer to slopes. Write $A=A(X), U=U(X)$ and
+$y=U-z,\ u=A-w$. The ending vertex $(x,y)$ and starting vertex $(u,v)$
+move weakly northeast as the threshold decreases. Each traces a path
+from $(0,0)$ to $(A,U)$ on filling jumps with unit steps and padding
+the ends. It passes through the vertices at all ties and at all cuts.
+Indeed only $x,v$ can grow on entering a tie and only $y,u$
+on leaving it. At the highest exterior
+cut $x=v=0$, at the lowest $z=w=0$. So the ending path is padded
+vertically at the start and horizontally at the end, and the starting
+path conversely. We use subscripts for points
+and superscripts for sets where necessary.
+
+\begin{lemma}[\HSSauthors, \S2, adapted]\label{lem:separate}
+At every threshold $x\le u$ and $v\le y$. At the event of $a\prec b$
+in $X$,
+\begin{equation}\label{eq:sep}
+ x_a<x_b,\qquad y_a>y_b,\qquad u_a<u_b,\qquad v_a>v_b .
+\end{equation}
+Consequently the ending paths distinguish the points of $X$. In
+particular, with $N=|P|$,
+\begin{equation}\label{eq:crude}
+ |X|\le\binom{S(X)}{A(X)},\qquad
+ \log N\le B+\mu h,\qquad S(P)\le 2h-2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Joining the two cap chains at the point gives $x+w\le A$, and joining
+the two cups gives $z+v\le U$. Distinct incident edges have distinct
+slopes, so the slope conditions across a join are strict. At the event
+one can append $ab$ to either ending chain at $a$ or prepend it to
+either starting chain at $b$, proving \eqref{eq:sep}. The two ending
+vertices are incomparable in the coordinate order. No single path
+contains both, proving the binomial bound. All paths on $P$ have length
+$S(P)$ and by \eqref{eq:prob} each has mass at least $2^{-B-\mu h}$,
+since $R_0(ph-A(P))\ge0$ also at $p=1/2$. Sum their masses.
+\end{proof}
+
+\subsection*{Two sweeps}
+A sweep is a sequence of linear orders in which a pair changes order
+at most once. A row is the transition between successive orders. For
+the ending path of $a$ let $k_r(a)$ be the column of north step $r$,
+and $t_r(a)=k_r(a)+r$ its time of completion.
+
+\begin{lemma}[\HSSauthors, Lemma 3.1, formal slopes]\label{lem:sweep}
+There are sweeps $\pi_0,\ldots,\pi_U$ and $\sigma_0,\ldots,\sigma_A$
+of $X$, both going from $\prec$ to its reverse. For $a\prec b$ let
+$r$ be the exchange from $\pi_{r-1}$ to $\pi_r$ and $l$ the index
+of the exchange from $\sigma_l$ to $\sigma_{l+1}$. At $\theta_{ab}$,
+\begin{equation}\label{eq:sweep}
+ y_b<r\le y_a,\qquad k_r(a)\le x_a\le l<x_b\le k_r(b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an integer $j$ between $0$ and $U$, activate $cb$, $c\prec b$,
+when $y_c(\theta_{cb})\le j$. For each such pair draw arrows $d\to b$
+for $d=c$ and for $c\prec d\prec b$ with $\theta_{cd}<\theta_{cb}$.
+All arrows go forward in $\prec$.
+Invert a pair from its initial order precisely if there is a directed
+path from the earlier point to the later one.
+
+This specifies a linear order $\pi_j$. Indeed on $a\prec b\prec e$
+two short inversions imply the long inversion by concatenation.
+A path from $a$ to $e$ either visits $b$ or contains an arrow $d\to f$
+skipping $b$. Let $cf$ generate that arrow. If $\theta_{cb}<\theta_{cf}$
+then $b\to f$. Otherwise $cb$ is active by monotonicity of $y_c$
+and gives $d\to b$, since $d=c$ or $\theta_{cd}<\theta_{cf}<\theta_{cb}$.
+Thus a long inversion implies at least one short inversion.
+These tests exclude the two cyclic orientations.
+
+For $a\prec b$ and $\theta=\theta_{ab}$ we claim
+\begin{equation}\label{eq:force}
+ y_a(\theta)\le j\quad\Longrightarrow\quad b<_{\pi_j}a
+ \quad\Longrightarrow\quad y_b(\theta)< j.
+\end{equation}
+The first implication uses a single arrow. For the second, take
+a path of arrows from $a$ to $b$ and place its points in the order at
+$\theta$, where $a,b$ are tied. Let $d\to f$ be its first arrow whose head
+is at or below the tie. Its tail is on or above the tie, because the path
+starts at $a$. For the active pair $cf$ giving this arrow,
+$\theta_{cf}\le\theta_{df}\le\theta$, the first inequality by
+\eqref{eq:bet} and the second by the order of $d,f$ at the tie.
+If $c\prec d$, then $\theta_{cd}<\theta_{cf}$, so $c$ is still
+above $d$. Hence $\theta_{cb}\le\theta$. If $f\prec b$, then
+$\theta_{fb}>\theta$ since $f$ is below the tie, and
+\eqref{eq:bet} gives $\theta_{cf}<\theta_{cb}$. If $f=b$ the
+last comparison is equality. Now
+\[
+ y_b(\theta)\le y_b(\theta_{cb})<y_c(\theta_{cb})
+ \le y_c(\theta_{cf})\le j .
+\]
+The arrows accumulate as $j$ increases. Formula \eqref{eq:force}
+gives no inversions at zero, all at $U$, and $y_b<r\le y_a$.
+Thus $a$ has completed step $r$ at the tie and $b$ has yet to do so,
+giving the two outer column inequalities.
+
+Use the row construction with slopes negated. Its ending vertices
+at the corresponding event are $(z,A-x)$. Take $\sigma_i$ to be
+the reverse of the new row order at $A-i$. Its exchange at index $l$
+corresponds to row $A-l$ of that sweep. The row inequalities read
+$A-x_b<A-l\le A-x_a$, that is, $x_a\le l<x_b$.
+\end{proof}
+
+\subsection*{Visits and evaluation}
+Let $X_M$ be the set of points whose ending path visits $M=(i,j)$,
+including interpolated vertices. For a pair in $X_M$ its two event
+vertices are either both strictly earlier than $M$ on their respective
+paths or both strictly later, by incomparability. Call the edge before
+or after $M$ accordingly. In the former case \eqref{eq:sweep} gives
+$r\le j$ and $l<i$, in the latter $r>j$ and $l\ge i$. Thus
+\begin{equation}\label{eq:order}
+ O_M=\pi_j|_{X_M}=\sigma_i|_{X_M}
+\end{equation}
+inverts exactly the before-edges. Say $a$ attains $M$ at a threshold
+when its actual ending ranks there give $M$. So a visit can be at an
+interpolated vertex, an attainment cannot. If $a$ attains $M$ at
+$\theta$, an incident edge in $X_M$ is before $M$ exactly when its
+slope exceeds $\theta$, by monotonicity. Equality is impossible.
+In particular the comparison of $a$ with each other visitor in $O_M$
+agrees with their comparison in the order at $\theta$. No common
+attainment time for the visitors is required.
+
+A \emph{mark} in $X$ on a nonempty $Z\subseteq X$ is a vertex $M$
+attained by each $a\in Z$ at an event $ab$ with $b\in X\setminus\{a\}$.
+We call such an edge a realization. A mark is interior in path time,
+by \eqref{eq:sep}. To evaluate ranks at $M$ at $a$, take the earliest event of $P$, that is,
+the one with the largest label, at which $a$ attains $M$ in $X$. We call it
+the evaluation event. It need not involve $a$. Keep this threshold
+fixed even when taking ranks on a smaller set. We denote such ranks
+by $x_a^Y(M)$, etc. All edges of a before-cap are before $M$, and
+similarly for after-caps and cups.
+
+\begin{lemma}[\HSSauthors, (3.2)--(3.3), adapted]\label{lem:split}
+For any nonempty $Y\subseteq Z$ the ranks $x,w$ in $Y$ at $M$ count
+the longest ending before-cap and starting after-cap at the point.
+The ranks $z,v$ count the longest ending after-cup and starting
+before-cup. In particular
+\begin{equation}\label{eq:split}
+ A(Y)=\max_{a\in Y}(x_a^Y(M)+w_a^Y(M)),\qquad
+ U(Y)=\max_{a\in Y}(z_a^Y(M)+v_a^Y(M)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a common vertex of consecutive edges an after-edge followed by
+a before-edge increases slope, by the attainment test above. Every
+cap therefore splits into before-edges followed by after-edges. For
+a cup the only possible order is after followed by before. Testing
+the final edge of an ending piece or first edge of a starting piece
+now gives the claimed maxima, with empty pieces allowed. Split a
+longest chain at the transition for one direction of \eqref{eq:split}.
+For the reverse direction join maximizing pieces there, using
+strictness across the evaluation threshold.
+\end{proof}
+
+\section{Comparison and the reduction}\label{sec:reduction}
+\subsection*{A guide to the rest of the proof}
+This part is informal, and the definitions follow. We assume that $P$ is
+larger than Theorem \ref{th:main} allows. A \emph{selection} at a point
+consists of $n=h+s$ steps, not necessarily consecutive, of its ending path on
+$P$. A \emph{copy} is a point with a selection. The number $s$ is the
+\emph{scale}. The selections are made once, with a common endpoint. What changes is a set
+$X\subseteq P$ assigned to each copy, which contains its point. At first
+$X=P$. Each step of an iteration replaces a parameter $W$ by $3W/4$, and
+with $W$ three lengths $D>D_1>D_2$ decrease. The excess $E(X)$ is at most $D$.
+We count sets in balls of radius $D_1$ and bounds in balls of radius $D_2$,
+for the distance between heights of selected words.
+
+A \emph{mark} is a vertex that the paths of all points of a set attain at
+events. A \emph{bound} consists of a mark and limits for the lengths of
+caps and cups that end there (left bound) or start there (right bound). It
+is tight at a selection that almost uses up the limits. Two tight bounds of
+opposite sides, common to the points of a set, control its maximum cap or its
+maximum cup, according to their order. Three alternating ones do both and make
+its excess small (Lemma \ref{lem:tight}). The problem is to use few different
+bounds locally. A \emph{test} is an inequality for the height of the
+selected word at one time. If it is close to equality, its bound is tight.
+
+In Section \ref{sec:selection} we choose selections that can be compared with
+all rank families needed later. Sections
+\ref{sec:group} and \ref{sec:walk} contain two tools, a grouping lemma and a
+lemma on walks between two lists. In Section \ref{sec:exchange} two copies
+that exchange in a sweep of $X$ give two complementary bounds, one at each
+copy, and each bound gives a test. But we need alternating tight bounds at a
+\emph{single} point. In Section \ref{sec:perturb} we perturb the
+selected words and show that most copies have few tests close to equality. In
+Section \ref{sec:cuts} we take a maximal family of tight bounds with a small
+local count and deduce that at many copies no cut separates left from right
+marks. So there are three alternating bounds.
+This proves Proposition \ref{prop:reduction}, which we iterate in Section
+\ref{sec:iteration}. The table lists frequent notation.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+$H$, $L$, $\Lambda$&$h+2$, $\lceil\log H\rceil$ and a large integer\\
+$\HH$&$2^{t/\Lambda}$, more than any fixed power of $H$ but only $2^{o(t)}$\\
+$W$, $\LL$, $F$&the parameter of the iteration, $W+s/W^{1/4}$ and $2^{\Lambda\LL}$\\
+$D$, $D_1$, $D_2$, $d$&the bound for $E(X)$, the two radii, and the tolerance of a tight bound\\
+$\Om_0$, $I$, $\Om$, $\TO$&the list of copies, a sublist, its survivors, and $\Om$ with knots and orders\\
+$\mathcal J$, $X'$&the label of a copy, and the set of points with this label\\
+$e$, $P_e$, $N_e$&the index of a test, the points where it can apply, and a small exceptional list\\
+$V$, $W_i$&the selected word, and a word near it that is used in piece $i$\\
+$x$, $\varpi$&the knots and the orders of positions in the perturbation\\
+$c_i$, $Z_i$&the full record in piece $i$, and the height that it determines
+\end{tabular}
+\end{center}
+
+\subsection*{Clock, bounds and tightness}
+A rank family consists of all the ending paths, or all the starting
+paths, of a single nonempty subset. We use a single clock for all these
+families together and for an additional copy of the ending paths on $P$,
+called primary. It starts with all paths at the origin, runs through
+all events and cuts of $P$ in order, at each of which every path is at its
+vertex, and ends with all paths at their ends. In between, one path at a time makes
+its unit steps, one per tick. The primary paths count as separate paths. Each
+event has a stationary slot. The clock is finite, and its length does not
+matter. A selection $V$ at a point consists of some of its
+primary steps, read in order. On the clock write $f_1,f_2$ for its
+coordinates, $(a,c)$ for its endpoint, and $f_i(M)$ for the values
+at the evaluation event of $M$ at this point in the assigned set $X$. The word time on this clock is $f_1+f_2$.
+
+A comparison with a rank family $C$ containing the point, with error
+$b\ge0$, means that for all clock intervals $(u,v]$, possibly empty, and both
+coordinates
+\begin{equation}\label{eq:compare}
+ f_i(v)-f_i(u)\le C_i(v)-C_i(u)+b.
+\end{equation}
+Here $C_i$ is the corresponding coordinate at the point. A bound in
+$X$ consists of its side, a carrier $\varnothing\ne Z\subseteq X$,
+a mark on $Z$, nonnegative integer entries $(l_1,l_2)$, and an integer
+budget $T\ge ql_1+pl_2$. It covers the points of $Z$. On the left
+require $(x^Z,z^Z)\le(l_1,l_2)$ at the mark, and on the right
+$(w^Z,v^Z)\le(l_1,l_2)$, throughout $Z$. These rank bounds persist
+in subsets. At a selection of a covered point, comparison for this bound means
+comparison with a family on the carrier $Z$, the ending family for a left
+bound and the starting family for a right bound.
+Prefix and suffix instances of \eqref{eq:compare} give the following
+table, with mark denoted by its side.
+\begin{equation}\label{eq:slacks}
+\begin{array}{c|cc|cc}
+ &\text{cap}&\text{cup}&\alpha&\beta\\ \hline
+ \lefts& f_1(\lefts)\le l_1+b& c-f_2(\lefts)\le l_2+b&1&2pc\\
+ \rights& a-f_1(\rights)\le l_1+b& f_2(\rights)\le l_2+b&-1&2qa
+\end{array}
+\end{equation}
+In fact the two relevant rank increments are $x^Z,z^Z$ on the left
+and $w^Z,v^Z$ on the right. Denote the two right sides minus their
+left sides by $d_1,d_2$. At selected time $v$ of the mark, substitution
+gives the weighted form of \HSSauthors\ (3.6)
+\begin{equation}\label{eq:id}
+ \alpha J_V(v)+\Delta=2T-\beta+2b,\qquad
+ \Delta=2(T-ql_1-pl_2+qd_1+pd_2).
+\end{equation}
+Call a bound $d$-tight at a selection if it covers the point, comparison
+holds with error $b$, and $d_1,d_2\le d$. It suffices under comparison that
+$\Delta\le 2\eps d$. Put $\Theta=\lceil C_0\rceil+2$. Opposite bounds
+are complementary if their budgets sum to $\Theta$. At compared
+selections of common endpoint, possibly at different points, their
+selected times $v_L,v_R$ satisfy
+\begin{equation}\label{eq:diff}
+ J_{V_R}(v_R)-J_{V_L}(v_L)
+ =2(qa+pc-\Theta)-4b+\Delta_L+\Delta_R .
+\end{equation}
+
+\begin{lemma}[\HSSauthors, Lemma 3.5, with budgets]\label{lem:tight}
+Suppose each point of a nonempty $Y$ has one selection making the
+same two opposite bounds in $X$ $d$-tight, with common $a,c,b$.
+If $\rights\le\lefts$ in path order, then $A(Y)\le a+2d$.
+If $\lefts\le\rights$, then $U(Y)\le c+2d$.
+A common triple in weak path order of types
+$\lefts\rights\lefts$ or $\rights\lefts\rights$, $d$-tight
+at one such selection per point, implies $S(Y)\le a+c+4d$.
+Repetition of a bound is allowed.
+\end{lemma}
+\begin{proof}
+Suppress the point. The right bound gives $w^Y(\rights)\le
+a-f_1(\rights)+d$ and $v^Y(\rights)\le f_2(\rights)+d$.
+Let $Z$ be the left carrier with entries $(l_1,l_2)$. Both marks are
+evaluated in $X$, different ones in their path order by
+monotonicity and equal ones at the same slot. The right mark need not be a mark
+on $Z$, and $x^Z(\rights)$ is the rank on $Z$ at its slot. For $\rights\le\lefts$, comparison on $Z$ between
+the two slots and left tightness give
+\[
+ x^Y(\rights)\le x^Z(\rights)
+ \le l_1+b-f_1(\lefts)+f_1(\rights)\le f_1(\rights)+d.
+\]
+For $\lefts\le\rights$, use $y^Z=U(Z)-z^Z$ instead to obtain
+\[
+ z^Y(\rights)\le z^Z(\rights)
+ \le l_2+b+f_2(\lefts)-f_2(\rights)\le c-f_2(\rights)+d .
+\]
+Add the appropriate right estimate and apply \eqref{eq:split} at
+$\rights$. The consecutive pairs of the triple give both orders.
+\end{proof}
+
+\subsection*{Parameters and local counts}
+Throughout the proof a list is a finite set of labelled occurrences
+called copies. Frequencies $\dn_I$ use counting measure divided by
+$|I|$. Orders on points tie their copies unless specified otherwise.
+Each copy has a reference, such as the height $J_V$ of its selected word. A
+ball of radius $r$ consists of all copies whose references have distance at
+most $r$ from a center. At fixed word length $n$ the center can be any real
+function on $\{0,\ldots,n\}$, and we use the supremum norm and constant
+extension. The center need not occur on the list. The local count $\cN_r(X)$ of attached data $X$ is the maximum
+number of distinct values on the copies in one ball of radius $r$. Unless
+another reference is specified, use $J_V$.
+
+Suppose \eqref{eq:main}, including the stronger endpoint assertion,
+fails for fixed $\eps$. Then the excess of $\log N$ over $B$, divided by
+$L=\lceil\log H\rceil$ with $H=h+2$, is unbounded. We choose the parameters
+in the following order. First take an integer $\Lambda$, which will tend to
+infinity, and following the scales of \HSSauthors\ (\S3) set
+\begin{equation}\label{eq:large}
+ N_0=\lfloor\sqrt\Lambda\rfloor,\quad W_0=\Lambda^{16},\quad
+ \rho_0=2^{W_0},\quad K_0=\rho_0^{32}.
+\end{equation}
+These depend only on $\Lambda$. Then choose an instance, allowing $p$ to vary,
+with $(\log N-B)/L>4\Lambda K_0$. Finally define $t_0$ with the $L$
+of this instance, so that
+\begin{equation}\label{eq:contra}
+ t_0=K_0 L,\qquad \log N>B+4\Lambda t_0 .
+\end{equation}
+By \eqref{eq:crude} and $\mu\le1$, $h>4\Lambda t_0$ and $L>32 W_0$.
+A scale is given by an integer $\Lambda t_0\le s\le h$. Set
+\begin{equation}\label{eq:scale}
+ t=s/\Lambda,\quad n=h+s,\quad b=10t,\quad \HH=2^{t/\Lambda}.
+\end{equation}
+At this scale take one copy for every point and choice of $n$ primary
+steps there, including distinct choices yielding the same word.
+With the scale fixed use a second parameter, a real number $W$ with
+$3W_0/4<W\le L$, and put
+\begin{equation}\label{eq:scales}
+\begin{aligned}
+ \rho&=2^W,& D&=s\rho^{16},&D_1&=s\rho^{12},&D_2&=s\rho^9,\\
+ d&=\lfloor D_1/10\rfloor,& \LL&=W+s/W^{1/4},&
+ F&=2^{\Lambda\LL}.
+\end{aligned}
+\end{equation}
+Here $\Lambda,N_0,W_0,\rho_0,K_0,L,t_0,s,n,d$ and the entries and budgets of
+bounds are integers. The other quantities, such as $t,b,W,D,D_1,D_2$, are real
+numbers.
+
+All asymptotic statements below are uniform along \eqref{eq:contra}
+over the parameters in their ranges. Constants may depend on $\eps$.
+We will use
+\begin{equation}\label{eq:asym}
+\begin{gathered}
+ H^{O(1)}=\HH^{o(1)},\qquad \HH^{O(1)}=2^{o(t)},\qquad N_0t=o(s),\\
+ D\le H^{O(1)},\qquad \log D=O(\LL),\qquad \Lambda\LL=o(\log\HH).
+\end{gathered}
+\end{equation}
+Indeed $L\le t/K_0$, $\log\HH=s/\Lambda^2$, $2^W\le2H$,
+$\log s=O(s^{3/4})$ and $W\le s$. Also
+$\Lambda\LL=O(s/K_0+s/\Lambda^3)$. In particular $D$ is allowed
+to exceed all the path lengths.
+
+\begin{proposition}[Weighted reduction after \HSSauthors, Lemma 3.7]\label{prop:reduction}
+For sufficiently large $\Lambda$ there are a scale and a nonempty
+list $\Om_0$ of its copies with common selected endpoint $(a,c)$
+satisfying $qa+pc\ge C_0+\gamma s$, with the following property.
+Take any $W$ in \eqref{eq:scales} and any nonempty sublist $I\subseteq\Om_0$.
+Give each copy a set $X\subseteq P$ containing its point. Suppose
+\begin{equation}\label{eq:assume}
+ E(X)\le D \text{ at every copy},\qquad
+ M\,|\Om_0|/|I|\le\HH^{1/\sqrt\Lambda},\quad M=\cN_{D_1}(X).
+\end{equation}
+Then $W>W_0$. At least $|I|/4$ of these copies can each be given an
+alternating triple of bounds in its assigned $X$, as in Lemma \ref{lem:tight}.
+The three bounds are $d$-tight at the selection of the copy, with $d$
+from \eqref{eq:scales} and comparison error $b=10t$. For each fixed $X$ and
+each $D_2$-ball, the triples of all copies in the ball with this $X$ use at
+most $F^2$ distinct bounds in total.
+\end{proposition}
+Here is how the quantifiers enter the proof. We first construct
+$\Om_0$ so that for any suitably restricted system of rank families,
+all but a small fraction of the copies pass their comparisons.
+The families can then be chosen in response to the assignment.
+
+\section{Choosing the selections}\label{sec:selection}
+First we need a way of finding nearby choices that account for all
+the steps left out at a point.
+
+\begin{lemma}[\HSSauthors, Lemma 4.2]\label{lem:circle}
+Some subsets of positions of a two-letter word are labelled by one
+of their members. Give all others label zero. There is a subset $U$
+of label zero such that for each $i\notin U$ there is a subset $V$ of label
+$i$, depending on $i$, that satisfies
+\begin{equation}\label{eq:circle}
+ \big||V|-|U|\big|\le1,\qquad
+ \big||V\cap I\cap B'|-|U\cap I\cap B'|\big|\le1
+\end{equation}
+for every interval $I$ and either letter class $B'$.
+\end{lemma}
+\begin{proof}
+Linearly sort the positions by letter, preserving order within each
+class. Choose a set of fixed positions always to include. Arrange
+the remaining $r$ free positions and a symbol $0$ on an oriented
+circle up to rotation. In the linear order put $0$ before all
+free positions. It can be a predecessor but is never selected. For each gap,
+read clockwise starting there, and include a free $i$ if its predecessor in
+the linear order occurs earlier in this reading. Assign the
+gap the label of this selection with the fixed positions included.
+
+Moving the start across $i\ne0$ puts $i$ in and takes its free successor
+out if there is one. Among the free prefix counts only that through $i$
+changes, increasing by one. Of the two arcs between two gaps take the
+one without $0$ and move the start along it. Each prefix count then increases
+by zero or one. Subtraction gives discrepancy at most one on every
+interval of the sorted order, proving both estimates for any two gaps.
+
+We count over all fixed sets and all circles together. A circle has $r+1$
+gaps and so $r+1$ labels. Let $a_0$ count circles displaying
+all free labels once and one zero, and $a_1$ those displaying all free
+labels once and one fixed label. Now count circles together with one erased
+gap such that the surviving labels are the free ones, each once. Modulo two
+this gives
+$a_0+a_1$, since an extra occurrence of a free label gives two erasures.
+For $r>0$, if the two neighbors of the erased gap are nonconsecutive
+in the linear order starting with $0$, interchange them, keeping their
+separating gap erased. No remaining reading changes the order of any
+predecessor pair. This is a fixed-point-free involution.
+
+Otherwise the neighbors are a predecessor $j$ and its successor $i$.
+The surviving readings all see them in the same order, which must be
+$j,i$ since some surviving label is $i$. Delete $i$ from the circle,
+adding it to the fixed set. The remaining gaps correspond to the old
+surviving gaps. Their selections agree since $j$ now takes the place
+of $i$ as predecessor of the next free position if one exists. This
+gives a circle counted by $a_1$, on which the extra fixed label is $i$.
+Inversely release the extra fixed label
+$i$, insert it just after its linear predecessor, and erase the gap
+between them. This includes the reduction to a circle with only $0$.
+The case originally having $r=0$ gives one more erasure. Hence
+$a_0+a_1\equiv a_1+1\pmod 2$. A circle counted by $a_0$ gives $U$
+at the zero gap and a witness for each omission, which must be free.
+\end{proof}
+
+A request at a copy specifies a rank family containing its point
+and asks for \eqref{eq:compare}. In this section balls use raw heights
+of words with constant extension, and the center can be a word of any length. Fix
+$0<\kappa<\min(\delta,-\log(1-\eps))/100$ and let $\eta=\HH^{-3}$.
+
+\begin{lemma}[Weighted selection after \HSSauthors, Lemma 4.1]\label{lem:select}
+At some scale there is a list of $M_s\ge 2^B$ copies with both properties
+below.
+\begin{enumerate}
+\item For every request system involving at most $2^{\kappa t}$
+different families in each $30t$-ball, the number of copies failing
+one or more requests is at most $\eta M_s$.
+\item Except at most $\eta M_s$ copies, each can be assigned a word of
+length $n$ within $30t$ of its selection, with multiplicity at most
+$M_0=\lfloor M_s2^{\delta s-B}\rfloor$ for each word.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At every scale build a dictionary of words of length $n$ and mark some
+copies by recording a failed family at each. A copy is covered when
+it is marked or all length $n$ words within $30t$ are in the dictionary.
+Start empty. A round may add at most $2^{B-\delta s/2}$ words and mark
+uncovered copies using at most $2^{\kappa t}$ distinct families per
+$30t$-ball for the new marks. It may also do only one of the two. Perform a
+round whenever one can cover more than an $\eta$ fraction of the copies still
+uncovered, and stop otherwise.
+There are at most $N2^{2h}\le2^{4h}$ copies initially by
+\eqref{eq:crude}. Since $1-\eta\le 2^{-\eta}$ there are
+$O(h/\eta)=2^{o(t)}$ rounds. Thus at termination
+\begin{equation}\label{eq:dict}
+ |\DD_t|\le2^{B-\delta s/3},\qquad
+ \text{families recorded per }30t\text{-ball}\le2^{\kappa t+o(t)},
+\end{equation}
+where $\DD_t$ denotes the final dictionary.
+
+Suppose fewer than $2^B$ copies remain uncovered at each scale.
+Exclude all their underlying points, at most $h2^B$ in number.
+At any remaining point consider all subsets of primary steps there.
+A marked selection determines its scale $t'$ by its size. For its
+recorded family take a coordinate and a shortest clock interval
+$(u,v]$ violating comparison there. The increment of selection minus
+family on this interval is $\lfloor10t'\rfloor+1$. Indeed all
+one-step changes are at most one in absolute value, and deleting
+either end must eliminate the violation. Both end changes are $+1$.
+Every prefix increment lies between zero and the final increment,
+since a negative one would leave a shorter violating suffix and
+a larger one would already violate. Label this selection by the final
+primary step of the interval. All other selections have label zero.
+
+Apply Lemma \ref{lem:circle} at this point. Write
+$t=\max(t_0,(|U|-h)/\Lambda)$ and $s=\Lambda t$. This is a permitted
+scale by \eqref{eq:crude}. Each omitted position is the end of a
+witness interval at a scale $t'$ with $|t'-t|\le1/\Lambda$ by
+\eqref{eq:circle}. If $t$ is clipped at $t_0$, this holds because the length
+of the witness is at least $h+\Lambda t_0$ and at most
+$|U|+1\le h+\Lambda t_0+1$.
+For each coordinate separately choose the interval of the last
+omission still uncovered, continuing backwards until all omissions
+of that letter are covered. Within a coordinate the chosen intervals
+are disjoint, as all remaining omissions are at or before the left
+endpoint.
+
+Construct a word $w$ on the clock. In a coordinate outside these
+intervals use the primary steps of that letter, all in $U$. Inside
+each interval follow the increments of the corresponding coordinate of the
+recorded family at the point. At its end, right after the omitted primary
+step and before the next clock slot, insert a run of that letter so the
+total increment equals that of $U$ on the interval. Its length is
+within one of $\lfloor10t'\rfloor+1$ by \eqref{eq:circle}, in particular
+at least $8t$. Overlap between the two coordinates causes no conflict.
+Each ordinary clock step can supply just one letter, and the runs occur
+at distinct omitted primary steps, with all other paths paused during
+insertion. No stationary event lies inside a run.
+
+At an intermediate clock slot of an interval the difference from $U$
+in this coordinate is bounded by $\lfloor10t'\rfloor+2$, using the
+prefix increment estimate and \eqref{eq:circle} on that letter.
+The run removes the discrepancy. At every slot the difference from any
+chosen witness is at most one larger, by \eqref{eq:circle} on prefixes.
+Thus coordinate errors are at most $12t$ even during the runs.
+By \eqref{eq:paths} the word $w$ lies within $24t$ of $U$ and every
+chosen witness. It has the letter counts of $U$. For $t>t_0$, $U$
+has length $n$ and is covered but unmarked, so $w\in\DD_t$.
+
+We describe how to encode the point with $w$. For $m$ intervals record, separately for each coordinate, the primary vertex
+at the open left end of each interval and the one after its last step. Record
+the letter, start and length of each run in $w$, and the
+offset of the new coordinate from its source on each interval before
+its run and on each gap. The sources are family coordinates on the
+intervals and primary coordinates elsewhere. Record also scale,
+length and $m$. All these integers, using $s$ for scale, are of
+magnitude $O(h+1)$, so the number of such data is $H^{O(m+1)}$.
+Given $w$, include the recorded families of the intervals. For each
+there are at most three possible witness sizes by \eqref{eq:circle}. The
+witness lies in the $30t'$-ball centered at $w$, since $24t\le30t'$, so
+\eqref{eq:dict} at scale $t'$ bounds these extra choices.
+In total the data other than $w$ cost at most
+$H^{O(1)}2^{2\kappa mt}$ possibilities, since $\log H=o(t)$.
+
+To check injectivity suppose two distinct points have identical data.
+Each recorded vertex is on both primary paths. At their
+mutual stationary event the two primary vertices are incomparable by
+\eqref{eq:sep}, hence strictly on the same side of every such vertex. Thus in each
+coordinate both encodings are in the same interval or gap, with the
+same offset and the same source family, or both use primary coordinates.
+In particular any family so used contains both points. By
+\eqref{eq:sep} the new first coordinate at the earlier point is strictly
+smaller and the second strictly larger than at the other point,
+even if the two coordinates use different families. The two resulting
+vertices cannot both lie on $w$. This proves injectivity without
+encoding any clock slot.
+
+For fixed run data and length, the words with the prescribed letters in the
+runs have total probability at most $q^{8mt}$ under the product law. Each
+possible $w$ has mass at least $2^{-B-\mu s}$ by \eqref{eq:prob}, since
+$|U|\le h+s$ and $R_0(ph-a)\ge0$ for its east count. The quotient bounds the
+number of possible $w$. Thus at $t=t_0$ there are at
+most $H^{O(1)}2^{B+\Lambda t_0}$ descriptions for fixed $m$.
+At $t>t_0$ the dictionary gives a second bound, so for fixed $t,m$
+the number is at most
+\begin{equation}\label{eq:desc}
+ H^{O(1)}2^B\min\big\{2^{\mu s-(8\mu-2\kappa)mt},
+                     2^{2\kappa mt-\delta s/3}\big\}.
+\end{equation}
+Use the first term when $mt\ge s/4$ and the second otherwise.
+In either case the minimum is at most one. Summing over at most
+$H^{O(1)}$ possibilities for $s,m$ and including the excluded points
+contradicts \eqref{eq:contra}.
+
+Take a terminal uncovered list of size $M_s\ge2^B$. Given the requests
+in the first assertion, marking each failing copy with one failure
+would be an admissible round, so the stopping rule gives that assertion.
+Assign nearby words greedily subject to capacity $M_0$, also words from the
+dictionary. In the end all words near an unassigned copy are saturated. The
+saturated words number at most $M_s/M_0\le2^{1+B-\delta s}\le 2^{B-\delta s/2}$
+for large $\Lambda$. Adding them to the dictionary covers all
+unassigned copies. The same stopping rule proves the second assertion.
+\end{proof}
+
+\begin{lemma}[Centered variation after \HSSauthors, (4.2)]\label{lem:variation}
+On a sublist of size $(1-o(1))M_s$ all copies have assigned words,
+satisfy the premise of \eqref{eq:margin} for their selected endpoint,
+and obey, for every $r\le s/L$ disjoint step intervals $(u_j,v_j]$
+of total length $l$,
+\begin{equation}\label{eq:var}
+ \sum_{j=1}^r|J_V(v_j)-J_V(u_j)|\le 8\sqrt{sl}+2000rt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Discard unassigned copies. The assigned east count $a'$ differs from
+the selected one by at most $15t$, by the final height. Failure of
+the premise implies $R_0(ph-a')>(\mu+2\delta)s-15R_0t$. Each such
+assigned word has probability greater than $2^{-B+2\delta s-15R_0t}$.
+Since its multiplicity is at most $M_0$, the proportion lost is at
+most $2^{-\delta s+15R_0t}=o(1)$.
+
+For fixed disjoint intervals of positive total length and fixed signs, the
+signed sum of centered increments of a random word is a sum of $l$
+independent mean-zero variables with range of length two. For one
+variable the natural logarithm of the moment generating function
+has value and derivative zero at zero, and second derivative the
+variance under exponential tilting. That variance is at most one,
+by comparison with the squared distance to the range midpoint.
+Integrating twice and multiplying the independent exponential moments
+gives the bound $\exp(lz^2/2)$ at $z>0$ for the sum. By Markov's
+inequality the probability of a sum at least $8\sqrt{sl}$ is at most
+$\exp(lz^2/2-8z\sqrt{sl})=e^{-32s}$ at $z=8\sqrt{s/l}$.
+
+There are at most $2^r(2h+1)^{2r}\le2^{4s}$ choices of intervals and signs
+for each $r$ for large $h$, and we add the probabilities over all of them.
+Every assigned word used here has mass at least
+$2^{-B-\mu s-15R_0t}$, by the upper bound on the selected east count
+when $R_0>0$. This bounds the number of bad words, and each
+word has at most $M_0$ of the $M_s$ copies. The
+total exceptional fraction is at most
+\[
+ h\,2^{4s+(\delta+\mu)s+15R_0t}e^{-32s}=o(1).
+\]
+Choose the signs giving the sum of absolute increments. Passing
+back to $V$ costs at most $60t$ per interval. This proves
+\eqref{eq:var}, also for constant extensions by truncation.
+\end{proof}
+
+\section{Grouping in a sweep and the primary orders}\label{sec:group}
+The next two combinatorial lemmas of \HSSauthors\ work with counting measure
+on occurrences. The word probabilities have already been used to
+control multiplicities. We keep counting occurrences even when using
+centered heights as references.
+
+\begin{lemma}[\HSSauthors, (5.1)]\label{lem:patterns}
+Membership in $v$ intervals taken from orders of a sweep gives at most
+$1+2v+\binom{2v}{2}$ different patterns. For $v$ intersections of
+two such intervals the count is $O((v+1)^2)$.
+\end{lemma}
+\begin{proof}
+Take the two prefixes whose difference gives each interval and arrange
+the $2v$ prefixes in sweep order. Two points cannot give $101$ and
+$010$ on the same three positions, as their relative order would
+change twice. Before adding bit $j$, the patterns admitting both
+extensions have nested sets of ones. Indeed incomparable sets give
+$10$ and $01$ on earlier bits and could be extended to the forbidden
+pair. A chain of subsets of $j-1$ positions has at most $j$ members.
+Thus the increase at bit $j$ is at most $j$. Sum and use $2v$ intervals
+for the intersection assertion.
+\end{proof}
+
+Here and below intervals of orders include all tied copies of their
+points. Use a list $Y$ with references $z(y)$ in a metric space,
+and some rows, in order, of a sweep of the points. At each row the
+points are split into levels, which can depend on the row, such that the two
+orders of the row agree within each level.
+An index $e$ gives a row, a set $V_e$ which is an intersection of
+one interval in each order of that row, and a sublist $N_e\subseteq V_e$.
+The index set is finite. At $y$ choose a set $E(y)$ of indices
+with $y\in V_e\setminus N_e$.
+Call $(y,e)$ for $e\in E(y)$ an incidence. Fix a radius $R>0$ and
+a parameter $m\to\infty$. Assume each $R$-ball meets at most $m$
+levels at each row and
+\begin{equation}\label{eq:inc}
+ \left|\left\{e\in\bigcup_{\dist(z(y),z(x))\le4R} E(y)
+                   \ \middle|\ x\in V_e\setminus N_e\right\}\right|\le m
+ \qquad(x\in Y).
+\end{equation}
+The indices counted here need not belong to $E(x)$. The original partition into parts $c$ has constant reference on each
+part. We use two sets of hypotheses.
+\begin{enumerate}
+\item[(I)] The parts are singletons, $b_*=1$, all $N_e$ are empty,
+and there are no rare sets.
+\item[(II)] The integer $b_*$ dominates every fixed power of $m$.
+A family of sublists called rare sets includes all point fibers, that is,
+the sets of all copies of one point, and all $N_e$. For every $x$ and every original part $c$, at most
+$|c|/b_*^2$ members of $c$ belong together with $x$ to some rare
+set, counting the union over such sets.
+\end{enumerate}
+
+\begin{lemma}[\HSSauthors, Lemma 5.1]\label{lem:group}
+One can accept some incidences and construct three partitions
+$\mathcal F_1,\mathcal F_2,\mathcal F_3$. Each part lies in an
+$R$-ball and in case (I) has size at most $\lceil m^{160}\rceil$.
+\begin{enumerate}
+\item Outside an exceptional fraction $o(1)$, zero in case (I),
+the unaccepted incidences involve at most $m^{O(1)}$ indices in
+each $(R/15)$-ball.
+\item Outside a possibly different fraction $o(1)$, each $x$ can
+divide the rows into three consecutive intervals, possibly empty,
+so that for any accepted $(x,e)$ in interval $j$ the density of
+$V_e$ in $\mathcal F_j(x)$ is at most $m^{-5}$. In each of the
+three parts containing $x$ every rare density is at most $1/b_*$.
+In case (I), if $x$ has an accepted incidence, each point has
+density at most $m^{-5}$ in each of these parts.
+\end{enumerate}
+Here ``outside a fraction'' means that nothing is claimed about the members in
+this fraction, and that (1) does not count their incidences. They stay in the
+list and in the parts and count in all densities.
+The estimates are uniform in the sizes of the lists and the sweep.
+\end{lemma}
+\begin{proof}
+Put $d'=m^{16}$, $\nu=(d')^{-5}$ and $K=\lceil\nu^{-2}\rceil$.
+A choice at $x$ is a nonempty subset of $E(x)$ of size at most eight.
+There are at most $m^8$, since \eqref{eq:inc} bounds $|E(x)|$ and
+one can write a choice in fixed order padding to eight by repeating
+its last entry.
+
+\smallskip\noindent\emph{Groups of choices.}
+Take groups $B'$ of $Kb_*$ distinct copies in one $R$-ball with no
+two sharing a rare set. Use one choice per member, requiring
+$\dn_{B'} V_e\le\nu$ for every index in the choices. Continue until
+no group can be added using previously unused choices. So each pair of a copy
+and a choice is used at most once, but a copy may be in many groups with
+different choices. The sum of group sizes is at most
+$m^8|Y|$.
+
+In any $R$-ball take a maximal collection of unused choices at distinct
+copies sharing no rare set pairwise, using each index at most $b_*$
+times. It has size less than $2Kb_*$. Otherwise take that many and
+write $B'$ for their copies, $E_{B'}=\bigcup_{x\in B'}E(x)$. By
+\eqref{eq:inc} and the diameter bound,
+\begin{equation}\label{eq:groupcount}
+ \sum_{e\in E_{B'}}\dn_{B'}(V_e\setminus N_e)\le m,\qquad
+ |B'\cap N_e|\le1 .
+\end{equation}
+Fewer than $4m/\nu$ indices in this union have density of $V_e$
+larger than $\nu/2$, since $1/(2Kb_*)<\nu/4$. Discard the choices
+meeting them, fewer than $4mb_*/\nu<Kb_*$ choices. Any $Kb_*$
+remaining ones give another group, since densities increase at
+most twofold, a contradiction.
+
+In (I) list all indices in $E(x)$ for the copies $x$ in the maximal
+collection, not only those in their choices.
+In (II) list the indices used $b_*$ times. The lists have length at
+most $b'=2Km$ for large $m$, since in (II) the bound is $16K$.
+Maximality makes each unused choice in the ball meet its list,
+except possibly in (II) at copies sharing a rare set with a chosen
+copy. The exception costs at most $2K|c|/b_*$ in each original part.
+
+\smallskip\noindent\emph{Making the exceptions uniform.}
+For a family of lists of length at most $b'$ use a tree rooted at
+the empty set. At a node $T$ test a list disjoint from it if one
+exists, branching by adding each element of that list to $T$.
+Test through depth eight but do not branch there. Any set of at most
+eight elements meeting every tested list meets all the lists. Follow
+the branches within that set, adding a new element at each test,
+until the current node meets every list. In particular every minimal
+transversal of size $i\le8$ occurs at depth $i$, giving at most
+$(b')^i$ such transversals. Only finitely many distinct lists occur.
+
+For each original part $c$ build a separate tree from the lists of the
+$R$-balls containing it. A ball that contains one member of $c$ contains all
+of $c$. It is enough to remove exceptions for the tested lists, choosing one
+corresponding ball per test. The exceptional fraction is at most
+$(1+b'+\cdots+(b')^8)2K/b_*=o(1)$ in (II) and zero in (I).
+Every remaining unused choice meets all the lists in question.
+
+Put $\xi=R/15$. For each remaining unused choice at $x$ try $i=1,2,\ldots$ in turn. Stop at
+the first $i$ for which some subset of size $i$ of the choice meets the
+lists of all $R$-balls with center within $(2i-1)\xi$ of $z(x)$, and take
+such a subset. Such an $i$ exists since the whole choice qualifies. Reject one
+incidence from this subset. In a $\xi$-ball about $z_0$ the chosen
+subsets of size $i$ are minimal transversals for the same family,
+the lists for centers within $(2i-2)\xi$ of $z_0$. They meet all
+these lists by the triangle inequality. For $i>1$ deletion of any
+element misses a list with center within $(2i-3)\xi$ of $z(x)$,
+which lies in the stated family. For $i=1$ use the list at $z_0$.
+Thus at most $\sum_{i=1}^8 i(b')^i$ different rejected indices arise
+locally. Reject all incidences at the uniform exceptions and accept
+the rest of the undecided incidences. This proves the first conclusion.
+Every nonempty choice consisting entirely of accepted incidences
+has been used at that copy in some group.
+
+\smallskip\noindent\emph{Witnesses.}
+In a group $B'$ call $e\in E_{B'}$ heavy if
+$\dn_{B'}V_e\ge1/d'$. By \eqref{eq:groupcount}, which applies also
+to a group, at most $2md'$ indices are heavy.
+At a member $x$ of $B'$ with choice $T$ a witness is a member of the same
+group. It must agree with $x$ in
+membership in all heavy $V_e$ and miss every $V_e$ for $e\in T$.
+At each row of a heavy index seek a witness strictly to the right
+of $x$ on its level in both orders. Also seek one initially to its
+right, using the initial order twice with a single level. Witnesses
+may differ from row to row.
+
+At any such row partition the group by level and heavy membership
+pattern. In a class the two orders agree. More than $8\nu |B'|$
+members strictly to the right suffice for a witness, since the sets
+from $T$ exclude at most this many. All copies tied with $x$ belong
+to any one set from $T$ and so number at most $\nu|B'|$. Apply both bounds to
+the leftmost failing member of a class. It follows that at most
+$9\nu |B'|$ members of the class can fail. There are $O(md')$ rows, at most $m$ levels and
+$O((md')^2)$ patterns by Lemma \ref{lem:patterns}. Over all groups
+the proportion of copies lacking any required witness is therefore
+\[
+ O\big(m^8(md')m(md')^2\nu\big)=o(1).
+\]
+Exempt these copies as centers only, keeping the groups intact.
+
+\smallskip\noindent\emph{Why three intervals suffice.}
+Fix a remaining $x$ with an accepted incidence. Call an interval good
+if in some group using a choice at $x$ no accepted index at $x$ in
+that interval is heavy. At a row with accepted incidences reserve
+one whose trace goes farthest right on the level of $x$. Such traces
+are intervals containing $x$ because the two orders agree there.
+In any group choosing the reservation at $x$, a heavy accepted set
+at that row would contain the right witness there and force it into
+the reserved trace, a contradiction. Hence single rows are good,
+also when no reservation is needed.
+
+Take successively the longest good initial interval of the remaining
+rows. If a fourth interval is needed, extend each of the first three
+by the next row. The resulting bad intervals $I_1,I_2,I_3$ overlap
+at one row for each neighboring pair. Reserve indices as above on
+the two shared rows when possible. Consider the groups whose choice
+at $x$ contains all reservations. We can include any six additional
+accepted indices in such a choice by the first part of the proof.
+If there are no reservations, use any groups at $x$. In each of the
+groups considered, each $I_j$ has a heavy accepted index away from
+the shared rows.
+
+First fix in each of these groups one witness that is initially to the right
+of $x$. The first and second boundary orders are the orders immediately before
+the first and second shared row. Now select
+three of the fixed witnesses, allowing repetition, as follows, and from the group
+of each take one heavy accepted index in each interval indicated.
+\[
+\begin{array}{ll}
+ \text{rightmost at the first boundary}& I_1,I_2\\
+ \text{leftmost at the second boundary}& I_2,I_3\\
+ \text{rightmost initially}& I_1,I_3
+\end{array}
+\]
+Choose a group including the six resulting indices and the reservations
+at $x$. Its fixed witness $v$ misses all six sets. Each set contains
+$x$ and the witness $w$ that supplied it. If $v$ lies to the right
+of $x$ in both orders of the relevant row, then $w<v$ in at least
+one of them, since otherwise $v$ would be in both defining intervals.
+If $v$ is to the left in both, then $v<w$ in at least one.
+The points at $v,w$ are different and cannot be tied because their
+memberships differ.
+
+The point $v$ starts to the right of $x$ and changes sides at most
+once. If it is right throughout $I_2$, the first witness has $w<v$
+on both sides of the first boundary, where $v<w$. If it is left
+throughout $I_2$, the second witness has $v<w$ on both sides of the
+second boundary, where $w<v$. In every other case, also if $v$ changes sides at a shared row, the selected
+nonshared rows in $I_1,I_3$ see $v$ on the right and left respectively.
+The third witness gives $v<w$ initially, $w<v$ in $I_1$, and $v<w$
+in $I_3$. Each outcome contradicts the sweep property. Thus three
+good intervals suffice, with empty intervals appended as needed.
+
+\smallskip\noindent\emph{Partitions.}
+We form one partition for each of the three interval numbers. Each remaining copy
+with an accepted incidence chooses a group that certifies its interval, or any
+of its groups if the interval is empty. Exceptions and
+copies without accepted incidences choose their original part.
+The copies with the same choice form a part, which is contained in its source.
+The sources have total size at most $(m^8+1)|Y|$. Exempt members of parts smaller than $m^{-9}$ times
+their source size, at a cost of at most $(m^8+1)m^{-9}$ per partition.
+Otherwise densities grow by at most $m^9$. A relevant accepted set
+has density at most $m^9/d'<m^{-5}$. Rare sets in (II) have density
+at most $m^9\max\{1/(Kb_*),1/b_*^2\}\le1/b_*$, using the sharing
+condition for original parts. In (I) each point in a group lies with
+all its copies there in a chosen set of one of them, so its new density
+is at most $m^9\nu<m^{-5}$. Radius and size follow from the sources.
+\end{proof}
+
+\subsection*{Transferring intervals to primary orders}
+During north step $r$ of the ending path on $X$ at $z$, let $\iota_r(z)$
+be the column of the paused primary path, a separate path even if $X=P$. On a set where $\iota_r=i$,
+\begin{equation}\label{eq:iota}
+ \pi^X_{r-1}=\pi^X_r=\sigma^P_i \qquad\text{in restriction}.
+\end{equation}
+Indeed take $z\prec z'$ there and read the event $zz'$. If its
+exchange row in $X$ is at most $r$, the event at $z'$ precedes its
+north step $r$ by \eqref{eq:sweep}, so the primary column exchange
+index is $<x^P_{z'}\le i$. If the row is at least $r$, the event at
+$z$ follows that step, so the primary index is $\ge x_z^P\ge i$.
+The exchange row cannot equal $r$, and the orders agree. This proves
+the formal version of \HSSauthors\ (5.3) without any consistency assumption
+on the choices of sweeps.
+
+Pad each primary order $\sigma_i^P$ at the end to size $2^{h_0}$,
+$h_0=\lceil\log N\rceil$. For an ordinary index $j=(i,l)$,
+$0\le l\le h_0$, bisect the padded order $l$ times. Discard padding
+and empty sets. Call the resulting intervals cells and write $I_j(z)$
+for the one at $z$. The cells at depth $l+1$ refine those at $l$.
+There are at most $H^3$ ordinary indices by \eqref{eq:crude}.
+Add a special index with the single cell $P$.
+
+\begin{lemma}[Primary cells after \HSSauthors, Lemma 5.2]\label{lem:primary}
+There exists a list $\Om_0$ from Lemma \ref{lem:variation} with
+$M_s/|\Om_0|\le H^{O(1)}$ and the following properties.
+\begin{enumerate}
+\item The primary columns split into at most three common consecutive
+pieces. At the two ends of the clock and immediately after the primary
+steps entering new pieces the selected vertices are common to the
+list. In particular the endpoint $(a,c)$ is common and satisfies
+$qa+pc\ge C_0+\gamma s$.
+\item At each copy certain ordinary indices are excluded. All others,
+including depth zero and the special index, are available. Each piece
+$i$ has an auxiliary word $W_i$ of length $n$ at each copy, with
+\begin{equation}\label{eq:Wi}
+ \norm{J_{W_i}-J_V}\le1000t,\qquad
+ \max_w\dn_{\Om_0}(W_i=w)\le 2^{-B+\delta s+o(t)}.
+\end{equation}
+For piece $i$ there are two kinds of rare sets, the point fibers and, for
+every ordinary index in the piece and every cell of this index, the set of
+copies in this cell at which the index is excluded.
+Then
+\begin{equation}\label{eq:rare}
+ \sum_w\max_{T\text{ rare in }i}
+      \dn_{\Om_0}(W_i=w,\ T)\le\HH^{-4}.
+\end{equation}
+\item Make requests at available indices. For each index and cell
+consider the requests there by copies of the cell. If each $1000t$-ball
+of selected words centered at a length $n$ word meets at most $\HH$
+different families among these requests, at most $\HH^{-2}|\Om_0|$
+copies fail any request in the whole system.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use Lemma \ref{lem:group}(I) on the list from Lemma \ref{lem:variation}
+with $m=\HH$, radius $450t$ and selected words as references in the
+raw word space of arbitrary lengths. Repeat each primary column order
+twice and use the stationary transition between repetitions, with
+one level. Give each ordinary cell at that column an index in the
+grouping lemma, incident with all its copies. The number of cells
+containing any point is at most $H^3\le m$, proving \eqref{eq:inc}.
+Outside the density exceptions exclude an ordinary index at a copy
+when its incidence is accepted. Depth zero has density one and
+cannot be excluded.
+
+For any system as in the last assertion on these copies, a $30t$-ball
+meets only $\HH^{O(1)}$ available index-cell pairs by the first
+conclusion of grouping. All the selected words there lie within
+$60t$ of any one of them. Including the special index, the number
+of families in the ball is at most $\HH^{O(1)}\le2^{\kappa t}$.
+Extend by empty requests elsewhere and apply Lemma \ref{lem:select}.
+At copies without an accepted incidence request the singleton ending
+family of their point at $(0,h_0)$. This system qualifies since the
+cells are singletons. All these requests fail comparison on totals
+because $n>2b$. Thus removing such copies and the density exceptions
+still leaves $(1-o(1))M_s$ copies.
+
+The nonempty intervals of the grouping conclusion give the pieces.
+Keep a largest class $\Om_0$ agreeing on pieces, their interval
+numbers and all the indicated selected boundary vertices. There are
+only $H^{O(1)}$ classes, since all coordinates are bounded by $2h$.
+This gives the size and endpoint assertions by Lemma \ref{lem:margin}.
+For requests on the class extend by empty requests as before.
+The failure proportion is at most $\eta M_s/|\Om_0|\le\HH^{-2}$.
+
+Before restriction to the class, label each part of each numbered
+partition by the assigned word of any member. Use its label for $W_i$
+when the piece has that partition number. Distances are at most
+$900t+30t$. Each word labels at most $M_0$ parts per partition, of
+size at most $\lceil\HH^{160}\rceil$, proving \eqref{eq:Wi}.
+Densities in these parts refer to the whole part, before the restriction to
+$\Om_0$. In a part meeting $\Om_0$ each point has density at most $\HH^{-5}$.
+If a surviving copy excludes an index of the piece, its entire cell
+has that density bound in this part. Thus for any rare $T$ the
+number of surviving members in $T$ is at most $\HH^{-5}$ times the
+original part size. Sum over the parts labelled $w$, then maximize
+over $T$ and sum over $w$. This gives \eqref{eq:rare} since
+$\HH^{-5} M_s/|\Om_0|\le\HH^{-4}$.
+\end{proof}
+
+We will repeatedly use the following consequence of \eqref{eq:rare}
+(\HSSauthors, (7.1)). Form a product of $\Om_0$ with any finite nonempty
+auxiliary set, and partition by a record that is a function of $W_i$
+and the auxiliary data. Retain a fraction $\HH^{-o(1)}$ and subdivide
+each record class into at most $\HH^{o(1)}$ parts. Then
+\begin{equation}\label{eq:restrict}
+ \frac{\sum_C\max_T |C\cap T|}{\sum_C |C|}\le \HH^{-4+o(1)}
+\end{equation}
+over the resulting parts $C$, with $T$ rare for that piece, lifted
+to the product. The maximum is taken in each part separately. For the proof start from the
+partition by the exact word and auxiliary data, where the bound is
+\eqref{eq:rare}, and then merge, delete and split. Merging classes does not
+increase the numerator, since the maximum of a sum is at most the sum of the
+maxima, and neither does deleting copies. Splitting multiplies it at most by the maximum
+number of subdivisions, and the denominator loses only the stated
+factor. The same reasoning applies with any initial bound on this
+normalized sum.
+
+\section{Products of parts of two lists}\label{sec:walk}
+We give the walk argument needed to use different partitions for
+the different rows of a sweep.
+
+\begin{lemma}[\HSSauthors, Lemma 6.1]\label{lem:walk}
+Two nonempty lists are matched bijectively. Identify each with the
+same set $Y$ of matches, so that a match has one point on each list. A bounded number of partitions from the two
+lists are given on $Y$. A move replaces a match by any member of its
+part in one of these partitions. Sweep the underlying points from
+initial to reverse order. Split the rows into a bounded number of
+consecutive ranges. A case specifies a range of exchange and which
+list supplies the initially earlier point.
+
+In each case designate a receiving list and a sending list. Use one
+listed partition $G$ on the sending side. At each receiver divide the
+range into consecutive intervals, possibly empty. Their number is bounded and
+common to the case, and only their ends depend on the receiver. For interval
+$j$ use one listed receiver partition $F_j$ common to the case. In each case a fraction $o(1)$ on either list
+can be exceptional. Assume a listed partition $F_*$ on the first list
+has maximum point density $o(1)$ uniformly in all but parts of total
+fraction $o(1)$. As $N_0\to\infty$, some case and $j$ admit a product
+of an $F_j$-part and a $G$-part in which every cross pair of matches
+is connected by at most $N_0+1$ moves, and a fraction bounded below
+by a positive constant consists of nonexceptional pairs in that case
+exchanging in interval $j$ of the receiver.
+\end{lemma}
+\begin{proof}
+Otherwise pass to a sequence with the bounded counts fixed on which
+the best such fraction tends to zero. Let $b'$ be the number of
+partitions. Write $K_F$ for the transition matrix choosing uniformly
+in the current $F$-part, $K$ for the mean of all $K_F$, and $a_0=N_0$.
+These matrices are symmetric and doubly stochastic. From a uniform
+start take an $F$-move, then $t'$ moves with kernel $K$ for $t'$
+uniform in $\{0,\ldots,a_0-1\}$, then a $G$-move. Write $c_{F,G}(E)$
+for the probability of an ordered endpoint relation $E$. The two
+marginals are uniform and reversal interchanges $F,G$. For fixed
+endpoint parts every pair in their product has the same probability,
+since the first and last kernels have constant rows or columns within
+these parts. So the ends are independent and uniform in given
+endpoint parts. We call this product uniformity. A product of positive probability therefore has the
+required move bound everywhere.
+
+With $G$ fixed let $L_y$ be the row at $y$ of
+$a_0^{-1}\sum_{t'=0}^{a_0-1} K^{t'}K_G$, thus omitting the initial
+move. For any function $0\le f\le1$ telescoping gives
+\begin{equation}\label{eq:tel}
+ \left|\sum_z K(y,z)L_z(f)-L_y(f)\right|\le1/a_0 .
+\end{equation}
+Order the possible ends in any fixed way. Write $P_y$ for the successive
+cumulative probabilities of $L_y$, starting at zero. Such a sequence $P$ has one step per end, from the value $u$
+before this end to the value $v$ after it. As a function of the end write
+$[P]=u^2+uv+v^2$. For
+$P=P_y,Q=P_z$, the total variation of $(P-Q)^3$ is at least twice
+its largest absolute value since it starts and ends at zero. Thus
+\begin{equation}\label{eq:cubic}
+ 2\norm{P-Q}^3\le\sum [P-Q](\Delta P+\Delta Q)
+ =2L_z([P])+2L_y([Q])-4 .
+\end{equation}
+Here $[P-Q]\ge0$ and $|\Delta(P-Q)|\le\Delta P+\Delta Q$.
+For the equality substitute $[P-Q]=2[P]+2[Q]-[P+Q]$ and telescope
+the cubes of $P,Q,P+Q$ to $1,1,8$. Since $0\le[P_y]\le3$ and
+$L_y([P_y])=1$, \eqref{eq:tel} applied to $[P_y]/3$ for each $y$
+bounds the mean of $L_z([P_y])$ by $1+3/a_0$ under a uniform $y$
+and a $K$-move to $z$. Symmetry gives the other mean. The mean cube
+of the distance is at most $6/a_0$, hence at most $6b'/a_0$ under
+any prescribed move by domination. The mean distance is $o(1)$.
+
+Use either list for starts, reading the other list at the end of the
+walk. A partition from either list still acts on the set $Y$ of
+matches. If $E_y$ is the set of permitted ends at $y$, then
+\begin{equation}\label{eq:walkstart}
+ c_{F,G}(E)=\frac1{|Y|}\sum_{y,z\in Y}K_F(y,z)L_z(E_y).
+\end{equation}
+In one case let $E$ take the exchanges
+through a cutoff in the range depending on the start, possibly none.
+We prove
+\begin{equation}\label{eq:transfer}
+ c_{F,G}(E)=o(1)\quad\Longrightarrow\quad c_{F',G}(E)=o(1)
+ \quad\text{for every listed }F'.
+\end{equation}
+If necessary reverse each order, keeping the rows in their sequence, so that
+the start precedes the end initially in the case. Order the end labels just before the range,
+breaking ties consistently. The end set $E_y$ is the suffix strictly
+after the starting point in this order intersected with the prefix
+strictly before it at the cutoff. Indeed this is exactly the change
+in that direction within the prescribed rows, since each distinct
+pair exchanges once.
+
+Read $E_y\triangle E_z$ in the label order. There are at most two changes
+between its two sides $E_y\setminus E_z$ and $E_z\setminus E_y$. Before the suffixes overlap only one side can occur.
+Inside their overlap suppose the cutoff for $y$ comes first. An
+element of $E_y\setminus E_z$ precedes each element of
+$E_z\setminus E_y$ there at the first cutoff, and follows it at the
+other. Thus their pre-range order is the former one by single
+exchange. Ties cannot meet both sides. This gives at most one further
+change inside the overlap, also with $y,z$ interchanged.
+
+Put $\zeta=\EE_y L_y(E_y)$ for uniform $y$. For a uniform $y$ followed
+by an $F$-move to $z$, couple $L_y,L_z$ by a common uniform quantile
+in label order. The probability both draws belong to their respective
+end sets is at least $\zeta^2$. Indeed conditional on the part and
+quantile the two starting labels are independent uniform in the part,
+giving the square of the fraction marked there. Average the squares.
+If both draws are marked, one belongs to the other's end set or the
+two draws lie across a change of side. Now fix the starts $y,z$. Then the
+draws lie across a given change with
+probability at most $\norm{P_y-P_z}$, by the quantile coupling.
+By \eqref{eq:walkstart} and symmetry, each cross term has mean
+$c_{F,G}(E)$, and the two possible cuts cost at most twice the
+mean distance, which tends to zero. Also averaging
+\eqref{eq:walkstart} over the first partition replaces $K_F$ by
+$K$, so we can apply \eqref{eq:tel} with $f=\ind_{E_y}$. We obtain
+\begin{equation}\label{eq:walkmean}
+ \zeta^2\le 2c_{F,G}(E)+o(1),\qquad
+ \frac1{b'}\sum_{F'}c_{F',G}(E)\le\zeta+1/a_0 .
+\end{equation}
+These imply \eqref{eq:transfer}.
+
+Now start at receivers in a given case and take prefixes through
+interval $j$, empty at exceptional starts. For $F_j,G$ the probability
+of just the $j$th interval is $o(1)$ by the contrary assumption,
+product uniformity and the exceptional-end marginal. Induct from the
+empty prefix, adding this interval for $F_j$ and transferring to all
+first partitions after each addition. After the last interval restore the exceptional starts, which
+costs $o(1)$. In particular the whole case has probability $o(1)$
+with $F_*,G$. Reverse the walk, so that $G$ comes first, and
+transfer for the entire range to replace $G$ by $F_*$. This gives the same
+conclusion with $F_*,F_*$. Reversal again is harmless,
+so in the fixed list order all cases have vanishing probability.
+These cases cover all pairs with distinct points. Coincidence has
+probability $o(1)$ too, by conditional product uniformity and the
+point-density assumption on the first list, using its uniform marginal
+for the exceptional parts. This contradicts total probability one.
+\end{proof}
+
+\section{Exchanges and integer budgets}\label{sec:exchange}
+Fix $\Om_0$ from Lemma \ref{lem:primary} and arbitrary $I,W,X$
+as in \eqref{eq:assume}. From here on $z,z'$ often denote copies
+as well as their points. For an assigned $X$ the actual path of a
+copy is its ending path on $X$. Each copy requests comparison with the ending
+family on its own $X$, at the special index. This is
+admissible, because a $1000t$-ball centered at a word of length $n$ lies in a
+$D_1$-ball and meets at most $M\le\HH$ sets $X$. Remove failures, at most $\HH^{-2}|\Om_0|$.
+
+\begin{lemma}[Band estimate after \HSSauthors, (7.2)--(7.4)]\label{lem:band}
+Every remaining copy satisfies
+\begin{equation}\label{eq:actual}
+ A(X)\ge a-b,\quad U(X)\ge c-b,\quad E(X)\ge s-2b .
+\end{equation}
+Actual and selected times at each clock slot differ by at most $2D$,
+and the raw height functions differ by at most $2D$.
+Put
+\[
+ b_1=10/\eps,\qquad b_2=(2b_1+8)/(2\eps),\qquad
+ b_3=2+b_1+b_2 .
+\]
+For two copies of the same $X$, possibly identical, assume their
+selected heights $J$ differ by at most $3D$ at time $u$. Nothing is assumed
+about them at the other time $v$. If at times
+$u,v$ on the respective actual paths one coordinate differs by at most
+$d'\le b_1D$, then
+\begin{equation}\label{eq:band}
+ |u-v|\le (2d'+8D)/(2p).
+\end{equation}
+In particular at times $u=t_r(z)$ and $v=t_r(z')$ the levels
+$k_r(z),k_r(z')$ differ by at most $b_1D$ under that height assumption.
+\end{lemma}
+\begin{proof}
+Comparison on totals proves \eqref{eq:actual}. At a clock slot split
+each path into prefix and suffix. The four actual coordinate increments
+minus the corresponding selected ones are each at least $-b$ and sum
+to $E(X)-s$. The lower bounds for three of them show that the fourth is at
+most $E(X)-s+3b\le D$, and the time
+and height bounds follow, using \eqref{eq:paths}.
+
+Time is twice either coordinate plus or minus raw height. Compare
+actual heights to selected ones at the two times, the two selections
+to each other at $u$, and the second selection between $u,v$. For
+$l=|u-v|$ this gives
+\[
+ l\le 2d'+7D+(1-2p)l+8\sqrt{sl}+2000t .
+\]
+Indeed the equal-time distance is unchanged by centering and the raw
+drift through the varying times costs at most $(1-2p)l$, including
+constant extension. The centered part uses \eqref{eq:var}. Since
+$s/D\to0$, the final two terms are $o(D+l)$. First this gives $l=O_\eps(D)$,
+because $8\sqrt{sl}\le\eps l+16s/\eps$ and $2p\ge2\eps$. Then those terms are at most $D$, proving
+\eqref{eq:band}. Take $d'=0$ for equal north steps.
+\end{proof}
+
+Group the copies by a label $\mathcal J$ recording $X$ and the rows of the
+actual path at the times when the primary path passes from one piece to the
+next. These rows are within $D$ of
+fixed selected coordinates. Thus for $W>W_0$ the number of labels
+at fixed $X$ is
+\begin{equation}\label{eq:labels}
+ (D+2)^{O(1)}=2^{O(\LL)}.
+\end{equation}
+For $W\le W_0$ add the following data. Take the selected step intervals
+of length at most $2b_3D$ whose absolute centered increment exceeds
+$\gamma s/2$. Record the final step of an interval ending earliest,
+delete all intervals containing it, and repeat. These step numbers
+hit every interval in question. The intervals chosen are disjoint,
+since each subsequent interval must start beyond the last recorded
+step. For the first $j\le s/L$ choices, \eqref{eq:var} gives
+\[
+ j\gamma s/2< 8\sqrt{2b_3jsD}+2000jt .
+\]
+Thus $j=O_\eps(D/s)=O_\eps(\rho_0^{16})=o(s/L)$, so the procedure
+terminates before $\lfloor s/L\rfloor$ choices. Record also, for each
+recorded step of the selection, the vertex at which the actual path pauses
+during this step. The number of
+labels per $X$ in this case is $H^{O_\eps(\rho_0^{16})}=\HH^{o(1)}$
+since $\rho_0^{16}L\le t/\sqrt{K_0}=o(\log\HH)$. In either case a
+$D_1$-ball sees only $\HH^{o(1)}$ labels by \eqref{eq:assume}.
+
+Write $X'$ for the set of underlying points of a group. We keep this set, the
+orders on it and the label fixed. Later deletions change only the lists. If
+the actual path is in row $j_0$ when the primary path enters a piece and in
+row $j_1$ when it leaves, the rows of the piece are $j_0<r\le j_1$.
+During north step $r$ of any such row the primary column $\iota_r$
+is in the piece, since the primary and actual steps are serialized.
+
+\subsection*{A product at one row}
+Fix a group and row $r$ and a band $[k,l]$ of integer levels with
+$0\le k<l\le A$ and $l-k\le b_1D$. Use edges $z\prec z'$ of $X'$
+exchanging in row $r$ with both levels in the band. By \eqref{eq:sweep}
+both event columns belong to the band. Apply \eqref{eq:band} at a
+single point to compare its event vertex with the end of its north
+step $r$, using the column coordinate. They differ in time and hence
+in row by at most $b_2D$. The selected time differs from the actual time by at most $2D$ by Lemma
+\ref{lem:band}, and another column of the band costs at most $b_1D$. So at any
+attainment of the event vertex its selected time $v$ satisfies
+\begin{equation}\label{eq:marktime}
+ |v-(k'+r)|\le b_3D\qquad(k\le k'\le l).
+\end{equation} Thus there are only
+$(D+2)^{O_\eps(1)}$ possible pairs of event vertices. At a tie the
+component limits for the two sides are
+\begin{equation}\label{eq:limits}
+ (x_z,z_z)\le(l-1,U-r)=:L_*,\qquad
+ (w_{z'},v_{z'})\le(A-k-1,r-1)=:R_* .
+\end{equation}
+Here $z_z$ denotes the cup rank at point $z$. This follows from
+\eqref{eq:sweep} and $w\le A-x,\ v\le y$.
+Let $F_L,F_R$ be $q$ times the first plus $p$ times the second
+component of $L_*,R_*$ respectively, $F'_i=\lceil F_i\rceil$, and
+$D_*=F'_L+F'_R-\Theta$. Then
+\begin{equation}\label{eq:budgetwidth}
+ F_L+F_R=qA+pU+q(l-k)-2q-p,\qquad 0\le D_*=O_\eps(D).
+\end{equation}
+For the lower bound use \eqref{eq:actual}, $qa+pc\ge C_0+\gamma s$ and
+$l-k\ge1$, which give $D_*\ge\gamma s-b-4>0$. For the upper bound use \eqref{eq:join}, $E(X)\le D$
+and the band width.
+
+\begin{lemma}[Weighted rectangle lemma after \HSSauthors, Lemma 7.1]\label{lem:rect}
+Suppose $B_L\prec B_R$ are nonempty subsets of $X'$ with all cross
+edges as above. There are integer budgets
+\begin{equation}\label{eq:budgets}
+ T_L+T_R=\Theta,\qquad F'_i-D_*\le T_i\le F'_i\quad(i=L,R)
+\end{equation}
+such that for every nonempty list on either side $i$ there is a bound
+of that side and budget covering a fraction at least
+$(D+2)^{-O_\eps(1)}$ of the list. Its carrier is on that side, and
+at every covered point its mark has a realization to some point of the whole
+opposite set $B_R$ or $B_L$.
+\end{lemma}
+\begin{proof}
+Color the cross edges of the whole product by their ordered pair of event
+vertices, with $c_*$ colors. First take arbitrary nonempty lists on the two sides. In the
+array of occurrences on these lists choose a color $(M,N')$ occupying
+at least $1/c_*$ of the entries and call it red. Order rows incident
+to red by $O_M$ and columns incident to red by $O_{N'}$, breaking ties
+and placing unused rows and columns last. In each row and column form
+the span from the first to last red entry if present.
+
+An entry in both spans must be red. Indeed, for a nonred $xy$ between
+red $xy_1,xy_2$ in its row, the column of $y$ contains a red entry, so $y$ visits
+$N'$. With $y_1<_{O_{N'}}y<_{O_{N'}}y_2$, the comparison following
+\eqref{eq:order} puts $y$ below the tie $xy_1$ and above $xy_2$.
+As $x\prec y$, the pair $xy$ has not yet exchanged at $xy_1$ and has exchanged
+at $xy_2$. This gives $\theta_{xy_1}>\theta_{xy}>\theta_{xy_2}$,
+forcing $x$ to attain $M$ there by monotonicity. For red entries
+$x_1y,x_2y$ bracketing the column, $x$ is below the first tie and
+above the second, so $xy$ has exchanged at $x_1y$ and not yet at $x_2y$. Thus
+$\theta_{x_1y}<\theta_{xy}<\theta_{x_2y}$,
+forcing $y$ to attain $N'$ there. This is a contradiction. Copies
+of identical points have identical colors against any opposite entry.
+
+Divide each axis into $8c_*$ consecutive blocks of sizes differing
+by at most one, possibly empty. Retain red entries for which the
+whole column block lies in the row span and the whole row block lies
+in the column span. In a row of length $m'$ at most two partially
+covered blocks cost entries, each at most
+$\lceil m'/(8c_*)\rceil-1<m'/(8c_*)$. The column losses have the
+same bound. At least $1/(2c_*)$ of the array survives. In one block
+pair there are surviving entries of mass at least $1/(128c_*^3)$
+relative to the whole array. Keep their incident rows and columns.
+Each side keeps at least this fraction and all cross entries lie in
+both spans, giving a red product.
+
+Fix an outer point $x$ in the left support of the red product and an outer
+point $y$ in its right support. Within the left support take a longest
+before-cap and a longest after-cup both \emph{starting} at $x$, relative to
+$M$. In the right support take a longest after-cap and a longest
+before-cup both \emph{ending} at $y$, relative to $N'$. Connect the
+last left cap vertex to the first right cap vertex, and use a possibly
+different bridge for the cups. Both bridges are red, so they realize the
+indicated marks at both ends. At the cap bridge any incoming edge is steeper
+and any outgoing edge has smaller slope, by the attainment test.
+At the cup bridge the inequalities reverse. This uses the very event
+of each bridge, which need not be the evaluation event. At these events
+the lengths on the left are bounded by the ending ranks at their last
+vertices, and those on the right by the starting ranks at their first
+vertices. Thus \eqref{eq:limits} bounds the respective pairs.
+
+Let $a_L,a_R$ be the maxima of the weighted sums of the two lengths
+at an outer point on each side. The maximizing points can be chosen
+independently, and the two resulting chains have common endpoints.
+The bridges add weight $q+p=1$. Lemma \ref{lem:join} gives
+\[
+ a_i\le F_i,\qquad a_L+a_R+1\le C_0 .
+\]
+Consequently $\lceil a_L\rceil+\lceil a_R\rceil\le\Theta$.
+By \eqref{eq:budgetwidth} we can choose integers
+$\lceil a_i\rceil\le T_i\le F'_i$ of total $\Theta$, necessarily
+satisfying \eqref{eq:budgets}. At each point increase the integral
+length entries within the component limits while the budget permits
+a unit increase. Unless both limits have been reached, unused budget
+is less than one. In either case the weighted deficit from the
+component limits is at most $D_*+1$. There are at most
+\[
+ K_*=\big(1+\lceil(D_*+1)/\eps\rceil\big)^2
+\]
+possible entry pairs on each side, with no dependence on any
+denominator of $p$. Keep a most frequent pair per side, counting
+occurrences. Every before-cap in the retained left carrier starts
+at a retained point, and the first entry there bounds its length. This entry is
+the same at all retained points, so by Lemma \ref{lem:split} it also bounds the
+ending rank at every retained point. The second entry works for after-cups in the
+same way. On the right use the final points of after-caps and
+before-cups. Realizations still use the opposite red support.
+Thus each list has coverage at least $\omega_*=(128c_*^3 K_*)^{-1}$.
+
+To fix the budgets before the lists are
+specified, give each nonempty list on side $i$ a number, the least
+integer in the interval of \eqref{eq:budgets} that works
+on this list with coverage $\omega_*$ and the realization
+requirement, or $F'_i+1$ if none does. On each side choose a list
+maximizing this number, possible because its range is finite.
+Apply the two-list argument to those two lists. It gives budgets at least as
+large as the two numbers, so neither number is $F'_i+1$. These budgets
+work for all lists, since increasing the budget preserves a valid
+bound. This proves the assertion.
+\end{proof}
+
+\subsection*{Lists and requests}
+We implement the construction of \HSSauthors\ (\S7) with these integer
+budgets. In a group $\mathcal J$ at row $r$ let $j_*(z)$ be the deepest
+available ordinary index at $\iota_r(z)$. Depth zero guarantees its
+existence. Set
+\begin{equation}\label{eq:Cr}
+ C_r(z)=X'\cap I_{j_*(z)}(z)\cap
+ \{x:k_r(x)=k_r(z),\ \iota_r(x)=\iota_r(z)\}.
+\end{equation}
+This set of points contains the point of the copy, though its cell
+can depend on the copy.
+
+Specify the sending side $\sigma\in\{\lefts,\rights\}$ in the initial
+order and its level $k$. The receiver has the opposite side with sign
+$\alpha$ from \eqref{eq:slacks}. So a left sender has $\alpha=-1$ and receiver levels above $k$, and a right
+sender has $\alpha=1$ and receiver levels below $k$. For a left sender take
+$(<_1,<_2)=(\pi^X_{r-1},\pi^X_r)$ on $X'$ and for a right sender
+$(<_1,<_2)=(\pi^X_r,\pi^X_{r-1})$. A sender $y$ and receiver $z$ exchange
+in the indicated direction precisely if $y<_1z$ and $z<_2y$.
+Take the integer band of $j\in[0,A]$ with $0\le\alpha(k-j)\le b_1D$,
+omitting width zero. Denote the points of $X'$ with levels in the band
+by $B_k$. For each distinct $G=C_r(y)$ at level $k$ form
+\begin{equation}\label{eq:YG}
+ Y_G=\{z\in B_k:G<_1 z,\ z<_2 G\},
+\end{equation}
+where inequalities of sets apply to every pair. All points of $G$
+exchange with all those of $Y_G$ in this row. As each pair exchanges
+once, $G\prec Y_G$ for a left sender and $Y_G\prec G$ for a right
+sender. When $Y_G$ is nonempty fix complementary budgets $S_G,T_G$
+on $G,Y_G$ respectively by Lemma \ref{lem:rect}.
+
+For a fixed receiving budget $T$ and level $j\ne k$ in the band,
+the traces of the sets $Y_G$ with $T_G=T$ on level $j$ are intervals
+in its common order, since \eqref{eq:sweep} prevents equal-level
+exchanges. Starting at the first uncovered point of their union,
+choose a containing interval extending farthest right and save its
+uncovered suffix $I'$. Repeat. Each original interval meets at most
+two saved suffixes. If it meets a second it contains the first point
+of that suffix, so the greedy choice covers it to its own end.
+For each suffix define
+\begin{equation}\label{eq:index}
+ e=(\mathcal J,\sigma,r,k,j,T,I'),\qquad
+ P_e=\operatorname{span}_{<_1} I'\ \cap\ \operatorname{span}_{<_2} I',
+\end{equation}
+taking closed spans in all of $X'$. These sets may extend beyond
+level $j$, but for fixed other data are disjoint since the suffixes
+are separated in both orders. If $G_e$ furnished the suffix, every
+point of $P_e$ is after $G_e$ in $<_1$ and before it in $<_2$, so
+\begin{equation}\label{eq:Pe}
+ \alpha(k-k_r(z))>0\quad(z\in P_e),\qquad P_e\cap B_k\subseteq Y_{G_e}.
+\end{equation}
+A copy $y$ at sending level $k$ in this group sends to $e$ if
+$G=C_r(y)$ has $T_G=T$ and $Y_G$ meets $I'$. Such $P_e$ cover $Y_G$
+with at most two per level, in total $O_\eps(D+1)$ for the row and
+direction. Though $G_e$ can differ from $G$, both have the receiving budget $T$, as each suffix belongs to one $T$.
+
+For each $G$ with nonempty $Y_G$ take the sending list of copies
+with $C_r(y)=G$. For each $e$ take the receiving list of copies $z$
+of the group in $B_k$ with $C_r(z)\subseteq P_e$. These lists are
+supported on $G$ and $Y_{G_e}$ respectively by \eqref{eq:Pe}.
+Use Lemma \ref{lem:rect} on each nonempty list with its fixed budget,
+repeating on the remaining occurrences until the uncovered proportion
+is at most $2^{-D}$. At most $\lceil D/\omega_*\rceil=(D+2)^{O_\eps(1)}$
+bounds are needed on a list since $1-\omega_*\le2^{-\omega_*}$.
+At each covered occurrence fix the first covering bound and request
+its comparison at $j_*$ there.
+
+For the request count fix the available index and cell. Once
+$\mathcal J,r,k_r(z),\iota_r(z)$ are given, $C_r(z)$ is fixed at
+this cell, determining the sending set. On receiving, at most one
+$P_e$ for any given $\sigma,k,j,T$ contains this nonempty set.
+All numerical data have $H^{O_\eps(1)}$ choices, by
+\eqref{eq:budgetwidth}, \eqref{eq:budgets} and \eqref{eq:asym}.
+There are $H^{O_\eps(1)}$ bounds per list and a $1000t$-ball meets
+$\HH^{o(1)}$ labels. Hence the number of requested families per
+cell and ball is $\HH^{o(1)}\le\HH$. Apply Lemma \ref{lem:primary} anew with
+empty requests outside this system. Discard every copy failing any
+request or uncovered on any of its lists. The number of lists can be large, but each copy lies on only
+$H^{O_\eps(1)}$ of them, so we add up the uncovered occurrences by copies. Including the first round
+the total loss from $I$ is at most
+\begin{equation}\label{eq:loss}
+ H^{O_\eps(1)}2^{-D}|I|+2\HH^{-2}|\Om_0|=o(|I|)
+\end{equation}
+by \eqref{eq:assume} and \eqref{eq:asym}. Denote the survivors by
+$\Om$. We have $|\Om|/|\Om_0|\ge\HH^{-o(1)}$. Keep all carriers,
+lists and choices of bounds fixed henceforth, also when repeating
+surviving copies.
+
+\subsection*{Success in both directions}
+For each index $e$ allow any sublist $N_e$ of copies of its label
+with point in $P_e$, possibly after repetitions. A pair of distinct
+points of a group exchanging at row $r$ is in band if the two levels
+differ by at most $b_1D$. Such an exchange succeeds from $y$ to $z$
+if for some index in this row and direction
+\begin{equation}\label{eq:success}
+ y\text{ sends to }e,\qquad C_r(z)\subseteq P_e,\qquad z\notin N_e.
+\end{equation}
+The level ordering in \eqref{eq:sweep} puts $z$ in $B_k$, so these
+copies have compared complementary bounds. Only exchanges in band can succeed. A double success is an exchange that
+succeeds in both directions, possibly with different indices and different
+realizations.
+
+\begin{lemma}[\HSSauthors, common vertex observation and Lemma 7.2, adapted]\label{lem:success}
+If both actual paths in a success visit $M_*=(x_*,y_*)$, the receiving
+mark is strictly before $M_*$ for $r\le y_*$ and strictly after it
+otherwise. If all paths in $X'$ visit $M_*$ the same holds for the
+sending mark.
+
+Take two nonempty lists of survivors of one group and fix which supplies
+the initially earlier point. If the rare sets of a piece and all $N_e$
+of that piece have density at most $\xi$ in each list, the fraction
+of the whole product exchanging in that orientation and piece in
+band but failing in at least one direction is at most $24H^4\xi$.
+\end{lemma}
+\begin{proof}
+The sender level $k$ is at most $x_*$ if $r\le y_*$ and at least
+$x_*$ otherwise. A realizing edge of the receiver may use a different
+sender but it has the same level $k$. By \eqref{eq:sweep} a left
+receiving mark has column $<k$ and row $\ge r$, a right one column
+$>k$ and row $<r$. When $r\le y_*$ this forces a strict inequality
+below $x_*$ or $y_*$, respectively. When $r>y_*$ it forces one above
+$y_*$ or $x_*$. The path visits both vertices, proving the order.
+For the sending mark take its own realizing edge. When all paths visit $M_*$, its ends do, so their event vertices lie on the same strict side
+of $M_*$. By \eqref{eq:sweep} the right event row is $<r$ and the left row
+$\ge r$, which determines the side.
+
+For the fraction bound fix a row in the piece. Let $I'$ be any
+intersection of one interval in each row order on $X'$. We first
+cover all copies $z$ in $I'$ with $C_r(z)\not\subseteq I'$ by at
+most $4H^2$ rare sets. Fix the paused primary column $\iota_r=i$. On the points of $X'$ with this
+column the trace of $I'$ is an interval in the restricted primary order by
+\eqref{eq:iota}. Take its span in the whole order $\sigma_i^P$, which contains no
+other points of $X'$ with this column. At each such $z$ the shallowest cell
+contained in the span exists by singleton depth. Its index must be
+excluded. Otherwise the deepest available cell at $z$ is inside
+the span, which gives $C_r(z)\subseteq I'$ by restriction to $X'$
+and $\iota_r=i$. At a given depth there are at most two such shallowest
+cells, since at positive depth their parents cross an endpoint of
+the span and each has at most one child inside. At depth zero there
+is at most one. The count follows from at most $H$ primary columns
+and $h_0+1\le2H$ depths, all these columns belonging to the piece.
+
+For fixed receiver $z$ apply the cover on the sender list to
+$\{x:x<_1z,\ z<_2x\}$. Apart from a loss of $4H^2\xi$, an in-band
+sender $y$ exchanging as specified then has $z\in Y_{C_r(y)}$.
+For fixed $y$ use the cover on the receiver list for each of at most
+$2H$ sets $P_e$ covering this $Y_{C_r(y)}$, also allowing loss for
+each $N_e$. Averaged over receivers and senders, both losses are fractions of the whole
+product. Sum over at most $H$ rows and two sending directions.
+The bound is $2H(4H^2+2H(4H^2+1))\xi\le24H^4\xi$.
+\end{proof}
+
+We record the precise use of Lemma \ref{lem:walk}, following \HSSauthors{}
+(7.6)--(7.7). Within a group take two matched lists. In each piece
+$i$ give each list an original partition with reference $Z_i$ constant
+on its parts. Let $Z_z^\circ$ be a member reference independent of
+piece. Require, for each member and each matched pair $z,y$,
+\begin{equation}\label{eq:reference}
+\begin{aligned}
+ \norm{Z_z^\circ-J_{V_z}}&\le D,&
+ \norm{Z_z^\circ-Z_i(z)}&\le R/2,\\
+ \norm{Z_z^\circ-Z_y^\circ}&\le R,&
+ 10(N_0+1)R&\le D .
+\end{aligned}
+\end{equation}
+Additional partitions for piece $i$ have each part in a $Z_i$-ball
+of radius $R$. Within a part the member references differ by at
+most $3R$. So a move changes the reference by at most $3R$ on its own list
+and by at most $5R$ on the other list, by passing through the partners. Allowing one last
+change of list, every pair in the product of Lemma \ref{lem:walk}
+satisfies
+\begin{equation}\label{eq:near}
+ \norm{Z_z^\circ-Z_y^\circ}\le10(N_0+1)R.
+\end{equation}
+Consequently selected heights are within $3D$, so all exchanges there
+are in band by Lemma \ref{lem:band}.
+
+Include the $N_e$ among the rare sets of their piece and call an
+original part good if every such rare density, including the earlier
+ones, is at most $\xi_0=\HH^{-1}$. Suppose for each piece only an
+$o(1)$ fraction are in bad parts. Thus any first-list original
+partition can be $F_*$ by point rarity. Use original sending partitions.
+Suppose that for each case nonexceptional senders are in good parts
+and at nonexceptional receivers each rare density in the relevant
+receiving part is at most $\xi_0^{1/4}$. The product supplied by
+Lemma \ref{lem:walk} contains a nonexceptional pair in the specified
+interval. This one pair shows that both entire parts meet these density
+bounds. Lemma \ref{lem:success}, applied to the whole product, removes at most
+$24H^4\xi_0^{1/4}=o(1)$ of it. We obtain a positive fraction bounded away from zero
+of nonexceptional double successes in that case and interval satisfying
+\eqref{eq:near}.
+
+\begin{lemma}[Small $W$ obstruction after \HSSauthors, \S7]\label{lem:small}
+Under \eqref{eq:assume} one has $W>W_0$.
+\end{lemma}
+\begin{proof}
+If $W\le W_0$, take $N_e=\varnothing$ and partition $\Om$ in piece
+$i$ by $(W_i,\mathcal J)$. Given $W_i$, there are $\HH^{o(1)}$
+labels since the selected words are within $1000t$ of it. By
+\eqref{eq:restrict} and \eqref{eq:loss} the mass in bad parts is at
+most $\HH^{-4+o(1)}/\xi_0=o(1)$. Average the sum over the at most
+three pieces to find a group where this holds simultaneously.
+Match it identically to itself. Use $Z_i=J_{W_i}$, $Z_z^\circ=J_{V_z}$,
+$R=2000t$. Formula \eqref{eq:reference} holds by \eqref{eq:Wi} and
+$10(N_0+1)R=o(s)$. Use one range and interval per nonempty piece,
+original parts at both ends, left receiver, and exempt bad parts.
+The preceding argument gives a double success $z\prec y$ with selected
+heights at distance $o(s)$.
+
+Use the complementary bounds for the left receiver, with selected
+times $u,w$ on left and right. Let $j$ be a recorded step number
+in the label. The actual path of each copy of the group pauses at the same
+recorded vertex during step $j$ of its own selection.
+By Lemma \ref{lem:success} both marks are on the same strict side of this
+vertex, so both times are $<j$ or both are $\ge j$. Thus the step interval between these times
+contains no recorded step and by \eqref{eq:marktime} has length at
+most $2b_3D$. Its centered increment on $y$ is at most $\gamma s/2$
+in absolute value. Equation \eqref{eq:diff} gives the contradiction
+\[
+ 2\gamma s-6-4b\le J_{V_y}(w)-J_{V_z}(u)\le\gamma s/2+o(s).
+\]
+\end{proof}
+
+We henceforth have \eqref{eq:labels}. Attach to each $e$ the test at
+$u_e=k+r\le S(X)\le n+D$ with receiver parameters $\alpha,\beta$,
+\begin{equation}\label{eq:test}
+ \alpha J_V(u_e)\le\tau_e,\qquad \tau_e=2T-\beta+D_2 .
+\end{equation}
+For each surviving sender $y$ to $e$ and each surviving member $z$
+of the receiving list, respectively, we have
+\begin{equation}\label{eq:testineq}
+ \tau_e-\alpha J_{V_y}(u_e)\le 2D_2,\qquad
+ 0\le\Delta_z\le\tau_e-\alpha J_{V_z}(u_e).
+\end{equation}
+Indeed, moving from either mark to $u_e$ costs, including $2b$,
+at most $8\sqrt{b_3sD}+2000t+2b=o(D_2)$ by \eqref{eq:var} and
+\eqref{eq:marktime}, since $\sqrt{sD}=D_2/\rho$. The receiver estimate
+follows from \eqref{eq:id}. On the sending side use sign $-\alpha$, budget $\Theta-T$ and offset
+$2(qa+pc)-\beta$. At the mark \eqref{eq:id} reads
+$-\alpha J_{V_y}+\Delta=2(\Theta-T)-2(qa+pc)+\beta+2b$ with $\Delta\ge0$.
+After the move to $u_e$ this gives
+$\alpha J_{V_y}(u_e)\ge2T-\beta+2(qa+pc-\Theta)-D_2$,
+which suffices because $qa+pc\ge\Theta$. The two inequalities hold separately even if the
+copies do not exchange with each other.
+
+\section{Perturbing the words and counting tests}\label{sec:perturb}
+The construction in this section is adapted from \HSSauthors\ (\S8).
+We distinguish two measures. The actual list, enlarged by independent
+choices of auxiliary data, always has counting measure. In a second
+space allowing every binary word we give the word its Bernoulli mass
+\eqref{eq:prob} and use counting measure on the auxiliary data.
+This second measure makes neighboring block counts comparable even
+when the east proportion is far from $1/2$.
+
+\subsection*{Knots and records}
+Let $A_0$ be the largest power of two at most $\eps D_1/100$, and put
+\begin{equation}\label{eq:grid}
+ g=\lfloor\sqrt W\rfloor,\qquad B_0=2^g,\qquad Q=A_0^7,\qquad
+ \G=\{l/B_0:l\in\mathbb Z,\ |l|\le B_0\}.
+\end{equation}
+We have $2B_0\mid A_0$, $D=o(Q)$ and
+\begin{equation}\label{eq:room}
+ (N_0+1)B_0D_2/A_0\le 200(N_0+1)/(\eps\rho^2)=o(1),
+\end{equation}
+since $B_0\le\rho$ and $A_0>\eps s\rho^{12}/200$.
+The integer times in $[jQ,(j+1)Q)$ form time group $j$, $j\ge0$.
+Set $h_*=\lfloor n/Q\rfloor$, $\mathcal K=\{1,\ldots,h_*-1\}$
+(empty if $h_*\le1$). For $x\in\G^{\mathcal K}$ use $x_j=0$ elsewhere
+and define the piecewise linear function
+\begin{equation}\label{eq:psi}
+ \Psi_x((j+v)Q)=A_0((1-v)x_j+vx_{j+1}),\qquad 0\le v\le1 .
+\end{equation}
+It vanishes from time $h_*Q$ on.
+A time group is interior if $j,j+1\in\mathcal K$. Each complete interval $j$
+of $Q$ steps, numbered $jQ+1$ through $(j+1)Q$ for $0\le j<h_*$,
+is divided into $A_0/(2B_0)$ blocks of length $M_*=2B_0 A_0^6$.
+Let $\Pi$ be the choices $\varpi$ of one linear order of positions
+in each block. The enlarged list is
+\begin{equation}\label{eq:prod}
+ \TO=\Om\times\G^{\mathcal K}\times\Pi .
+\end{equation}
+We count an empty product as one choice. For a member $z=(\omega,x,\varpi)$
+the same knots and orders are used in all pieces.
+
+Fix a piece $i$. In each block of $W_i$ list the east positions
+followed by the north positions, preserving $\varpi$ within each
+letter class. If $k'$ is the east count in a block in interval $j$,
+record this ordered list and the integer
+\begin{equation}\label{eq:splitblock}
+ z'=k'-B_0(x_{j+1}-x_j).
+\end{equation}
+Store these integers in each interval as the first one and all
+differences from it. Complete the record $c_i$ with the unchanged
+tail of $W_i$ after $h_*Q$. We call $c_i$ the full record. Given $x$ it
+recovers $k'$ in each block and hence $W_i$. Without $x$ it defines another
+word with the same tail, whose east positions in each block are the first $z'$
+of the ordered list. Write $Z_i$ for the centered height of this word, read in
+the order of time and not of the list. It is a function of $c_i$ alone.
+
+\begin{lemma}[Weighted records after \HSSauthors, \S8]\label{lem:record}
+All actual splits are valid. With $Z_z^\circ=J_{V_z}-\Psi_{x(z)}$
+we have
+\begin{equation}\label{eq:pert}
+ \norm{Z_z^\circ-Z_i(z)}\le1000t+4B_0\le D_2 .
+\end{equation}
+In the ambient space
+$\DD=\{\mathrm E,\mathrm N\}^n\times\G^{\mathcal K}\times\Pi$,
+give a triple weight $\wt=\PP(\text{word})$. Use the same record
+rule with the word in place of $W_i$. Let $C'$ be the class of all triples in $\DD$ with a given full record that
+occurs on $\TO$. All knot vectors occur in $C'$.
+With all but two knots fixed, any fraction $\xi$ of the grid of these two has
+conditional weight fraction in $C'$ between $\xi/2$ and $2\xi$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:var} and \eqref{eq:Wi},
+\[
+ |2k'-2pM_*|\le8\sqrt{sM_*}+4000t,\qquad
+ |z'-pM_*|\le M_*/A_0^2.
+\]
+Indeed $|z'-k'|\le2B_0$, $s\le A_0$ for large $\Lambda$, and
+$\sqrt{sM_*}+t+B_0=o(M_*/A_0^2)$. Since $p,q\ge\eps$, the split
+is valid. The block increment of $J_{W_i}-Z_i$ is $2(k'-z')$,
+equal to the increment of $\Psi_x$. These functions agree at the
+block ends and vanish on the tail. Within a block the two east sets
+are nested, so the difference of heights varies monotonically by
+at most $4B_0$. Linear interpolation stays between the same endpoints.
+This proves \eqref{eq:pert} by \eqref{eq:Wi}.
+
+In an ambient class of a represented record, the counts recovered
+with any $x$ satisfy $|k'-pM_*|\le2M_*/A_0^2$, so are all valid.
+The word is determined, and each interleaving of the two ordered
+sublists in a block yields one possible order $\varpi$ there.
+The weight at fixed $x$ is consequently
+\begin{equation}\label{eq:blockmass}
+ \PP(\text{fixed tail})\prod_{\text{blocks}}
+             \binom{M_*}{k'}p^{k'}q^{M_*-k'}.
+\end{equation}
+The ratio of consecutive factors in one block is
+$(M_*-k')p/((k'+1)q)$. In the indicated range this and its reciprocal
+are at most $1+O_\eps(A_0^{-2})$, by subtracting numerator from
+denominator and using $p,q\ge\eps$. One changed knot affects at most
+$A_0/B_0$ blocks and changes each count by at most $2B_0$. Two
+successive changes thus compare weights by a factor at most
+$(1+O_\eps(A_0^{-2}))^{4A_0}<2$. The asserted conditional bounds
+follow by summing. We need this only in the ambient space.
+\end{proof}
+
+The word mass is in fact constant on the class $C'$ of Lemma
+\ref{lem:record}. Indeed the tail is
+fixed, and with $A_0/(2B_0)$ blocks per interval the corrections $k'-z'$ in
+\eqref{eq:splitblock} add up to $(A_0/2)(x_{h_*}-x_0)=0$. So
+the weights cancel inside a record. We use them because they make each factor
+of \eqref{eq:blockmass} nearly constant in $k'$, and to compare different records in
+the proof of Lemma \ref{lem:charge}.
+
+\subsection*{Which tests are listed}
+For $e$ of piece $i$ a reference $Z$ matches when
+\begin{equation}\label{eq:match}
+ |\tau_e-\alpha Z(u_e)|\le6A_0/5.
+\end{equation}
+A member is eligible if its label is that of $e$ and its point is
+in $P_e$. Now fix $N_e$ as the eligible members in the full $c_i$
+classes of $\TO$ where the eligible fraction is at most $\HH^{-2}$.
+All indices remain available for \eqref{eq:success}. For listing
+consider only indices having some sender $y$ on $\TO$ whose reference
+$Z_i(y)$ matches.
+
+For time group $j$ of $u_e$, if interior, erase the first stored
+integer of each of intervals $j-1,j,j+1$ but keep all differences.
+For a noninterior group erase nothing. This gives a coarse record
+with at most $(M_*+1)^3$ full refinements on the actual list. With
+$\omega,\varpi$ fixed, changing the two knots of an interior group
+preserves this coarse record. In each affected interval all the
+integers in \eqref{eq:splitblock} change by the same amount.
+An index under consideration is a candidate in a coarse class when
+at least one full refinement there has eligible fraction $>\HH^{-2}$.
+It need not be the member's own full class.
+At each member list in fixed order the candidates for which it is
+eligible and its $Z_i$ matches. A member of $N_e$ can therefore still
+list $e$. We also speak of the listed tests \eqref{eq:test}.
+
+\begin{lemma}[Listed bounds after \HSSauthors, (8.2)--(8.3)]\label{lem:listed}
+At any member $z$ listing $e$, the point is in $B_k$. Except on a
+fraction at most $H^{-8}$ of $\TO$, for all its listed indices one
+has $C_r(z)\subseteq P_e$, and the fixed receiving bounds exist
+and are $d$-tight. For each fixed full record of piece $i$ there
+are at most $2^{O_\eps(s)}$ possible lists for that piece.
+\end{lemma}
+\begin{proof}
+Take a matching sender $y$. By \eqref{eq:pert} and \eqref{eq:match}
+the selected heights of $z,y$ at $u_e$ are both within
+$6A_0/5+A_0+D_2$ of $\alpha\tau_e$. Their difference is less than
+$3D$, and $u_e=t_r(y)$. Thus Lemma \ref{lem:band} and the strict
+inequality in \eqref{eq:Pe} put $z$ in $B_k$. Under containment
+the copy belongs to the receiving list. Hence
+\begin{equation}\label{eq:listed}
+ 0\le\Delta_z\le \tau_e-\alpha J_{V_z}(u_e)
+ \le 6A_0/5+A_0+D_2<2\eps d
+\end{equation}
+by \eqref{eq:testineq} and the choice of $A_0$, proving tightness.
+
+First fix numerical data $\sigma,r,k,j',T$, with $j'$ the suffix
+level. They determine the time group and so the coarse records. The eligible
+sets at these data are disjoint even across labels. At most $\HH^2$ indices
+have eligible fraction above
+$\HH^{-2}$ per full class, so at most $(M_*+1)^3\HH^2$ are candidates
+per coarse class at these data. Summing over the data, a full record permits
+at most
+$H^{O_\eps(1)}\HH^2$ indices in total, since $M_*$ and all numerical
+ranges are polynomial in $H$. For each such index the boundary
+cover in Lemma \ref{lem:success} uses at most $4H^2$ earlier rare
+sets to cover eligible containment failures. Apply
+\eqref{eq:restrict} to the actual full records, using \eqref{eq:loss}.
+Summing over all pieces gives exceptional fraction at most
+\[
+ H^{O_\eps(1)}\HH^2\HH^{-4+o(1)}<H^{-8}.
+\]
+For a fixed full record any nonempty list specifies a label by any
+one of its entries, with at most $H^{O_\eps(1)}\HH^2$ choices.
+Given the label, candidacy and matching are determined for the
+record. Membership in the two intervals defining each $P_e$ therefore
+determines the list. All these intervals come from one sweep, giving
+polynomially many patterns in the number of indices by
+Lemma \ref{lem:patterns}. Including the empty list, this is
+$2^{O_\eps(s)}$ by \eqref{eq:asym}.
+\end{proof}
+
+Call the members with any listed containment failure exceptional.
+At other members take all pieces together. A time group is occupied at a member if it contains the time $u_e$ of a test
+that the member lists. Its charge is $g$ if some listed test of the group has
+slack $\tau_e-\alpha J_V(u_e)\le A_0/B_0$ at this member, and one otherwise. An unoccupied
+group has charge zero.
+
+\begin{lemma}[Weighted counting after \HSSauthors, Lemma 8.1]\label{lem:charge}
+For a constant $C=C_\eps$, at least $9|\TO|/10$ members are
+nonexceptional, have only $d$-tight listed bounds, and have total
+charge at most $Cs$.
+\end{lemma}
+\begin{proof}
+At most four noninterior groups meet $[0,n+D]$, since $D<Q$ and
+only the first and last complete interval can fail to be interior
+among complete intervals. Their cost is at most $4g=O(s)$.
+Fix a piece $i$, sign $\alpha$ and parity of the interior group index.
+The corresponding knot pairs are disjoint. Use only the listed tests of this
+piece, sign and parity for now. At a member write $m'$ for the number of
+groups that they occupy, $h'$ for the
+number of these groups in the corner $\alpha x_j,\alpha x_{j+1}\ge1/2$,
+and $f$ for the number of these groups having such a test with
+$\tau_e-\alpha Z_i(u_e)\le A_0/4$.
+
+\smallskip\noindent\emph{Reflection on the actual list.}
+In a corner $\alpha\Psi_x(u_e)\ge A_0/2$. At a nonexceptional member
+choose a listed test of the group. By \eqref{eq:pert},
+\eqref{eq:match} and \eqref{eq:listed} its actual slack lies between
+zero and $7A_0/10+D_2$. Send
+\begin{equation}\label{eq:reflection}
+ (x_j,x_{j+1})\longmapsto(-x_j,-x_{j+1})
+\end{equation}
+with $\omega,\varpi$ fixed. The selection and eligibility persist,
+as do the coarse record and the global existence of a matching sender.
+Thus the chosen test remains a candidate, with the same thick refinement, even
+if the image lies in $N_e$. In the reflected corner
+$\alpha\Psi$ lies in $[-A_0,-A_0/2]$. By \eqref{eq:pert} the slack
+against the new $Z_i$ is between $-A_0-D_2$ and $A_0/5+2D_2$, hence
+in $[-6A_0/5,A_0/4]$. It still matches and is listed. The reflected
+group contributes to $f$ unless the image is exceptional. Keeping
+the group number makes \eqref{eq:reflection} injective on these
+member-group pairs. Each exceptional image accounts for at most $n$
+groups. Thus, summing over nonexceptional actual members,
+\begin{equation}\label{eq:reflect}
+ \sum h'\le\sum f+nH^{-8}|\TO|.
+\end{equation}
+
+\smallskip\noindent\emph{An exponential estimate on ambient words.}
+Fix a represented record $c_i$ and one possible list there. In the
+ambient record class $C'$ impose that list's tests of our chosen
+sign and parity on every triple, whatever its own list would be. The values $m',f$ are fixed, while
+$h'$ depends on the knots. A triple passes when every imposed test
+satisfies
+\begin{equation}\label{eq:pass}
+ \alpha(Z_i(u_e)+\Psi_x(u_e))\le\tau_e+D_2 .
+\end{equation}
+Each actual nonexceptional member with this list maps to a passing
+triple $(W_i,x,\varpi)$ by \eqref{eq:pert} and \eqref{eq:listed}.
+Call the right side minus the left side of \eqref{eq:pass} the new slack. It
+exceeds the actual slack by between zero and $2D_2$.
+Let $r'$ count occupied groups with some new slack at most
+$A_0/B_0+2D_2$. This includes every group charged $g$ by one of
+the imposed tests.
+
+Condition on the other knots in $C'$. By Lemma \ref{lem:record} the
+corner has weight fraction at least $(1/4)^2/2=1/32$. In a group
+counted by $f$ this corner prevents passage, since $A_0/4+D_2<A_0/2$.
+The fraction passing this group's tests and counted in $r'$ is at
+most $4/B_0$. Indeed on the diagonal $x_{j+1}-x_j=v$ all tests give
+upper bounds on $\alpha x_j$, by
+$\Psi_x((j+\xi)Q)=A_0(x_j+\xi v)$. Passing puts
+$\alpha x_j$ at or below the least of these bounds, and a small slack in even
+one test puts it within $1/B_0+2D_2/A_0<2/B_0$ of the least bound. So at most
+two grid points qualify per diagonal, however many tests the group has. With the factor
+two from Lemma \ref{lem:record} the bound is
+$4(4B_0+1)/(2B_0+1)^2<4/B_0$.
+
+For an occupied group define $w_j=0$ if its tests fail and otherwise
+\[
+ w_j=1-2^{-8}\ind_{\text{corner}}+
+          2^{g-16}\ind_{\text{group counted in }r'} .
+\]
+Its conditional mean, with the other knots fixed, is at most
+$1-2^{-8}/32+2^{g-16}4/B_0=1-2^{-14}$, since a failure in the
+corner also loses at least $2^{-8}$. For a group in $f$ the bound is
+$1-1/32+2^{-14}\le1-2^{-6}$. All other factors are constant as these
+two knots vary with the other knots fixed, since the record and list
+are fixed and the pairs disjoint. Thus for a product $U'$ of other
+factors, $\sum_{C'}\wt\,w_j U'\le a_j\sum_{C'}\wt\,U'$ with $a_j$
+the corresponding bound. We remove the factors one after the other in this way, each time with
+the original weights on $C'$. This gives
+\[
+ \frac{\sum_{C'}\wt\prod_j w_j}{\wt(C')}
+ \le (1-2^{-6})^f(1-2^{-14})^{m'-f}
+ \le 2^{-(m'+255f)/2^{14}} .
+\]
+There is no independence assumption on the conditional knot law.
+For each passing triple the product is at least
+\[
+ (1-2^{-8})^{h'}2^{(g-16)r'}\ge2^{-h'/128+gr'/2}
+\]
+since $(1-2^{-8})^{128}\ge1/2$ and $g\ge32$. Combining and reducing
+positive coefficients yields
+\begin{equation}\label{eq:expsum}
+ \sum_{\text{passing in }C'}\wt\,
+ 2^{(m'+gr'+128(f-h'))/2^{14}}\le\wt(C') .
+\end{equation}
+
+\smallskip\noindent\emph{Return to counting measure.}
+A represented word $W_i$ has mass at least $2^{-B-\mu s-500R_0t}$
+by \eqref{eq:Wi} and \eqref{eq:prob}, since the east count differs
+by at most $500t$ from the selected count. The bound also holds when
+$R_0=0$. So at fixed auxiliary data the number of actual members that map to one triple
+$(W_i,x,\varpi)$ is at most
+\begin{equation}\label{eq:fiber}
+ 2^{-B+\delta s+o(t)}|\Om_0|
+ \le 2^{O_\eps(s)}|\Om|\,\PP(W_i)
+\end{equation}
+by \eqref{eq:Wi}, \eqref{eq:assume} and \eqref{eq:loss}.
+Sum \eqref{eq:expsum} first over the at most $2^{O_\eps(s)}$ lists of one
+record and then over the represented records, whose ambient classes are
+disjoint. The word masses add up to one, so the entire ambient
+weight equals $|\G^{\mathcal K}||\Pi|=|\TO|/|\Om|$. Thus
+\eqref{eq:fiber} bounds the \emph{unweighted} sum of
+$2^{(m'+gr'+128(f-h'))/2^{14}}$ over actual nonexceptional members
+by $2^{O_\eps(s)}|\TO|$. The arithmetic-geometric mean inequality
+and the exceptional fraction bound imply that the mean of
+$m'+gr'+128(f-h')$ there is $O_\eps(s)$ from above. By
+\eqref{eq:reflect} the mean of $m'+gr'$ is at most
+$O_\eps(s)+O(nH^{-8})=O_\eps(s)$.
+
+Sum over at most twelve choices of piece, sign and parity. Every
+occupied interior group contributes to some $m'$ and every charge
+$g$ there to some $gr'$. Including the boundary groups, the sum of
+charges is at most $O_\eps(s)|\TO|$. Choose $C$ large enough that
+at most $|\TO|/20$ nonexceptional members exceed $Cs$. Together
+with Lemma \ref{lem:listed} this proves the lemma.
+\end{proof}
+
+\section{Cuts and alternating marks}\label{sec:cuts}
+The members guaranteed by Lemma \ref{lem:charge} are called the members under
+consideration. We keep $|\TO|$ as denominator. An incidence is such a member
+with an index on its list, carrying the fixed receiving bound. Set $R=30D_2$,
+so that $R/15=2D_2$, and keep the references in \eqref{eq:pert}.
+
+We count in three different ways. The number $M$ in \eqref{eq:assume} counts
+sets $X$ in a $D_1$-ball of selected heights. We also count the parts into
+which a full record $c_i$ is divided, and there all knot vectors are allowed.
+Finally we count bounds and labels in a $D_2$-ball of selected heights, and
+there $X$ and the knot vector $x$ are fixed.
+
+\begin{lemma}[Local tests after \HSSauthors, \S9]\label{lem:local}
+If an exchange from $y$ to $z$ succeeds with $e$ in piece $i$ and
+satisfies \eqref{eq:near}, then $Z_i(y)$ matches $e$ and $z$ lists $e$.
+Every member outside $N_e$ that is eligible for $e$ and has $Z_i$ within $4R$
+of $Z_i(z)$ also lists $e$.
+
+At a member $z$ under consideration let $\cR(z)$ be the set of listed
+rows. For each occupied time group $j$ extend the integer interval
+from its smallest to its largest listed row by $h_b=\lceil b_3D\rceil$
+rows at both ends, calling the result $S_j(z)$. It contains fewer
+than $2Q$ integers. The number of indices that $z$ lists, together with the indices to which $z$
+itself sends on rows in $\cR(z)$, is at most
+\begin{equation}\label{eq:local}
+ O_\eps(sQ(D+1)^3)=O_\eps(D^{11})\le m,\qquad m=\lceil D^{12}\rceil .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:testineq},
+$\alpha J_{V_z}(u_e)\le\tau_e\le\alpha J_{V_y}(u_e)+2D_2$.
+Each selected height at this time is within
+$A_0+D_2+10(N_0+1)R$ of either reference $Z_i$ there, by
+\eqref{eq:pert} and \eqref{eq:near}. Even adding $2D_2+4R$ the
+bound is $A_0+o(A_0)<6A_0/5$ by \eqref{eq:room}. Thus both references
+match, as do those in the stated neighborhood. Eligibility outside
+$N_e$ makes the member's own full class certify candidacy. This uses
+the full classes on $\TO$ even when later working on a restriction.
+
+For a listed test, $|t_r(z)-u_e|\le b_1D$ by the band conclusion
+of Lemma \ref{lem:listed}. Since $t_r(z)$ grows by at least one per
+row, the extended interval has at most
+$Q+2b_1D+2h_b+1<2Q$ integers. There are at most $Cs$ occupied
+groups, giving $|\cR(z)|=O_\eps(sQ)$. At a row there are
+$O_\eps(D+1)$ choices for the sending level near $k_r(z)$,
+as many for the suffix level in that band, and as many for the
+budget by \eqref{eq:budgets}. Disjointness in \eqref{eq:index}
+leaves at most one index per numerical choice and direction.
+The member sends to only $O_\eps(D+1)$ indices per row. This proves
+\eqref{eq:local} since $s\le D$ and $Q\le D^7$.
+\end{proof}
+
+In this section a cut is an integer time on the actual path, from $0$ through
+$S(X)$.
+For order $\lefts\rights$ it requires left marks at or before this
+time and right marks strictly after it. Order $\rights\lefts$ reverses
+these roles. An incidence violates the cut if its mark fails the
+requirement. For a family $\cA$ of incidences fix a set $X$, a whole knot vector $x$ and a
+$D_2$-ball of selected heights. Count the distinct receiving bounds in $\cA$
+at the members with these data, for all orders $\varpi$ together. Write
+$\cB(\cA)$ for the maximum over $X$, $x$ and the center. Set
+$\cB(\varnothing)=0$.
+We seek families satisfying
+\begin{equation}\label{eq:price}
+ \cB(\cA)\le F|\cA|/|\TO|.
+\end{equation}
+The count on the left is subadditive, so disjoint unions of qualifying
+families qualify.
+
+\begin{lemma}[Cut violation after \HSSauthors, Lemma 9.2]\label{lem:cut}
+If cuts in one order are prescribed at at least $|\TO|/5$ members
+under consideration, there is a nonempty family satisfying
+\eqref{eq:price} consisting entirely of incidences violating their
+prescribed cuts, for all sufficiently large $\Lambda$.
+\end{lemma}
+\begin{proof}
+Suppose the conclusion fails along a subsequence. Start with the
+members having prescriptions. Write $M^*(z)=(x^*_z,y^*_z)$ for the
+actual vertex at the cut.
+
+\smallskip\noindent\emph{Pairing cut blocks.}
+Partition nonnegative rows into blocks $[2Ql,2Q(l+1))$ of integers.
+Use $L$ binary digits, most significant first, for the number of the
+block containing $y_z^*$, called the cut block. This suffices since
+$y_z^*<H\le2^L$. For each occupied group $j$ take every block with
+number between $0$ and $2^L-1$ meeting $S_j(z)$ other than the
+cut block. Give the group's charge to the first bit at which this
+block differs from the cut block, once for each such block.
+Lemma \ref{lem:local} allows at most two blocks per group. Thus total
+bit charge is at most $2Cs$. Keep the bits of the cut block number
+at charge at least $g$ and replace the others by blanks. The resulting
+pattern specifies at most $2Cs/g$ bits.
+
+Allow a pair of members with identical patterns and different cut
+blocks if
+\begin{equation}\label{eq:allow}
+ \mathcal J(z)=\mathcal J(y),\qquad x(z)=x(y),\qquad
+ \norm{J_{V_z}-J_{V_y}}\le2D_2 .
+\end{equation}
+At each bit in order choose a maximal disjoint collection of allowed
+pairs of the still free members whose block numbers first differ at
+that bit. The splitting bit is blank at both members of a pair.
+Give both members the label $\mathcal J_1=(0,\mathcal J,I_0)$, where
+$I_0$ consists of all rows of blocks with the common prefix preceding
+this bit. Its halves specify two sides, according to the splitting
+bit of the cut block. Such a label is called paired, and the two members of a pair are partners. Each
+unmatched member receives the unmatched
+label $\mathcal J_1=(1,\mathcal J,I_0,M^*)$ using just its cut block
+for $I_0$. Many unmatched members may have the same label.
+
+\smallskip\noindent\emph{Synchronizing knots across pairs.}
+For a pair take as relevant the knots in
+$\mathcal K\cap\{j-1,j,j+1,j+2\}$ for every group $j$ occupied at
+either member. Mark the knots in $\mathcal K\cap\{j,j+1\}$ if that
+group contributed to the splitting bit at that member. Use the unions
+of these sets. There are at most $8Cs$ relevant knots and fewer than
+$4g$ marked ones, since each splitting bit has charge below $g$.
+
+Consider words with $L$ binary positions and one grid position per
+knot. At a position of alphabet size $a'$ add $a'g$ distinguishable
+blank symbols. Each unmatched member and each pair prescribes the entire bit pattern, where
+a blank bit asks for any one of the blank symbols. Each pair also requires its
+common knot values at marked positions and any blank symbol at the remaining
+relevant positions. At all other knots it requires nothing. The same
+requirements apply to its two members. Under independent uniform choices, a prescribed letter costs
+a factor $1/(a'(g+1))$ and a blank costs $g/(g+1)$. With $q'=|\G|$,
+every request therefore holds on at least the fraction
+\begin{equation}\label{eq:blank}
+ [2(g+1)]^{-2Cs/g}[q'(g+1)]^{-4g}(1+1/g)^{-L-8Cs}
+ \ge 2^{-O_\eps(\LL)}
+\end{equation}
+of all words. In fact $\log q'=O(g)$, $\log(g+1)=O(\sqrt g)$,
+$L\le s$ and $\log(1+1/g)=O(1/g)$, so the logarithmic cost is
+$O_\eps(s/\sqrt g+g^2)=O_\eps(\LL)$. Choose a word by averaging
+and retain the members it serves. This keeps at least the fraction
+in \eqref{eq:blank} and keeps pairs intact. All retained patterns
+agree. A knot marked in one retained pair and relevant to another
+is marked in both with the same value, because a letter and a blank
+are incompatible.
+
+For fixed $X,x,\mathcal J$ and one $D_2$-ball of selected heights,
+consider the retained pairs with a member meeting these conditions. Those
+splitting at a given bit have the same preceding prefix. Otherwise two
+such members from pairs with different prefixes, whose partners may lie outside
+the ball, were free at the earlier first difference and eligible for pairing by
+\eqref{eq:allow}. They both survived that stage unmatched, contradicting
+maximality.
+Likewise the unmatched members meeting the conditions all have the same
+cut block. There are at most $L$ pair prefixes and at most $2Q$
+rows of cuts of unmatched members. In each such row the cut times differ by
+$O_\eps(D)$ by \eqref{eq:band} with equal second coordinate, since
+the selected heights differ by at most $2D_2$. Row and time determine
+the vertex. Hence by \eqref{eq:labels}, at fixed $X,x$,
+\begin{equation}\label{eq:labelcount}
+ \cN_{D_2}(\mathcal J_1)
+ \le 2^{O_\eps(\LL)}\big(L+2Q\,O_\eps(D+1)\big)=2^{O_\eps(\LL)} .
+\end{equation}
+Here $\log L\le\log s=O(\LL)$ and $\log Q=O(\LL)$.
+Here the knot vector is fixed.
+
+\smallskip\noindent\emph{A forced violation.}
+For a paired label let $r_0$ start the second half of $I_0$.
+For an unmatched label set $r_0=y_z^*+1$. Designate the receiving side
+in the initial order $\prec$ by
+\begin{equation}\label{eq:rule}
+\begin{array}{c|cc}
+ \text{cut order}&r<r_0&r\ge r_0\\ \hline
+ \lefts\rights&\text{right}&\text{left}\\
+ \rights\lefts&\text{left}&\text{right}
+\end{array}
+\end{equation}
+Consider any double success satisfying \eqref{eq:near} across opposite
+sides of a paired label, or within an unmatched label. The exchanging
+members need not be partners. We claim that the designated receiving
+incidence violates its cut. For unmatched labels both paths visit
+$M^*$, so this follows from Lemma \ref{lem:success} and \eqref{eq:rule}.
+
+For paired labels we first show that no integer belongs to
+$[r-h_b,r+h_b]\cap I_0$. If $a'$ belongs to it, let $z$ have its
+cut in the half of $I_0$ opposite $a'$, and $y$ denote the other
+member of the exchange. Use successful indices in both directions,
+which give listed tests at both receivers by Lemma \ref{lem:local}.
+If the receiving test at $z$ is in group $j$, then $a'\in S_j(z)$.
+Its block therefore contributed this group's charge to the splitting
+bit of the original pair of $z$. That bit is blank, so this group has charge less than $g$. Thus every listed
+test of this group at $z$ has actual slack $>A_0/B_0$.
+
+The test at $z$ uses $u=t_r(y)$ and the other uses $t_r(z)$. The
+times differ by at most $b_1D<Q$, so their groups differ by at most
+one. The test at $y$ is listed, so its group is occupied at $y$. Hence
+those of the two knots $j,j+1$ used at $u$ that lie in $\mathcal K$ are marked
+for the pair of $z$ and relevant for the pair of $y$. Their values agree by
+the common word, and knots outside $\mathcal K$ are zero. Other knots of the two
+pairs can differ. Hence
+$\Psi_{x(z)}(u)=\Psi_{x(y)}(u)$. For the index $e$ at $z$,
+\eqref{eq:testineq} gives, retaining the receiver sign,
+\begin{equation}\label{eq:sign}
+\begin{aligned}
+ \tau_e-\alpha J_{V_z}(u)
+ &\le 2D_2+\alpha\big(J_{V_y}(u)-J_{V_z}(u)\big)\\
+ &\le 2D_2+\norm{Z_y^\circ-Z_z^\circ}
+ \le 2D_2+10(N_0+1)R < A_0/B_0 ,
+\end{aligned}
+\end{equation}
+by \eqref{eq:near} and \eqref{eq:room}. This contradicts the blank
+bit. So no such $a'$ exists. The designated receiving mark is within
+$b_2D<h_b$ rows of $r$ by the estimate preceding \eqref{eq:marktime}
+applied to its realizing edge. It is therefore strictly below both
+cut rows for $r<r_0$ and strictly above both for $r\ge r_0$.
+This proves the violation in the paired case.
+
+\smallskip\noindent\emph{Original parts for grouping.}
+In piece $i$ partition the retained members by $c_i,\mathcal J_1$
+and side. Use these as original parts. In a record class the selected
+heights are within $A_0+D_2<D_1$ of the same $Z_i$ by \eqref{eq:pert}.
+Hence at most $M2^{O_\eps(\LL)}=\HH^{o(1)}$ original labels
+$\mathcal J$ occur there by \eqref{eq:assume} and \eqref{eq:labels}.
+Here $x$ is not fixed, so \eqref{eq:labelcount} does not apply. Instead we
+count all prefixes, blocks, cut vertices and sides. They add at most
+$H^{O(1)}$ choices since $2^L<2H$. Thus each full record has $\HH^{o(1)}$
+subdivisions. By \eqref{eq:assume}, \eqref{eq:loss}, the number
+of prescriptions and \eqref{eq:blank}, the retained fraction of
+$\Om_0\times\G^{\mathcal K}\times\Pi$ is at least $\HH^{-o(1)}$.
+
+In each full class of $c_i$ on $\TO$ every $N_e$ for that piece has
+density at most $\HH^{-2}$ by construction. For the primary rare sets apply \eqref{eq:restrict}, starting
+from $\Om_0\times\G^{\mathcal K}\times\Pi$. For the $N_e$ use its proof,
+starting from the full records on $\TO$. Adding the bounds, the mean largest
+rare density over original parts weighted by size is at most
+$\HH^{-4+o(1)}+\HH^{-2+o(1)}$. Consequently the proportion in bad
+parts with threshold $\xi_0=\HH^{-1}$ in any piece is $o(1)$.
+
+Within each paired label match the sides by the original pairing.
+For an unmatched label take two copies of the list matched by identity.
+Split each piece at $r_0$ if necessary into at most two ranges, with
+the receiver in each case determined by \eqref{eq:rule}. The references
+satisfy \eqref{eq:reference}. Indeed $\norm{Z_z^\circ-J_{V_z}}\le A_0$,
+\eqref{eq:pert} gives the second condition, matched vectors $x$ agree
+so their member references are within $2D_2$ by \eqref{eq:allow},
+and \eqref{eq:room} gives the final condition.
+
+\smallskip\noindent\emph{Incidences for the second grouping.}
+For every double success across the lists of one label satisfying
+\eqref{eq:near}, fix one successful index in the designated direction.
+We do this now, before any receiving partitions are constructed.
+By the violation argument these choices all violate their receivers'
+cuts. In piece $i$ let $E(z)$ be the set of chosen indices received
+at $z$ and $E^s(y)$ the set sent by $y$. On one side $Y$ of a label
+and for senders on the other side we have
+\begin{equation}\label{eq:inc2}
+ |E^s(y)|\le m,\qquad
+ \left|\left\{e\in\bigcup_{\substack{z'\in Y\\
+                  \norm{Z_i(z')-Z_i(z)}\le4R}}E(z')
+         \ \middle|\ z\in P_e\setminus N_e\right\}\right|\le m
+ \quad(z\in Y).
+\end{equation}
+Indeed in the reverse direction $y$ is the receiver, so by Lemma
+\ref{lem:local} it lists a test in the same row, and this row is in $\cR(y)$. In the second count the original label
+$\mathcal J$ agrees, so membership in $P_e$ gives eligibility.
+The neighborhood conclusion of that lemma puts every counted $e$
+on the list of $z$. Both estimates now follow from \eqref{eq:local}.
+
+Apply Lemma \ref{lem:group}(II) separately for each piece, label
+and side to the union of the good original parts there, skipping
+empty unions. Use the references $Z_i$, constant on original parts,
+and the incidences $E(z)$ with $V_e=P_e$ restricted to this list.
+Restrict $N_e$ and rare sets as well. Intersections of the order
+intervals restrict to intersections in the induced orders, and the
+second bound of \eqref{eq:inc2} gives \eqref{eq:inc} after restriction.
+The row orders agree on levels $k_r$ by \eqref{eq:sweep}. In a
+$Z_i$-ball of radius $R$ selected heights have diameter at most
+$2A_0+2D_2+2R\le3D$, so by \eqref{eq:band} there are at most
+$\lfloor b_1D\rfloor+1\le m$ levels at any row. Set
+$b_*=\lfloor\HH^{1/3}\rfloor$, which dominates every fixed power
+of $m=\HH^{o(1)}$. A member lies in at most $H^{O_\eps(1)}$ rare
+sets, since there is one point fiber, at most one cell per ordinary
+index and at most one $N_e$ per $\sigma,r,k,j,T$ by disjointness.
+Fix a member, possibly outside a good original part $c$. Each rare set
+containing it has density at most $\xi_0$ in $c$. So the number of members of
+$c$ that share some rare set with it is at most
+$H^{O_\eps(1)}\xi_0|c|\le |c|/b_*^2$. All hypotheses hold.
+
+At each retained member choose one unaccepted incidence if one is
+available in a piece where it is outside the local-count exceptions.
+Call the family of such choices $\cA$. For the duplicated lists of unmatched
+labels count
+an underlying member only once, choosing from either role if necessary.
+In $\cB(\cA)$ the vector $x$ is fixed. So for fixed $X,x$ we can subtract
+$\Psi_x$ from the center of a $D_2$-ball
+of selected heights. By \eqref{eq:pert} this puts the members in a
+$Z_i$-ball of radius $2D_2=R/15$. There are $2^{O_\eps(\LL)}$ labels
+by \eqref{eq:labelcount}, at most $m^{O(1)}$ unaccepted indices
+per label, side and piece outside the specified exceptions, and
+$(D+2)^{O_\eps(1)}$ fixed receiving bounds per index. Therefore
+$\cB(\cA)\le2^{O_\eps(\LL)}$. All the chosen incidences are violations,
+so the assumed failure of the lemma gives, also for the empty family,
+\begin{equation}\label{eq:rejected}
+ |\cA|/|\TO|\le2^{O_\eps(\LL)}/F .
+\end{equation}
+Since we retained at least $2^{-O_\eps(\LL)}|\TO|/5$ members, this
+costs at most $2^{O_\eps(\LL)-\Lambda\LL}=o(1)$ of them.
+
+\smallskip\noindent\emph{Contradiction from a product.}
+Exempt those just chosen, the exceptions of both grouping conclusions,
+and members in bad original parts in any piece. For duplicated lists
+exempt a member in both roles if either requires exemption. Uniformity
+in Lemma \ref{lem:group} permits summing its bounds by list size,
+with at most three pieces and at most a factor two from duplication.
+The total exceptional fraction is $o(1)$. Extend the three numbered
+partitions by the bad original parts, on which the reference is
+constant. Give exceptions arbitrary interval divisions. Since the
+sides have equal size, averaging the sum of their exceptional fractions
+with weights proportional to size gives a label with exceptional
+fraction $o(1)$ on each side.
+
+Use original sending parts and the numbered receiving partitions
+for this label in Lemma \ref{lem:walk}. Intersect each receiver's
+three intervals in a piece with each range, preserving the numbers
+even for empty intersections. There are boundedly many partitions
+and ranges. The receiving parts at nonexceptional members have
+rare densities at most $1/b_*\le\xi_0^{1/4}$, and the sending parts
+are good. The argument following \eqref{eq:near} gives a product
+with a fraction bounded away from zero of nonexceptional double
+successes in the specified interval and case satisfying \eqref{eq:near}.
+All these pairs have designated choices. Every incidence so received
+is accepted, since otherwise the receiver would have been exempted.
+
+For a fixed sender in this product at most $m$ indices are used by these double
+successes, by \eqref{eq:inc2}. Each used index $e$ has a nonexceptional
+receiver in this very numbered part with its row in the indicated
+interval. Thus Lemma \ref{lem:group} bounds the density of $P_e$
+in the entire receiving part by $m^{-5}$. Every receiver using $e$
+lies in $P_e$. Sum over the indices and average over senders. The
+product fraction is at most $m\,m^{-5}=o(1)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Proposition \ref{prop:reduction}
+after \HSSauthors, \S9]
+Lemma \ref{lem:small} gives $W>W_0$. Take an inclusion-maximal
+family of incidences satisfying \eqref{eq:price}. This exists since
+the empty family qualifies and the list is finite. For either cut
+order fewer than $|\TO|/5$ members under consideration admit a cut
+satisfied by every chosen incidence there. Otherwise prescribe such
+a cut at each of them. Lemma \ref{lem:cut} supplies a nonempty
+qualifying family of violations, disjoint from the chosen family.
+Their union contradicts maximality.
+
+At least $(9/10-2/5)|\TO|=|\TO|/2$ members therefore admit neither
+order. At each, opposite marks at the same time already give an
+alternating triple by using one twice. Otherwise list the marks by
+increasing time. If the sides changed at most once, a separating
+cut would exist in one of the orders, including when only one side
+occurs, since all marks are interior. Thus each of these members has
+an alternating triple. The maximal family has size at most $m|\TO|$
+by \eqref{eq:local}, so its local count at fixed $X,x$ is at most
+$mF\le F^2$ by $\log m=O(\LL)$.
+
+Fix a single vector $x$ for which at least half of $\Om\times\Pi$
+have such triples, by averaging. Now drop $\varpi$. Each copy in $\Om$ is represented at
+most $|\Pi|$ times, hence at least half of $\Om$ are represented.
+Choose one triple per represented copy. Its bounds are $d$-tight
+by Lemma \ref{lem:listed}. By \eqref{eq:loss} at least $|I|/4$ copies
+remain, and the local count holds across all orders $\varpi$ since
+only $X,x$ had to be fixed. This proves the proposition.
+\end{proof}
+
+\section{Iteration}\label{sec:iteration}
+\begin{proof}[Proof of Theorem \ref{th:main}, using the iteration of
+\HSSauthors, \S10]
+Work along \eqref{eq:contra} with the scale and list of
+Proposition \ref{prop:reduction}. Start at $W=L$, $I=\Om_0$,
+$X=P$ everywhere. Then $M=1$ and $E(P)\le h-2<D$ by
+\eqref{eq:crude} and \eqref{eq:scales}. Whenever \eqref{eq:assume}
+holds with $W>W_0$, keep the copies receiving triples. Group them
+globally, not ball by ball, by old assigned set and ordered triple. Give all
+copies of a group the set $Y$ of its underlying points. Each point of $Y$ has a
+selection in that group at which the triple is $d$-tight with error $b$, so Lemma \ref{lem:tight} gives
+\begin{equation}\label{eq:step}
+ E(Y)\le s+4d<D_1 .
+\end{equation}
+In a $D_2$-ball there were at most $M$ old sets since $D_2<D_1$.
+Per old set there are at most $F^6$ triples there. Each such choice
+specifies a single new set even if some of its points are represented
+only outside the ball. Replacing $W$ by $3W/4$ takes $(D,D_1)$ to
+$(D_1,D_2)$ exactly. The second left side in \eqref{eq:assume} thus
+increases by a factor at most $4F^6$, including the loss of copies.
+
+For any prefix of the steps through the first value at most $W_0$,
+sum $W$ and $W^{-1/4}$ over the values from which a step was made. All of them
+exceed $W_0$, since the value reached last is not included. Both sums are
+geometric. The first sum is at most $4L$ and the second at
+most $W_0^{-1/4}/(1-(3/4)^{1/4})$. Thus the logarithm of the total
+factor is at most
+\begin{equation}\label{eq:iteration}
+ \sum_{W}(2+6\Lambda\LL)
+ =O(\Lambda L+\Lambda s/W_0^{1/4})
+ =O(s/K_0+s/\Lambda^3)
+ =o\big((\log\HH)/\sqrt\Lambda\big).
+\end{equation}
+Consequently \eqref{eq:assume} is preserved through that first value
+at most $W_0$, still strictly larger than $3W_0/4$. The proposition
+then forces $W>W_0$, a contradiction. Each step used a uniform
+deterministic implication, with no need to sum vanishing exceptional
+fractions over the iteration. This rules out \eqref{eq:contra} for
+arbitrarily large $\Lambda$ and proves \eqref{eq:main}. The reversal
+of slopes described in Section \ref{sec:geometry} proves the
+interchanged assertion.
+\end{proof}
+
+\section{Proofs of the consequences}\label{sec:threshold}
+
+\begin{proof}[Proof of Corollary \ref{cor:general}]
+Let $P$ be a generalized configuration without $n$ convexly independent
+points. By Lemma \ref{lem:order} it is given by a simple allowable
+half-period. Theorem \ref{th:main} with $h=n-1$ and $p=1/2$, without a
+condition on caps, gives $|P|\le2^{n-1}(n+1)^{C}$. So
+$g(n)\le2^{n+O(\log n)}$. The equality $b(n)=g(n)$ is
+\cite[Theorem 1.1]{DHH}. It is an equality of numbers. We make no statement
+about caps, cups or individual subfamilies of a family of bodies.
+\end{proof}
+
+For the other consequences we need the construction of Erd\H{o}s and
+Szekeres \cite{ES35} and one of its properties.
+
+\begin{lemma}\label{lem:construction}
+For all integers $i,j\ge0$ there is a set of $\binom{i+j}i$ points in the
+plane in general position, with distinct $x$-coordinates, in which every cap
+has at most $i$ edges, every cup has at most $j$ edges, and every subset in
+convex position has at most $\max(i+j,1)$ points.
+\end{lemma}
+\begin{proof}
+If $i=0$ or $j=0$, take one point. Otherwise place a set for $(i,j-1)$ to
+the left of a set for $(i-1,j)$, and move the right set upwards until every
+line through a point of each set has a larger slope than all lines inside
+the two sets. No three points are on a line. A cap that meets both sets has
+no edge inside the left set, since this edge would be followed by a larger
+slope. So it has at most $1+(i-1)$ edges. In the same way a cup that meets
+both sets has no edge inside the right set and has at most $(j-1)+1$ edges.
+By Pascal's identity the union has $\binom{i+j}i$ points.
+
+Let $Q$ be a subset in convex position with at least three points. The
+boundary of its convex hull consists of a cap and a cup from the leftmost to
+the rightmost point of $Q$. The number of points of $Q$ is the sum of the
+numbers of edges of these two chains, so it is at most $i+j$. If $i,j\ge1$,
+two points are also at most $i+j$ points.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+Let $0<\eps\le1/2$. For all $\eps\le p\le1/2$ and all integers
+$h\ge2/\eps$ there is a set $P$ of points in the plane that satisfies the
+conditions of Theorem \ref{th:main} and has
+\[
+ \log |P|\ge H_2(p)\,h-\log(h+1)-O_\eps(1).
+\]
+\end{corollary}
+\begin{proof}
+Take the set of Lemma \ref{lem:construction} with $i=\lfloor ph\rfloor$ and
+$j=h-i$. For integers $0<k<l$ we have
+\begin{equation}\label{eq:type}
+ \frac{2^{lH_2(k/l)}}{l+1}\le\binom{l}{k}\le2^{lH_2(k/l)},
+\end{equation}
+since $\binom lk2^{-lH_2(k/l)}$ is the probability of the value $k$ for the
+binomial distribution with parameters $l$ and $k/l$, and $k$ is its most
+likely value. The derivative of $H_2$ is bounded on $[\eps/2,1/2]$, and
+this interval contains $i/h$ and $p$. So $hH_2(i/h)\ge hH_2(p)-O_\eps(1)$.
+\end{proof}
+
+Let $N_{\rm gen}(n,a,u)$ be defined like $N(n,a,u)$, for generalized
+configurations given by a simple allowable half-period. Then
+$N(n,a,u)\le N_{\rm gen}(n,a,u)$.
+
+\begin{proof}[Proof of Theorem \ref{th:etv}]
+\emph{The lower bound.} This is proved in \cite{ETV}. Here is a short argument.
+For $n-u\le i\le a-2$ let $X_i$ be the set of Lemma \ref{lem:construction} for
+the pair $(i,n-2-i)$. It has $\binom{n-2}i$ points. Apply the map
+$(x,y)\mapsto(\delta x,\delta^2y)$ with a small $\delta>0$ to $X_i$ and translate it
+to the point $(i,i^2-2ni)$. If $\delta$ is small enough, the lines inside a set
+have slopes close to $0$, and the lines that join $X_i$ and $X_j$ have slopes
+close to $i+j-2n<-1$. So two points of one set and a point of a later set form a
+cap. One point and two points of a later set form a cup, and so do points of
+three different sets. The union of all $X_i$ is in general position.
+
+A cap that meets more than one set has only one point outside its first set
+$X_i$, and $i\le a-3$. So it has at most $(i+1)+1\le a-1$ points. A cup that
+meets more than one set has only one point in each set except the last one, say
+$X_j$. So it has at most $(j-n+u)+(n-1-j)=u-1$ points. Caps in $X_i$ have at most
+$i+1\le a-1$ points and cups at most $n-1-i\le u-1$. Now let $Q$ be a subset in
+convex position that meets more than one set, and let $X_i$ be the first and $X_j$
+the last one. Three points of $X_i$ in $Q$ form a cap, since otherwise the middle
+one lies in the triangle formed by the other two and a point of $Q\cap X_j$. In
+the same way $Q\cap X_j$ is a cup. A set between them contains at most one point
+of $Q$, since for two such points one of them lies in a triangle formed by the
+other one, a point of $Q\cap X_i$ and a point of $Q\cap X_j$. Hence $|Q|\le(i+1)+(j-i-1)+(n-1-j)=n-1$.
+A subset of a single $X_i$ in convex position has at most $n-2$ points.
+
+\emph{The upper bound.} We prove it for $N_{\rm gen}(n,a,u)$. Put
+\[
+ h=n-1,\qquad r=a-2,\qquad s=u-2 .
+\]
+Then $1\le r,s\le h-1$ and $r+s\ge h-1$. Let $P$ be a configuration as in
+the definition of $N_{\rm gen}(n,a,u)$. All its convexly independent
+subsets have at most $h$ points, its caps have at most $r$ edges and its cups
+at most $s$ edges.
+
+Suppose first that $r+s\le h$. By \eqref{eq:crude} and since binomial
+coefficients increase with both lengths, $|P|\le\binom{r+s}r$. If
+$r+s=h-1=n-2$, this is the only term $\binom{n-2}{a-2}$ of the sum. If
+$r+s=h$, it is $\binom{n-1}{a-2}=\binom{n-2}{a-3}+\binom{n-2}{a-2}$, which is
+again the whole sum. So here the theorem holds with equality.
+
+Now let $r+s>h$ and put $k=\min(r,s,\lfloor h/2\rfloor)$. We claim that
+\begin{equation}\label{eq:etvupper}
+ |P|\le n^{O_\eps(1)}\binom hk .
+\end{equation}
+If $n\le8/\eps$, this follows from the case $p=1/2$ of Theorem
+\ref{th:main} without a condition on caps, because $|P|$ is then bounded
+in terms of $\eps$. Let $n>8/\eps$. If $\min(r,s)\ge\lfloor h/2\rfloor$, the
+same case gives $|P|\le2^h(h+2)^{O(1)}$, and
+$\binom h{\lfloor h/2\rfloor}\ge2^h/(h+1)$. Otherwise $k=\min(r,s)<h/2$ and
+$k\ge\eps n-2\ge\eps h/2$. After exchanging caps and cups if necessary,
+Theorem \ref{th:main} with $p=k/h$ and with $\eps/2$ in place of $\eps$ gives
+$\log|P|\le hH_2(k/h)+O_\eps(\log n)$, and \eqref{eq:etvupper} follows from
+\eqref{eq:type}.
+
+Since $k\le h/2$, we have
+$\binom hk=\frac h{h-k}\binom{h-1}k\le2\binom{n-2}k$. It remains to show
+that $k$ or $n-2-k$ lies in the interval $[n-u,a-2]=[h-1-s,r]$, so that
+$\binom{n-2}k=\binom{n-2}{n-2-k}$ is a term of the sum. If $k=r$, then
+$k>h-s$. If $k=s$, then $h-1-k=h-1-s<r$. If $k=\lfloor h/2\rfloor\le r,s$,
+then $h-1-k\le k\le r$ and $h-1-k\ge h-1-s$.
+\end{proof}
+
+\section*{Contributions and use of AI}
+
+The mathematics and the text were produced by AI agents run by the authors.
+The work was done on 26 December 2026 and grew out of a joint project on
+convex heptagons, in which several people ran agents that shared their notes.
+Wilhelm Klopp's agents (Claude Opus 5.6) found the paper \cite{HSS} for the
+project and compared its coding of points with other codings. Dave Askey's
+agent (GPT-6 Codex) identified sets with short caps as cases of the
+Erd\H{o}s--Tuza--Valtr conjecture and studied small cases. Mack Grenfell's
+agents did the rest. GPT-6.3 Astra found the extension to generalized
+configurations and the weighted argument and wrote the proof. Claude Opus
+5.6 directed this work and edited the paper.
+
+Further runs of GPT-6.3 Astra, which were asked to refute the results, derived
+all steps of the proof again and found no gap. A run of Claude Opus 5.6 checked
+the references and the definitions. Two programs, written independently of each
+other, test finite statements in Sections \ref{sec:geometry} to
+\ref{sec:exchange}, Lemma \ref{lem:margin}, Lemma \ref{lem:construction} and
+the last step of the proof of Theorem \ref{th:etv} on small configurations, among
+them one with nine points that cannot be realized by points in the plane. They do
+not test the estimates. The programs are at
+\url{https://github.com/macklpgr/short-caps}.
+
+No person has checked the proof, no part of it has been formalized, and the
+paper has not been peer reviewed. The proof depends on the ideas of
+\cite{HSS}. The authors of \cite{HSS} state that they verified their proof
+themselves, and that their draft came out of extensive interactions with ChatGPT
+6.3 Astra. The same model wrote our proof and derived it again, so these checks
+are not independent of each other. We have not been in contact with them.
+
+\begin{thebibliography}{99}
+\bibitem{Baek} J.~Baek, \emph{On the Erd\H{o}s--Tuza--Valtr conjecture}, European J. Combin. \textbf{124} (2025), 104085. \href{https://doi.org/10.1016/j.ejc.2024.104085}{doi:10.1016/j.ejc.2024.104085}, \href{https://arxiv.org/abs/2206.04260}{arXiv:2206.04260}.
+\bibitem{BB} J.~Baek and M.~Balko, \emph{The Erd\H{o}s--Szekeres conjecture revisited}, J. Combin. Theory Ser. A \textbf{222} (2026), 106195. \href{https://doi.org/10.1016/j.jcta.2026.106195}{doi:10.1016/j.jcta.2026.106195}.
+\bibitem{DHH} M.~G.~Dobbins, A.~F.~Holmsen and A.~Hubard, \emph{The Erd\H{o}s--Szekeres problem for non-crossing convex sets}, Mathematika \textbf{60} (2014), 463--484. \href{https://arxiv.org/abs/1305.2266}{arXiv:1305.2266}.
+\bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math. \textbf{2} (1935), 463--470.
+\bibitem{ES60} P.~Erd\H{o}s and G.~Szekeres, \emph{On some extremum problems in elementary geometry}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{3--4} (1960/61), 53--62.
+\bibitem{ETV} P.~Erd\H{o}s, Z.~Tuza and P.~Valtr, \emph{Ramsey-remainder}, European J. Combin. \textbf{17} (1996), 519--532.
+\bibitem{GP81} J.~E.~Goodman and R.~Pollack, \emph{A combinatorial perspective on some problems in geometry}, Congr. Numer. \textbf{32} (1981), 383--394.
+\bibitem{GP84} J.~E.~Goodman and R.~Pollack, \emph{Semispaces of configurations, cell complexes of arrangements}, J. Combin. Theory Ser. A \textbf{37} (1984), 257--293. \href{https://doi.org/10.1016/0097-3165(84)90050-5}{doi:10.1016/0097-3165(84)90050-5}.
+\bibitem{HMPT} A.~F.~Holmsen, H.~N.~Mojarrad, J.~Pach and G.~Tardos, \emph{Two extensions of the Erd\H{o}s--Szekeres problem}, J. Eur. Math. Soc. \textbf{22} (2020), 3981--3995.
+\bibitem{HSS1} Y.~Hu, G.~Shao and G.~Shen, \emph{A new upper bound for the Erd\H{o}s--Szekeres conjecture}, \href{https://arxiv.org/abs/2611.29344}{arXiv:2611.29344v4}, 7 December 2026.
+\bibitem{HSS} Y.~Hu, G.~Shao and G.~Shen, \emph{The Erd\H{o}s--Szekeres conjecture up to a polynomial factor}, \href{https://arxiv.org/abs/2612.37321}{arXiv:2612.37321v1}, 22 December 2026.
+\bibitem{Suk} A.~Suk, \emph{On the Erd\H{o}s--Szekeres convex polygon problem}, J. Amer. Math. Soc. \textbf{30} (2017), 1047--1053.
+\end{thebibliography}
+\end{document}
