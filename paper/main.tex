@@ -258,9 +258,12 @@ makes adjacent transpositions, and interchanges each pair once. It ends
 in reverse order. Attach distinct real numbers $\theta_{ab}=\theta_{ba}$,
 called slopes, to the swaps, decreasing in the order in which the swaps
 occur. A swap is also called an event, and at it the two elements
-are tied. Earlier positions in a permutation are called higher. A cut is
-a value of $\theta$ between successive events, or beyond them at either end,
-where nothing is tied. Restrictions keep the same slopes and cuts. For $a\prec b\prec c$ restriction to the triple gives
+are tied. Earlier positions in a permutation are called higher. Choose one
+value of $\theta$ between any two successive events of $P$ and one beyond them
+at either end. These finitely many values are called cuts, and at a cut nothing is
+tied. If there is no event, there is one cut. Restrictions keep the same slopes
+and cuts, also if several cuts then lie between two successive events of the
+restriction. For $a\prec b\prec c$ restriction to the triple gives
 exactly the alternatives
 \begin{equation}\label{eq:bet}
  \theta_{ab}<\theta_{ac}<\theta_{bc}\quad(+),\qquad
@@ -606,45 +609,50 @@ This part is informal, and the definitions follow. We assume that $P$ is
 larger than Theorem \ref{th:main} allows. A \emph{selection} at a point
 consists of $n=h+s$ steps, not necessarily consecutive, of its ending path on
 $P$. A \emph{copy} is a point with a selection. The number $s$ is the
-\emph{scale}. The selections are made once, with a common endpoint. What changes is a set
+\emph{scale}. In Section \ref{sec:selection} we also use selections of any number of
+steps. The selections are made once, and we keep only copies with a common endpoint. What changes is a set
 $X\subseteq P$ assigned to each copy, which contains its point. At first
 $X=P$. Each step of an iteration replaces a parameter $W$ by $3W/4$, and
 with $W$ three lengths $D>D_1>D_2$ decrease. The excess $E(X)$ is at most $D$.
 We count sets in balls of radius $D_1$ and bounds in balls of radius $D_2$,
 for the distance between heights of selected words.
 
-A \emph{mark} is a vertex that the paths of all points of a set attain at
-events. A \emph{bound} consists of a mark and limits for the lengths of
+A \emph{mark} on a set of points is a vertex that the path of each of these points attains at
+a swap of this point with another point of $X$. A \emph{bound} consists of a mark and limits for the lengths of
 caps and cups that end there (left bound) or start there (right bound). It
 is tight at a selection that almost uses up the limits. Two tight bounds of
 opposite sides, common to the points of a set, control its maximum cap or its
 maximum cup, according to their order. Three alternating ones do both and make
 its excess small (Lemma \ref{lem:tight}). The problem is to use few different
 bounds locally. A \emph{test} is an inequality for the height of the
-selected word at one time. If it is close to equality, its bound is tight.
+selected word at one time. If it is close to equality at a copy that has been compared with the bound, the
+bound is tight there.
 
-In Section \ref{sec:selection} we choose selections that can be compared with
-all rank families needed later. Sections
+In Section \ref{sec:selection} we choose the selections. For each admissible
+system of comparisons that is needed later, only few copies fail. Sections
 \ref{sec:group} and \ref{sec:walk} contain two tools, a grouping lemma and a
-lemma on walks between two lists. In Section \ref{sec:exchange} two copies
-that exchange in a sweep of $X$ give two complementary bounds, one at each
-copy, and each bound gives a test. But we need alternating tight bounds at a
-\emph{single} point. In Section \ref{sec:perturb} we perturb the
-selected words and show that most copies have few tests close to equality. In
-Section \ref{sec:cuts} we take a maximal family of tight bounds with a small
-local count and deduce that at many copies no cut separates left from right
-marks. So there are three alternating bounds.
+lemma on walks between two lists. In Section \ref{sec:exchange} we consider two
+copies that exchange in a sweep of $X$. Each direction in which such an exchange
+succeeds gives two complementary bounds, one at each copy, and a test for the
+receiving copy. But we need alternating tight bounds at a
+\emph{single} selection. In Section \ref{sec:perturb} we perturb auxiliary words
+near the selected ones and show that for most copies only few groups of times
+contain a test close to equality. In
+Section \ref{sec:cuts} we take a family of pairs of a copy and a tight bound,
+maximal subject to a small local count, and deduce that at many copies no cut
+separates left from right marks. So there are three alternating bounds.
 This proves Proposition \ref{prop:reduction}, which we iterate in Section
 \ref{sec:iteration}. The table lists frequent notation.
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
 $H$, $L$, $\Lambda$&$h+2$, $\lceil\log H\rceil$ and a large integer\\
+$t$, $b$&$s/\Lambda$, and the error $10t$ in comparisons\\
 $\HH$&$2^{t/\Lambda}$, more than any fixed power of $H$ but only $2^{o(t)}$\\
 $W$, $\LL$, $F$&the parameter of the iteration, $W+s/W^{1/4}$ and $2^{\Lambda\LL}$\\
 $D$, $D_1$, $D_2$, $d$&the bound for $E(X)$, the two radii, and the tolerance of a tight bound\\
 $\Om_0$, $I$, $\Om$, $\TO$&the list of copies, a sublist, its survivors, and $\Om$ with knots and orders\\
 $\mathcal J$, $X'$&the label of a copy, and the set of points with this label\\
-$e$, $P_e$, $N_e$&the index of a test, the points where it can apply, and a small exceptional list\\
+$e$, $P_e$, $N_e$&the index of a test, the points where it may apply, and a small exceptional list\\
 $V$, $W_i$&the selected word, and a word near it that is used in piece $i$\\
 $x$, $\varpi$&the knots and the orders of positions in the perturbation\\
 $c_i$, $Z_i$&the full record in piece $i$, and the height that it determines
@@ -659,7 +667,7 @@ called primary. It starts with all paths at the origin, runs through
 all events and cuts of $P$ in order, at each of which every path is at its
 vertex, and ends with all paths at their ends. In between, one path at a time makes
 its unit steps, one per tick. The primary paths count as separate paths. Each
-event has a stationary slot. The clock is finite, and its length does not
+event has a stationary slot. There are finitely many events, cuts and subsets, so the clock is finite, and its length does not
 matter. A selection $V$ at a point consists of some of its
 primary steps, read in order. On the clock write $f_1,f_2$ for its
 coordinates, $(a,c)$ for its endpoint, and $f_i(M)$ for the values
@@ -841,10 +849,12 @@ for every interval $I$ and either letter class $B'$.
 Linearly sort the positions by letter, preserving order within each
 class. Choose a set of fixed positions always to include. Arrange
 the remaining $r$ free positions and a symbol $0$ on an oriented
-circle up to rotation. In the linear order put $0$ before all
-free positions. It can be a predecessor but is never selected. For each gap,
-read clockwise starting there, and include a free $i$ if its predecessor in
-the linear order occurs earlier in this reading. Assign the
+circle up to rotation. Delete the fixed positions from the sorted order and put $0$ first.
+We call the result the free order. Predecessors, successors and consecutive
+elements below always refer to it, and it changes when the set of fixed positions
+changes. The symbol $0$ can be a predecessor but is never selected. For each gap,
+read clockwise starting there, and include a free $i$ if its predecessor occurs
+earlier in this reading. Assign the
 gap the label of this selection with the fixed positions included.
 
 Moving the start across $i\ne0$ puts $i$ in and takes its free successor
@@ -862,7 +872,7 @@ gap such that the surviving labels are the free ones, each once. Modulo two
 this gives
 $a_0+a_1$, since an extra occurrence of a free label gives two erasures.
 For $r>0$, if the two neighbors of the erased gap are nonconsecutive
-in the linear order starting with $0$, interchange them, keeping their
+in the free order, interchange them, keeping their
 separating gap erased. No remaining reading changes the order of any
 predecessor pair. This is a fixed-point-free involution.
 
@@ -874,7 +884,7 @@ surviving gaps. Their selections agree since $j$ now takes the place
 of $i$ as predecessor of the next free position if one exists. This
 gives a circle counted by $a_1$, on which the extra fixed label is $i$.
 Inversely release the extra fixed label
-$i$, insert it just after its linear predecessor, and erase the gap
+$i$, insert it just after its predecessor in the new free order, and erase the gap
 between them. This includes the reduction to a circle with only $0$.
 The case originally having $r=0$ gives one more erasure. Hence
 $a_0+a_1\equiv a_1+1\pmod 2$. A circle counted by $a_0$ gives $U$
@@ -1088,7 +1098,7 @@ for the intersection assertion.
 \end{proof}
 
 Here and below intervals of orders include all tied copies of their
-points. Use a list $Y$ with references $z(y)$ in a metric space,
+points. Use a nonempty list $Y$ with references $z(y)$ in a metric space,
 and some rows, in order, of a sweep of the points. At each row the
 points are split into levels, which can depend on the row, such that the two
 orders of the row agree within each level.
@@ -1294,7 +1304,8 @@ We form one partition for each of the three interval numbers. Each remaining cop
 with an accepted incidence chooses a group that certifies its interval, or any
 of its groups if the interval is empty. Exceptions and
 copies without accepted incidences choose their original part.
-The copies with the same choice form a part, which is contained in its source.
+For a fixed interval number, the copies that chose the same group, or the same
+original part, form a part, which is contained in this source.
 The sources have total size at most $(m^8+1)|Y|$. Exempt members of parts smaller than $m^{-9}$ times
 their source size, at a cost of at most $(m^8+1)m^{-9}$ per partition.
 Otherwise densities grow by at most $m^9$. A relevant accepted set
@@ -1724,8 +1735,8 @@ relative to the whole array. Keep their incident rows and columns.
 Each side keeps at least this fraction and all cross entries lie in
 both spans, giving a red product.
 
-Fix an outer point $x$ in the left support of the red product and an outer
-point $y$ in its right support. Within the left support take a longest
+Let $x$ be any point in the left support of the red product and $y$ any
+point in its right support. We call them the outer points. Within the left support take a longest
 before-cap and a longest after-cup both \emph{starting} at $x$, relative to
 $M$. In the right support take a longest after-cap and a longest
 before-cup both \emph{ending} at $y$, relative to $N'$. Connect the
@@ -1739,8 +1750,9 @@ the lengths on the left are bounded by the ending ranks at their last
 vertices, and those on the right by the starting ranks at their first
 vertices. Thus \eqref{eq:limits} bounds the respective pairs.
 
-Let $a_L,a_R$ be the maxima of the weighted sums of the two lengths
-at an outer point on each side. The maximizing points can be chosen
+Let $a_L$ be the maximum of the weighted sum of the two lengths over all
+points $x$ of the left support, and $a_R$ the maximum over all points $y$ of the
+right support. The maximizing points can be chosen
 independently, and the two resulting chains have common endpoints.
 The bridges add weight $q+p=1$. Lemma \ref{lem:join} gives
 \[
@@ -1793,8 +1805,9 @@ can depend on the copy.
 
 Specify the sending side $\sigma\in\{\lefts,\rights\}$ in the initial
 order and its level $k$. The receiver has the opposite side with sign
-$\alpha$ from \eqref{eq:slacks}. So a left sender has $\alpha=-1$ and receiver levels above $k$, and a right
-sender has $\alpha=1$ and receiver levels below $k$. For a left sender take
+$\alpha$ from \eqref{eq:slacks}. With a left sender the receiver is on the right, so $\alpha=-1$ and the receiver
+levels are above $k$. With a right sender the receiver is on the left, so
+$\alpha=1$ and the receiver levels are below $k$. For a left sender take
 $(<_1,<_2)=(\pi^X_{r-1},\pi^X_r)$ on $X'$ and for a right sender
 $(<_1,<_2)=(\pi^X_r,\pi^X_{r-1})$. A sender $y$ and receiver $z$ exchange
 in the indicated direction precisely if $y<_1z$ and $z<_2y$.
@@ -1833,7 +1846,8 @@ point of $P_e$ is after $G_e$ in $<_1$ and before it in $<_2$, so
 A copy $y$ at sending level $k$ in this group sends to $e$ if
 $G=C_r(y)$ has $T_G=T$ and $Y_G$ meets $I'$. Such $P_e$ cover $Y_G$
 with at most two per level, in total $O_\eps(D+1)$ for the row and
-direction. Though $G_e$ can differ from $G$, both have the receiving budget $T$, as each suffix belongs to one $T$.
+direction. Though $G_e$ can differ from $G$, both have the receiving budget $T$. For $G$ this is part of the definition, and for
+$G_e$ it holds because $I'$ was constructed for this $T$, which is recorded in $e$.
 
 For each $G$ with nonempty $Y_G$ take the sending list of copies
 with $C_r(y)=G$. For each $e$ take the receiving list of copies $z$
@@ -1871,13 +1885,14 @@ surviving copies.
 For each index $e$ allow any sublist $N_e$ of copies of its label
 with point in $P_e$, possibly after repetitions. A pair of distinct
 points of a group exchanging at row $r$ is in band if the two levels
-differ by at most $b_1D$. Such an exchange succeeds from $y$ to $z$
+differ by at most $b_1D$. An exchange in band succeeds from $y$ to $z$
 if for some index in this row and direction
 \begin{equation}\label{eq:success}
  y\text{ sends to }e,\qquad C_r(z)\subseteq P_e,\qquad z\notin N_e.
 \end{equation}
-The level ordering in \eqref{eq:sweep} puts $z$ in $B_k$, so these
-copies have compared complementary bounds. Only exchanges in band can succeed. A double success is an exchange that
+The band condition is necessary here, since $P_e$ can contain points outside
+$B_k$. With the level ordering in \eqref{eq:sweep} it puts $z$ in $B_k$, so these
+copies have compared complementary bounds. A double success is an exchange that
 succeeds in both directions, possibly with different indices and different
 realizations.
 
@@ -2180,8 +2195,9 @@ the copy belongs to the receiving list. Hence
 \end{equation}
 by \eqref{eq:testineq} and the choice of $A_0$, proving tightness.
 
-First fix numerical data $\sigma,r,k,j',T$, with $j'$ the suffix
-level. They determine the time group and so the coarse records. The eligible
+First fix the piece, a full record and numerical data $\sigma,r,k,j',T$, with $j'$
+the suffix level. The number $k+r$ determines the time group and hence which parts
+of this record are erased in the coarse record. The eligible
 sets at these data are disjoint even across labels. At most $\HH^2$ indices
 have eligible fraction above
 $\HH^{-2}$ per full class, so at most $(M_*+1)^3\HH^2$ are candidates
@@ -2756,7 +2772,7 @@ interchanged assertion.
 \section{Proofs of the consequences}\label{sec:threshold}
 
 \begin{proof}[Proof of Corollary \ref{cor:general}]
-Let $P$ be a generalized configuration without $n$ convexly independent
+Let $P$ be a nonempty generalized configuration without $n$ convexly independent
 points. By Lemma \ref{lem:order} it is given by a simple allowable
 half-period. Theorem \ref{th:main} with $h=n-1$ and $p=1/2$, without a
 condition on caps, gives $|P|\le2^{n-1}(n+1)^{C}$. So
@@ -2828,8 +2844,8 @@ three different sets. The union of all $X_i$ is in general position.
 
 A cap that meets more than one set has only one point outside its first set
 $X_i$, and $i\le a-3$. So it has at most $(i+1)+1\le a-1$ points. A cup that
-meets more than one set has only one point in each set except the last one, say
-$X_j$. So it has at most $(j-n+u)+(n-1-j)=u-1$ points. Caps in $X_i$ have at most
+meets more than one set has at most one point in each set before the last one that
+it meets, say $X_j$. So it has at most $(j-n+u)+(n-1-j)=u-1$ points. Caps in $X_i$ have at most
 $i+1\le a-1$ points and cups at most $n-1-i\le u-1$. Now let $Q$ be a subset in
 convex position that meets more than one set, and let $X_i$ be the first and $X_j$
 the last one. Three points of $X_i$ in $Q$ form a cap, since otherwise the middle
@@ -2843,7 +2859,7 @@ A subset of a single $X_i$ in convex position has at most $n-2$ points.
 \[
  h=n-1,\qquad r=a-2,\qquad s=u-2 .
 \]
-Then $1\le r,s\le h-1$ and $r+s\ge h-1$. Let $P$ be a configuration as in
+Then $1\le r,s\le h-1$ and $r+s\ge h-1$. Let $P$ be a nonempty configuration as in
 the definition of $N_{\rm gen}(n,a,u)$. All its convexly independent
 subsets have at most $h$ points, its caps have at most $r$ edges and its cups
 at most $s$ edges.
