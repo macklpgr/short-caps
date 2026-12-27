@@ -14,7 +14,7 @@ For p = 1/2 this is the theorem of [Hu, Shao and Shen](https://arxiv.org/abs/261
 
 This does not prove the Erdős–Szekeres conjecture or the Erdős–Tuza–Valtr conjecture, and it gives no new bound for a fixed n such as n = 7.
 
-- [The paper](paper/main.pdf) ([source](paper/main.tex))
+- The paper: [hexagon:2612.08903](https://hexagonmath.org/2612.08903), [PDF](paper/main.pdf), [source](paper/main.tex)
 - Tests: `sh check/all.sh`
 
 ## What the tests cover
